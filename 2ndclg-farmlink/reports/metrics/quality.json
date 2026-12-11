@@ -1,0 +1,105 @@
+{
+  "data_source": "SYNTHETIC",
+  "model": "resnet50(ImageNet IMAGENET1K_V2), layer4+fc fine-tuned",
+  "classes": [
+    "A+",
+    "A",
+    "B",
+    "C"
+  ],
+  "image_size": 160,
+  "epochs": 6,
+  "train_images": 880,
+  "val_images": 240,
+  "test_images": 240,
+  "best_val_accuracy": 100.0,
+  "test_accuracy": 100.0,
+  "per_class": {
+    "A+": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 60
+    },
+    "A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 60
+    },
+    "B": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 60
+    },
+    "C": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 60
+    }
+  },
+  "confusion_matrix": [
+    [
+      60,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      60,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      60
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "A+",
+    "A",
+    "B",
+    "C"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4967,
+      "val_accuracy": 95.42
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1892,
+      "val_accuracy": 100.0
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1957,
+      "val_accuracy": 99.58
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1346,
+      "val_accuracy": 100.0
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0587,
+      "val_accuracy": 100.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0503,
+      "val_accuracy": 100.0
+    }
+  ],
+  "labelling_rule": "A+ no blemish/uniform; A 1-2; B 3-5; C 6+ or overripe",
+  "caveat": "Images are procedurally generated from the labelling rule, so colour and blemish count are the only discriminative cues. Accuracy on these images does NOT transfer to real farmer photographs; a real dataset is required before any field claim."
+}

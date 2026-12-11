@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-10T11:06:14.700Z",
+  "cases": [
+    {
+      "name": "UI login issues signed token",
+      "ok": true,
+      "detail": "token=v1.eyJ1aWQiO (before=http://localhost:5173/login, after=http://localhost:5173/farmer/dashboard)"
+    },
+    {
+      "name": "UI token authenticates with API",
+      "ok": true,
+      "detail": "GET /api/auth/me -> 200"
+    },
+    {
+      "name": "Contact form posts to API",
+      "ok": true,
+      "detail": "[{\"status\":201,\"url\":\"http://localhost:5173/api/contact\"}]"
+    },
+    {
+      "name": "Contact form shows real success",
+      "ok": true,
+      "detail": "Message received. Our team will reply to your email."
+    },
+    {
+      "name": "Contact form resets after success",
+      "ok": true,
+      "detail": "name=\"\""
+    },
+    {
+      "name": "Contact message persisted and queryable",
+      "ok": true,
+      "detail": "admin inbox total=3"
+    },
+    {
+      "name": "Admin inbox renders persisted enquiry",
+      "ok": true,
+      "detail": "marker=QA contact 1796900810384"
+    },
+    {
+      "name": "Admin governance panels render real queues",
+      "ok": true,
+      "detail": "three panels present"
+    },
+    {
+      "name": "RBAC blocks farmer on /admin/fraud-queue",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "RBAC blocks farmer on /grievances",
+      "ok": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "RBAC blocks farmer on /admin/contact-messages",
+      "ok": true,
+      "detail": "HTTP 403"
+    }
+  ],
+  "pass": 11,
+  "fail": 0
+}

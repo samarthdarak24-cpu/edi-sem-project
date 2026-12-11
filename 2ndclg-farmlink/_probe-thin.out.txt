@@ -1,0 +1,101 @@
+
+========== /farmer/traceability (farmer@demo.com) ==========
+KisanNexus
+Smart Farming, Better Future
+Samarth Patil
+Progressive Farmer
+VERIFIED
+Dashboard
+My Produce
+Add Produce
+Orders
+Smart Logistics
+NEW
+AI Intelligence
+NEW
+Payments
+Live Mandi
+Quality Verify
+Traceability
+Government Schemes
+Settings
+Settings
+Samarth Patil
+View profile
+Traceability
+
+Track produce from your farm to the final delivery using batch codes.
+
+Lookup Batch by Code
+Lookup
+My Batches
+Refresh
+No traceability batches yet. Batches are created when you publish produce.
+
+[main innerHTML length=16592]
+
+========== /buyer/quality (buyer@demo.com) ==========
+KisanNexus
+Smart Farming, Better Future
+R
+Rajesh Sharma
+Procurement Lead
+VERIFIED
+Dashboard
+Marketplace
+Requirements
+Orders
+Quality
+Payments
+Suppliers
+Traceability
+AI Insights
+Blockchain
+Settings
+Rajesh Sharma
+View profile
+R
+Quality Verification
+
+Review AI quality assessments and batch certifications
+
+Refresh
+Total Verifications
+1
+Approved
+1
+Pending Review
+0
+Avg AI Score
+94/100
+Select all 1
+1 certificates
+None selected
+0 selected
+0 of 1 shown
+0%
+Tomato
+Approved
+
+Batch: KNX-QC-2026-00142 · Samarth Patil
+
+94
+A+ Grade
+Overall Score
+94/100
+Colour
+—
+Size
+—
+Freshness
+—
+Damage
+0%
+Confidence
+96%
+Verified: 2026-09-23
+Cert Available
+View Details
+Raise Dispute
+
+[main innerHTML length=20732]

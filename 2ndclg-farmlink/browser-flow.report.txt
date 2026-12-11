@@ -1,0 +1,15 @@
+PASS  register new buyer (API)  — status=201
+PASS  registration page renders  — 445 chars
+PASS  Add Produce opens form  — click=CLICKED
+FAIL  farmer listing created (backend reflects +1)  — before=22 after=22 fills=[NO_FIELD:Nashik,NO_FIELD:2500,NO_FIELD:2800] pub=NO_BTN:Publish Produce
+PASS  Buy Now opens order modal  — click=CLICKED
+FAIL  buyer order created (backend reflects +1)  — before=10 after=10 q=OK loc=OK confirm=CLICKED
+PASS  new order has real id  — cmuibwh84000qyiksqdk9hpkr
+PASS  payment accepted by backend  — status=200
+FAIL  order advanced past PENDING_PAYMENT  — status=undefined
+PASS  escrow/payment recorded  — payStatus=undefined
+PASS  buyer orders UI shows the new order  — 1501 chars
+PASS  FPO orders renders member orders  — 391 chars
+PASS  FPO marketplace renders  — 1905 chars
+PASS  FPO has a Create Listing control  — count=1
+PASS  no uncaught exceptions  — clean

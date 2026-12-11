@@ -1,0 +1,24 @@
+{
+  "data_source": "SIMULATED",
+  "model": "GradientBoostingRegressor(n_estimators=300,max_depth=3,lr=0.05)",
+  "features": [
+    "modal_price",
+    "forecast_ratio",
+    "grade_num",
+    "month",
+    "arrivals_ratio",
+    "district_code"
+  ],
+  "test_rows": 1550,
+  "mean_abs_residual_pct": 0.02,
+  "deviation_pct": 3.72,
+  "within_band_pct": 71.23,
+  "msp_compliance_pct": 83.23,
+  "grade_premiums": {
+    "C": -15.0,
+    "B": 0.0,
+    "A": 10.0,
+    "A+": 25.0
+  },
+  "note": "Mandi modal price is used as a realised-price proxy; no platform transactions exist yet. MSP compliance is computed on MSP-eligible crops before the rule's MSP floor is applied; MSP rows are transcribed and require official PDF verification."
+}

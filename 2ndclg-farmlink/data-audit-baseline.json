@@ -1,0 +1,240 @@
+{
+  "overview": {
+    "status": 200,
+    "rows": 0,
+    "keys": []
+  },
+  "users": {
+    "status": 200,
+    "rows": 20,
+    "keys": [
+      "id",
+      "name",
+      "email",
+      "phone",
+      "role",
+      "status",
+      "createdAt"
+    ]
+  },
+  "users?role=BUYER": {
+    "status": 200,
+    "rows": 20,
+    "keys": [
+      "id",
+      "name",
+      "email",
+      "phone",
+      "role",
+      "status",
+      "createdAt"
+    ]
+  },
+  "users?role=FPO": {
+    "status": 200,
+    "rows": 14,
+    "keys": [
+      "id",
+      "name",
+      "email",
+      "phone",
+      "role",
+      "status",
+      "createdAt"
+    ]
+  },
+  "users?role=FARMER": {
+    "status": 200,
+    "rows": 20,
+    "keys": [
+      "id",
+      "name",
+      "email",
+      "phone",
+      "role",
+      "status",
+      "createdAt"
+    ]
+  },
+  "orders": {
+    "status": 200,
+    "rows": 19,
+    "keys": [
+      "id",
+      "orderNumber",
+      "buyerId",
+      "farmerId",
+      "status",
+      "subtotal",
+      "transportCost",
+      "totalAmount",
+      "paymentStatus",
+      "deliveryDate",
+      "deliveredAt",
+      "shippingAddress"
+    ]
+  },
+  "payments": {
+    "status": 200,
+    "rows": 8,
+    "keys": [
+      "id",
+      "orderId",
+      "farmerId",
+      "amount",
+      "method",
+      "status",
+      "transactionId",
+      "paidAt",
+      "createdAt",
+      "updatedAt",
+      "order"
+    ]
+  },
+  "verify/farmers": {
+    "status": 200,
+    "rows": 20,
+    "keys": [
+      "id",
+      "userId",
+      "farmerId",
+      "village",
+      "district",
+      "state",
+      "pincode",
+      "totalLandArea",
+      "landUnit",
+      "verificationStatus",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  "analytics/summary": {
+    "status": 200,
+    "rows": 0,
+    "keys": []
+  },
+  "marketplace": {
+    "status": 200,
+    "rows": 27,
+    "keys": [
+      "id",
+      "farmerId",
+      "fpoId",
+      "cropId",
+      "cropName",
+      "quantity",
+      "availableQuantity",
+      "unit",
+      "expectedPrice",
+      "minimumOrderQuantity",
+      "qualityGrade",
+      "qualityScore"
+    ]
+  },
+  "suppliers": {
+    "status": 200,
+    "rows": 7,
+    "keys": [
+      "id",
+      "sellerType",
+      "sellerId",
+      "name",
+      "location",
+      "verificationStatus",
+      "rating",
+      "totalListings",
+      "crops",
+      "availableQuantity",
+      "totalOrders",
+      "completedOrders"
+    ]
+  },
+  "produce": {
+    "status": 200,
+    "rows": 12,
+    "keys": [
+      "id",
+      "farmerId",
+      "fpoId",
+      "cropId",
+      "cropName",
+      "quantity",
+      "availableQuantity",
+      "unit",
+      "expectedPrice",
+      "minimumOrderQuantity",
+      "qualityGrade",
+      "qualityScore"
+    ]
+  },
+  "farms": {
+    "status": 200,
+    "rows": 3,
+    "keys": [
+      "id",
+      "farmerId",
+      "name",
+      "location",
+      "totalArea",
+      "soilType",
+      "irrigationType",
+      "latitude",
+      "longitude",
+      "createdAt",
+      "updatedAt",
+      "plots"
+    ]
+  },
+  "notifications": {
+    "status": 200,
+    "rows": 11,
+    "keys": [
+      "id",
+      "userId",
+      "title",
+      "message",
+      "type",
+      "read",
+      "linkTo",
+      "metadata",
+      "createdAt",
+      "orderId",
+      "paymentId"
+    ]
+  },
+  "quality/scans": {
+    "status": 200,
+    "rows": 14,
+    "keys": [
+      "id",
+      "farmerId",
+      "listingId",
+      "cropId",
+      "imageUrl",
+      "status",
+      "overallScore",
+      "grade",
+      "confidence",
+      "createdAt",
+      "updatedAt",
+      "result"
+    ]
+  },
+  "mandi/prices/Tomato": {
+    "status": 200,
+    "rows": 3,
+    "keys": [
+      "id",
+      "marketId",
+      "cropId",
+      "date",
+      "minPrice",
+      "maxPrice",
+      "modalPrice",
+      "unit",
+      "crop",
+      "market"
+    ]
+  }
+}

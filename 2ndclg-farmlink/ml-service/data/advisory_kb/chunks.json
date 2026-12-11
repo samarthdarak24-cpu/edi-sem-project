@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "generated_at": "2026-11-29T20:33:36.877294+00:00",
+    "data_source": "ICAR/KVK-style DEMO SUMMARIES (not verbatim source text)",
+    "documents": [
+      {
+        "file": "fertiliser_wheat.md",
+        "document_title": "Wheat nutrient management (demo advisory)",
+        "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY for the KisanNexus RAG demo; not verbatim circular text. Confirm dose, source and timing with your local KVK and the latest state bulletin before use.",
+        "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+      },
+      {
+        "file": "icar_ipm_tomato.md",
+        "document_title": "ICAR/KVK demo advisory — tomato",
+        "source_title": "ICAR/KVK vegetable IPM guidance (demo excerpt; verify against the latest state KVK bulletin before field use)",
+        "source_url": "https://kvk.icar.gov.in/",
+        "publisher": "ICAR Krishi Vigyan Kendra portal",
+        "status": "DEMO SUMMARY, not verbatim guidance; confirm with local KVK before field use",
+        "keywords": "टमाटर, tomato, IPM, aphid, whitefly, sticky trap, nursery, irrigation, harvesting"
+      },
+      {
+        "file": "ipm_tomato.md",
+        "document_title": "Tomato IPM scouting and low-risk options (demo advisory)",
+        "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+        "source_url": "https://kvk.icar.gov.in/",
+        "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+        "status": "DEMO SUMMARY for the KisanNexus RAG demo; not verbatim source text. Confirm every recommendation and label with your local KVK before field use.",
+        "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+      },
+      {
+        "file": "kvk_fertiliser_wheat.md",
+        "document_title": "KVK demo advisory — wheat nutrient management",
+        "source_title": "State KVK wheat nutrient-management bulletin (demo excerpt; confirm local recommendation before use)",
+        "source_url": "https://icar.gov.in/",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY, not verbatim guidance; confirm with local KVK before field use",
+        "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management"
+      },
+      {
+        "file": "soil_health_seed_treatment.md",
+        "document_title": "Soil-borne disease and seed treatment (demo advisory)",
+        "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK.",
+        "keywords": "मिट्टी, soil, seed treatment, ट्राइकोडर्मा, Trichoderma, crop rotation, wilt, disease management, बीज उपचार"
+      },
+      {
+        "file": "tomato_early_blight.md",
+        "document_title": "Tomato early blight and fruit rot (demo advisory)",
+        "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY. Text below is a short summary written for the KisanNexus RAG demo. It is not a verbatim reproduction of the PDF; have the local KVK confirm recommendations before using them in the field.",
+        "keywords": "टमाटर, tomato, early blight, fruit rot, मancaozeb, पत्ती धब्बा, disease, spray"
+      },
+      {
+        "file": "tomato_fruit_borer_ipm.md",
+        "document_title": "Tomato fruit borer and leaf miner IPM (demo advisory)",
+        "source_title": "ICAR Kharif Agro-Advisory for Farmers 2021",
+        "source_url": "http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY. Not verbatim source text; verify dose and label with your KVK before spraying.",
+        "keywords": "टमाटर, tomato, fruit borer, leaf miner, फल छेदक, पत्ती खोदक, neem, NSKE, spinosad, ipm, pest"
+      },
+      {
+        "file": "tomato_nursery_transplant.md",
+        "document_title": "Tomato nursery and transplanting (demo advisory)",
+        "source_title": "ICAR English Kharif Agro-Advisories for Farmers 2025",
+        "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY. Short summary for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK before field use.",
+        "keywords": "टमाटर, tomato, nursery, transplant, spacing, seed treatment, रोपाई, अंतराल, बीज उपचार"
+      },
+      {
+        "file": "tomato_quality_temperature.md",
+        "document_title": "Tomato fruit quality, temperature and storage caution (demo advisory)",
+        "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+        "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+        "status": "DEMO SUMMARY for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK.",
+        "keywords": "टमाटर, tomato, temperature, quality, storage, cold chain, 21-24, pH, soil"
+      }
+    ],
+    "chunk_count": 28,
+    "retrieval": "keyword",
+    "embedding_model": null,
+    "embedding_error": "ImportError: DLL load failed while importing _swigfaiss: An Application Control policy has blocked this file.",
+    "model_version": "advisory-rag-v1",
+    "used_llm_key": false,
+    "smoke_test": {}
+  },
+  "chunks": [
+    {
+      "id": "fertiliser_wheat.md#Who this is for#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Who this is for",
+      "text": "A short reference entry for the KisanNexus offline advisory service. It summarises general nutrient-management practice for wheat and complements the existing entry `kvk_fertiliser_wheat.md`. It is not a substitute for a soil test report, a state KVK bulletin or the fertiliser label.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "fertiliser_wheat.md#Soil test first#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Soil test first",
+      "text": "Get the soil tested before deciding any nutrient programme, especially before applying micronutrients. The test result should drive the quantities; a generic recommendation cannot account for the farmer's existing soil fertility or for state-specific guidance.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "fertiliser_wheat.md#Organic matter before sowing#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Organic matter before sowing",
+      "text": "Apply well-decomposed farmyard manure (FYM) before sowing where it is available. Organic matter improves soil structure and nutrient retention and is a standard part of the ICAR/KVK nutrient-management guidance summarised here.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "fertiliser_wheat.md#Stage-wise nitrogen#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Stage-wise nitrogen",
+      "text": "Split nitrogen application across sowing, tillering and jointing rather than applying the full amount at once, so supply follows crop demand. The exact split and quantity must be taken from the local recommendation for the variety and sowing date; this entry deliberately gives no figures.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "fertiliser_wheat.md#Micronutrients and caution#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Micronutrients and caution",
+      "text": "Do not apply micronutrients without a soil-test indication or a specific local recommendation. Follow the label for any product used, keep records of what was applied and when, and contact the local KVK before changing a programme.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "fertiliser_wheat.md#Record keeping#0",
+      "file": "fertiliser_wheat.md",
+      "section": "Record keeping",
+      "text": "Keep a simple log of the soil-test result, FYM and fertiliser applied, the date and the growth stage. This makes the next season's decision evidence-based and lets a KVK officer give a more precise recommendation. Summarised from the public ICAR Rabi Agro-Advisory; no field trial, dose verification or local KVK approval was performed for this demo entry.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "id": "icar_ipm_tomato.md##0",
+      "file": "icar_ipm_tomato.md",
+      "section": "",
+      "text": "This file is used by the offline RAG fallback. The service returns the source name with every answer.",
+      "source_title": "ICAR/KVK vegetable IPM guidance (demo excerpt; verify against the latest state KVK bulletin before field use)",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "ICAR Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, aphid, whitefly, sticky trap, nursery, irrigation, harvesting"
+    },
+    {
+      "id": "ipm_tomato.md#Who this is for#0",
+      "file": "ipm_tomato.md",
+      "section": "Who this is for",
+      "text": "A short reference entry for the KisanNexus offline advisory service. It summarises general integrated-pest-management practice for tomato and is meant to be read together with the existing entries `icar_ipm_tomato.md`, `tomato_early_blight.md` and `tomato_fruit_borer_ipm.md`. It is not a substitute for a state KVK bulletin or a pesticide label.",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "id": "ipm_tomato.md#Scouting and monitoring#0",
+      "file": "ipm_tomato.md",
+      "section": "Scouting and monitoring",
+      "text": "Walk the field at least weekly from nursery onward and look at the underside of leaves, growing tips and flowers. Yellow sticky traps are a non-chemical way to monitor aphid and whitefly pressure and to decide whether intervention is needed. Record the date, the pest seen and the number of trapped insects so a trend can be judged rather than a single sighting.",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "id": "ipm_tomato.md#Cultural and physical measures#0",
+      "file": "ipm_tomato.md",
+      "section": "Cultural and physical measures",
+      "text": "Raise nursery plants in a well-drained bed and avoid overcrowding, which keeps humidity high around the foliage. Follow a crop rotation with non-solanaceous crops where feasible to reduce soil-borne inoculum. Remove and dispose of diseased plant material rather than leaving it in the bed. Irrigate at 7–10-day intervals in dry weather and avoid waterlogging; harvest at the mature-green to breaker stage for long-distance transport.",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "id": "ipm_tomato.md#Biocontrol and low-risk options#0",
+      "file": "ipm_tomato.md",
+      "section": "Biocontrol and low-risk options",
+      "text": "Where approved locally, biocontrol agents such as *Trichoderma* for soil-borne disease suppression and neem-based formulations for sucking pests are commonly recommended in IPM programmes. The advisory service deliberately does **not** supply a chemical dose: any spray decision, dose, waiting period and safety equipment must come from the current label and the local KVK recommendation. The KB never adds a dosage that is not present in an entry.",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "id": "ipm_tomato.md#Record keeping and safety#0",
+      "file": "ipm_tomato.md",
+      "section": "Record keeping and safety",
+      "text": "Keep a field log of scouting observations, interventions and harvest dates. Stop spraying before harvest only for the interval printed on the product label. If symptoms are unfamiliar or damage is severe, contact the local KVK or a qualified pest-management adviser rather than relying on this summary. Source checked against the public ICAR KVK portal; no field trial or local validation was performed for this demo entry.",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "id": "kvk_fertiliser_wheat.md##0",
+      "file": "kvk_fertiliser_wheat.md",
+      "section": "",
+      "text": "This file is used by the offline RAG fallback. The service returns the source name with every answer.",
+      "source_title": "State KVK wheat nutrient-management bulletin (demo excerpt; confirm local recommendation before use)",
+      "source_url": "https://icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management"
+    },
+    {
+      "id": "soil_health_seed_treatment.md#Soil-borne disease management#0",
+      "file": "soil_health_seed_treatment.md",
+      "section": "Soil-borne disease management",
+      "text": "Use resistant or tolerant varieties and follow crop rotation with non-cruciferous crops. Treat seed with Trichoderma harzianum @ 5 g per litre of water for one hour, followed by shade drying before sowing; this reduces soil-borne diseases. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Disease management\".)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "मिट्टी, soil, seed treatment, ट्राइकोडर्मा, Trichoderma, crop rotation, wilt, disease management, बीज उपचार"
+    },
+    {
+      "id": "soil_health_seed_treatment.md#Tomato wilt#0",
+      "file": "soil_health_seed_treatment.md",
+      "section": "Tomato wilt",
+      "text": "Apply lime @ 100 kg per acre before transplanting seedlings, grow only wilt-resistant varieties such as Arka Rakshak, Laxmi, Utkal Raja or Utkal Urbasi, avoid rainy days for transplanting, and select sandy soils for better crop growth and yield. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Horticulture / Tomato\".)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "मिट्टी, soil, seed treatment, ट्राइकोडर्मा, Trichoderma, crop rotation, wilt, disease management, बीज उपचार"
+    },
+    {
+      "id": "soil_health_seed_treatment.md#Nursery bed drenching#0",
+      "file": "soil_health_seed_treatment.md",
+      "section": "Nursery bed drenching",
+      "text": "In tomato, drench nursery beds with copper oxychloride @ 3 g per litre to protect seedlings from damping-off disease. (Source: ICAR Kharif Agro-Advisory for Farmers 2021, http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf.) This knowledge base contains only the quoted ICAR recommendations; it does not invent doses.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "मिट्टी, soil, seed treatment, ट्राइकोडर्मा, Trichoderma, crop rotation, wilt, disease management, बीज उपचार"
+    },
+    {
+      "id": "tomato_early_blight.md#Early blight#0",
+      "file": "tomato_early_blight.md",
+      "section": "Early blight",
+      "text": "Early blight first appears as small, isolated brown spots on leaves, and later on stems and fruits. When symptoms appear, the ICAR Rabi advisory recommends spraying Mancozeb @ 400 g or Tabuconazol @ 200 ml per 200 litres of water. Repeat the spray 10-15 days after the first spray. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Tomato / Disease management\".)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, early blight, fruit rot, मancaozeb, पत्ती धब्बा, disease, spray"
+    },
+    {
+      "id": "tomato_early_blight.md#Fruit rot#0",
+      "file": "tomato_early_blight.md",
+      "section": "Fruit rot",
+      "text": "Fruit rot is a major tomato disease seen under changing weather. The advisory recommends Mancozeb @ 400 g or Copper Oxychloride @ 300 g per 200 litres of water, repeated at a 15-day interval. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Tomato / Fruit Rot\".)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, early blight, fruit rot, मancaozeb, पत्ती धब्बा, disease, spray"
+    },
+    {
+      "id": "tomato_early_blight.md#Whiteflies#0",
+      "file": "tomato_early_blight.md",
+      "section": "Whiteflies",
+      "text": "Uproot and destroy affected plants to control the spread of whiteflies. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Tomato\".) Do not use a dose that is not printed in the linked source; contact your nearest KVK for local conditions and label instructions.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, early blight, fruit rot, मancaozeb, पत्ती धब्बा, disease, spray"
+    },
+    {
+      "id": "tomato_fruit_borer_ipm.md#Fruit borer#0",
+      "file": "tomato_fruit_borer_ipm.md",
+      "section": "Fruit borer",
+      "text": "For fruit borer in tomato, the ICAR Kharif 2021 advisory recommends profenophos @ 1 ml per litre of water, chlorpyriphos @ 2 ml per litre, or cypermethrin 10 EC @ 1 ml per litre. Biological options in the same advisory include sprays of Beauveria bassiana or Metarhizium anisopliae @ 1.5 litres per hectare, or Spinosad @ 0.4 ml per litre. (Source: ICAR Kharif Agro-Advisory for Farmers 2021, \"Plant protection / Vegetables\".)",
+      "source_title": "ICAR Kharif Agro-Advisory for Farmers 2021",
+      "source_url": "http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, fruit borer, leaf miner, फल छेदक, पत्ती खोदक, neem, NSKE, spinosad, ipm, pest"
+    },
+    {
+      "id": "tomato_fruit_borer_ipm.md#Leaf miner#0",
+      "file": "tomato_fruit_borer_ipm.md",
+      "section": "Leaf miner",
+      "text": "For leaf miner in tomato, the ICAR Kharif 2025 advisory suggests a neem powder/neem oil spray, and Spinosad for severe infestations. (Source: ICAR English Kharif Agro-Advisories for Farmers 2025, \"Tomato / Plant protection\".)",
+      "source_title": "ICAR Kharif Agro-Advisory for Farmers 2021",
+      "source_url": "http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, fruit borer, leaf miner, फल छेदक, पत्ती खोदक, neem, NSKE, spinosad, ipm, pest"
+    },
+    {
+      "id": "tomato_fruit_borer_ipm.md#Resistant varieties#0",
+      "file": "tomato_fruit_borer_ipm.md",
+      "section": "Resistant varieties",
+      "text": "Triple disease-resistant tomato varieties such as Arka Rakshak or Arka Samrat are recommended for higher yield in the ICAR Kharif advisory. (Source: ICAR Kharif Agro-Advisory for Farmers 2021.) Do not mix or increase these doses without local KVK advice; the RAG answer never adds a dose that is absent from the knowledge base.",
+      "source_title": "ICAR Kharif Agro-Advisory for Farmers 2021",
+      "source_url": "http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, fruit borer, leaf miner, फल छेदक, पत्ती खोदक, neem, NSKE, spinosad, ipm, pest"
+    },
+    {
+      "id": "tomato_nursery_transplant.md#Nursery and seed treatment#0",
+      "file": "tomato_nursery_transplant.md",
+      "section": "Nursery and seed treatment",
+      "text": "The ICAR Kharif 2025 advisory lists seed treatment options of Imidacloprid 70 WS @ 10 g/kg, Thiram 75 WP @ 2 g/kg, Trichoderma viride @ 4 g/kg or Azospirillum @ 200 g/kg. Seedlings can be dipped in an Azospirillum solution (400 g per litre of water) at transplanting. Metalaxyl MZ is suggested in the nursery to prevent root rot. (Source: ICAR Kharif Agro-Advisory 2025, \"Tomato\".)",
+      "source_title": "ICAR English Kharif Agro-Advisories for Farmers 2025",
+      "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, nursery, transplant, spacing, seed treatment, रोपाई, अंतराल, बीज उपचार"
+    },
+    {
+      "id": "tomato_nursery_transplant.md#Spacing and transplanting#0",
+      "file": "tomato_nursery_transplant.md",
+      "section": "Spacing and transplanting",
+      "text": "Recommended spacing is 75 cm x 45 cm under irrigation and 90 cm x 90 cm under rainfed conditions. Transplant seedlings at the 4-5 leaf stage (about half a foot tall) during May-June when soil moisture is adequate, and irrigate immediately after transplanting. Carry out regular weeding, remove diseased plants (roguing), and fill gaps. (Source: ICAR Kharif Agro-Advisory 2025, \"Tomato / Vegetable crops\".)",
+      "source_title": "ICAR English Kharif Agro-Advisories for Farmers 2025",
+      "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, nursery, transplant, spacing, seed treatment, रोपाई, अंतराल, बीज उपचार"
+    },
+    {
+      "id": "tomato_nursery_transplant.md#Irrigation and intercropping#0",
+      "file": "tomato_nursery_transplant.md",
+      "section": "Irrigation and intercropping",
+      "text": "Irrigation is scheduled once in 5-7 days in red soil and once in 15-17 days in black soil. Intercropping with marigold, onion or Bt cotton and border cropping with hybrid maize or sorghum are encouraged. (Source: ICAR Kharif Agro-Advisory 2025, \"Tomato\".) Only doses and intervals listed in the linked ICAR advisory are included here. Ask the local KVK for state-specific varieties and dates.",
+      "source_title": "ICAR English Kharif Agro-Advisories for Farmers 2025",
+      "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, nursery, transplant, spacing, seed treatment, रोपाई, अंतराल, बीज उपचार"
+    },
+    {
+      "id": "tomato_quality_temperature.md#Temperature and soil for fruit quality#0",
+      "file": "tomato_quality_temperature.md",
+      "section": "Temperature and soil for fruit quality",
+      "text": "Tomato is a warm-season crop. The best fruit colour and quality is obtained at a temperature range of 21-24 degrees Celsius. Well-drained sandy or red loam soils rich in organic matter with a soil pH range of 6.0-7.0 are considered ideal. (Source: ICAR Rabi Agro-Advisory 2021-22, \"Tomato\".)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, temperature, quality, storage, cold chain, 21-24, pH, soil"
+    },
+    {
+      "id": "tomato_quality_temperature.md#Harvest and handling#0",
+      "file": "tomato_quality_temperature.md",
+      "section": "Harvest and handling",
+      "text": "Mature vegetables should be harvested early in the morning. (Source: ICAR Kharif Agro-Advisory for Farmers 2021, http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf.)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, temperature, quality, storage, cold chain, 21-24, pH, soil"
+    },
+    {
+      "id": "tomato_quality_temperature.md#Important cold-chain caveat#0",
+      "file": "tomato_quality_temperature.md",
+      "section": "Important cold-chain caveat",
+      "text": "The KisanNexus IoT alert threshold of 2-8 degrees Celsius applies to the cold-chain monitor template and is NOT a tomato storage recommendation. The linked ICAR advisory quotes 21-24 degrees Celsius for best tomato fruit colour and quality. Do not store tomatoes at 2-8 degrees Celsius on the basis of this knowledge base; ask your KVK or a post-harvest specialist for crop-specific storage.",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "keywords": "टमाटर, tomato, temperature, quality, storage, cold chain, 21-24, pH, soil"
+    }
+  ]
+}

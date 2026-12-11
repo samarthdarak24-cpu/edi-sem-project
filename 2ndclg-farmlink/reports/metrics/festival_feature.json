@@ -1,0 +1,35 @@
+{
+  "item": "P-05",
+  "calendar_file": "ml-service/data/festivals.csv",
+  "columns": ["date", "name"],
+  "rows": 32,
+  "first_date": "2024-01-26",
+  "last_date": "2027-12-25",
+  "feature_name": "festival_wk",
+  "feature_definition": "Weeks from the row's ISO-week Monday to the Monday of the next festival in festivals.csv; 0 in the festival week, capped at 8. When the calendar ends, the annual cycle repeats.",
+  "consumed_by": [
+    "ml-service/training/features.py:load_festivals()",
+    "ml-service/training/features.py:festival_week()",
+    "ml-service/training/features.py:build_features()"
+  ],
+  "sample_feature_values": [
+    {"date": "2026-03-02", "nearest_festival": "Holi", "festival_wk": 0.0},
+    {"date": "2026-03-09", "nearest_festival": "Eid-ul-Fitr", "festival_wk": 1.0},
+    {"date": "2026-10-26", "nearest_festival": "Diwali", "festival_wk": 1.0},
+    {"date": "2026-11-02", "nearest_festival": "Diwali", "festival_wk": 0.0},
+    {"date": "2026-07-01", "nearest_festival": "Independence Day", "festival_wk": 6.0}
+  ],
+  "feature_frame_check": {
+    "rows_after_warmup": 78,
+    "festival_wk_min": 0.0,
+    "festival_wk_max": 8.0,
+    "distinct_values": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]
+  },
+  "verification": {
+    "command": "cd ml-service && python -c \"import sys; sys.path.insert(0,'training'); from features import load_festivals, festival_week; f=load_festivals(); print(len(f), f[0], f[-1], festival_week('2026-11-02', f))\"",
+    "output": "32 (Timestamp('2024-01-26 00:00:00'), 'Republic Day') (Timestamp('2027-12-25 00:00:00'), 'Christmas') 0.0",
+    "backend_job_check": "python -m app.jobs.ingest_festivals",
+    "ml_tests": "cd ml-service && python -m pytest -q tests/test_ml.py -> 16 passed"
+  },
+  "generated_at": "2026-11-29"
+}

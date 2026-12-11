@@ -1,0 +1,55 @@
+text,intent
+टमाटर का भाव क्या है,price_query
+गेहूँ का भाव क्या है,price_query
+प्याज का भाव क्या है,price_query
+टमाटर की कीमत बताओ,price_query
+गेहूँ की कीमत बताओ,price_query
+प्याज की कीमत बताओ,price_query
+टमाटर का दाम जानना है,price_query
+गेहूँ का दाम जानना है,price_query
+प्याज का दाम जानना है,price_query
+मौसम की जानकारी दो,weather_advisory
+मौसम की जानकारी दो कृपया,weather_advisory
+मौसम की जानकारी दो आज,weather_advisory
+मौसम कैसा है,weather_advisory
+मौसम कैसा है कृपया,weather_advisory
+मौसम कैसा है आज,weather_advisory
+बारिश होगी क्या,weather_advisory
+बारिश होगी क्या कृपया,weather_advisory
+बारिश होगी क्या आज,weather_advisory
+योजना के बारे में बताओ,scheme_info
+योजना के बारे में बताओ कृपया,scheme_info
+योजना के बारे में बताओ आज,scheme_info
+सरकारी योजना कौन सी है,scheme_info
+सरकारी योजना कौन सी है कृपया,scheme_info
+सरकारी योजना कौन सी है आज,scheme_info
+सब्सिडी मिलेगी क्या,scheme_info
+सब्सिडी मिलेगी क्या कृपया,scheme_info
+सब्सिडी मिलेगी क्या आज,scheme_info
+खरीदार जोड़ो,market_linkage
+खरीदार जोड़ो कृपया,market_linkage
+खरीदार जोड़ो आज,market_linkage
+खरीदार चाहिए,market_linkage
+खरीदार चाहिए कृपया,market_linkage
+खरीदार चाहिए आज,market_linkage
+मंडी में बेचना है,market_linkage
+मंडी में बेचना है कृपया,market_linkage
+मंडी में बेचना है आज,market_linkage
+शिकायत दर्ज करो,complaint
+शिकायत दर्ज करो कृपया,complaint
+शिकायत दर्ज करो आज,complaint
+मेरी शिकायत सुनो,complaint
+मेरी शिकायत सुनो कृपया,complaint
+मेरी शिकायत सुनो आज,complaint
+भुगतान की समस्या है,complaint
+भुगतान की समस्या है कृपया,complaint
+भुगतान की समस्या है आज,complaint
+मेरे आर्डर दिखाओ,navigation
+मेरे आर्डर दिखाओ कृपया,navigation
+मेरे आर्डर दिखाओ आज,navigation
+आर्डर कहाँ देखें,navigation
+आर्डर कहाँ देखें कृपया,navigation
+आर्डर कहाँ देखें आज,navigation
+ऐप में कहाँ जाऊँ,navigation
+ऐप में कहाँ जाऊँ कृपया,navigation
+ऐप में कहाँ जाऊँ आज,navigation

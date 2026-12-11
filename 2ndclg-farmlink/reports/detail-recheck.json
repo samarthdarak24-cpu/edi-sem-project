@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-10T11:18:47.340Z",
+  "results": [
+    {
+      "url": "/buyer/orders/cmx2w6uvr000375owu62nevz9",
+      "status": "PASS",
+      "textLen": 1483,
+      "errors": {
+        "console": [],
+        "http": []
+      }
+    },
+    {
+      "url": "/buyer/requirements/cmx7dqqfw000175ogn9sltxs8",
+      "status": "PASS",
+      "textLen": 2139,
+      "errors": {
+        "console": [],
+        "http": []
+      }
+    }
+  ]
+}

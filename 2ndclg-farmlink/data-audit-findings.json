@@ -1,0 +1,8 @@
+{
+  "findings": [
+    "fpo/settlements: no rows rendered at all",
+    "fpo/procurement: no rows rendered at all"
+  ],
+  "checks": 33,
+  "failures": 2
+}

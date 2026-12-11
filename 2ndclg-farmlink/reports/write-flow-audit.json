@@ -1,0 +1,368 @@
+{
+  "tag": "QA979091336",
+  "at": "2026-12-11T08:51:37.373Z",
+  "pass": 60,
+  "fail": 0,
+  "cases": [
+    {
+      "name": "LOGIN farmer",
+      "ok": true,
+      "status": 200,
+      "detail": "farmer@demo.com -> FARMER"
+    },
+    {
+      "name": "LOGIN fpo",
+      "ok": true,
+      "status": 200,
+      "detail": "fpo@demo.com -> FPO"
+    },
+    {
+      "name": "LOGIN buyer",
+      "ok": true,
+      "status": 200,
+      "detail": "buyer@demo.com -> BUYER"
+    },
+    {
+      "name": "LOGIN admin",
+      "ok": true,
+      "status": 200,
+      "detail": "admin@demo.com -> ADMIN"
+    },
+    {
+      "name": "CROP CATALOG",
+      "ok": true,
+      "status": 200,
+      "detail": "11 crops; using Tomato (cmudv40qs000wyiw0dzvizjyi)"
+    },
+    {
+      "name": "FARMER create marketplace listing",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"id\":\"cmxiqydhb00bm750chrx1k1p8\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":8,\"availableQuantity\":8,\"u"
+    },
+    {
+      "name": "DB persistence: listing row",
+      "ok": true,
+      "status": 200,
+      "detail": "Tomato 8 qtl @ 3100"
+    },
+    {
+      "name": "BUYER reads farmer listing",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"id\":\"cmxiqydhb00bm750chrx1k1p8\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":8,\"availableQuantity\":8,\"u"
+    },
+    {
+      "name": "CROSS-ROLE farmer listing visible to buyer marketplace",
+      "ok": true,
+      "status": 200,
+      "detail": "45 listings"
+    },
+    {
+      "name": "CROSS-ROLE listing visible in public marketplace",
+      "ok": true,
+      "status": 200,
+      "detail": "45 total"
+    },
+    {
+      "name": "FARMER update produce quantity",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydhb00bm750chrx1k1p8\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":8,\""
+    },
+    {
+      "name": "FARMER publish produce",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydhb00bm750chrx1k1p8\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":8,\""
+    },
+    {
+      "name": "FARMER patch listing price",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"id\":\"cmxiqydhb00bm750chrx1k1p8\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":8,\"availableQuantity\":6,\"u"
+    },
+    {
+      "name": "FARMER POST /api/produce",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"id\":\"cmxiqydnt00bs750cng167xlv\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":2,\"availableQuantity\":2,\"u"
+    },
+    {
+      "name": "FARMER POST /api/farmer/produce (name-only)",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydob00bu750c1e8fkg05\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"fpoId\":null,\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"cropName\":\"Tomato\",\"quantity\":3,\""
+    },
+    {
+      "name": "FARMER update profile",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmudv40p5000jyiw0qx3n1xki\",\"userId\":\"cmudv40ku0000yiw0xoaun9v6\",\"farmerId\":\"F102\",\"village\":\"Ozar\",\"district\":\"Pune\",\"state\":\"Maharashtra\",\"pincode\":\""
+    },
+    {
+      "name": "FARMER create traceability batch",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"id\":\"cmxiqydqu00by750cd7vmhupm\",\"batchCode\":\"QA979091336-BATCH\",\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"quantity\":4,\"unit\":\"qtl\",\"origin\":\"QA"
+    },
+    {
+      "name": "FARMER add traceability event",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"id\":\"cmxiqydrr00c2750c8pbaoutm\",\"batchId\":\"cmxiqydqu00by750cd7vmhupm\",\"eventType\":\"HARVESTED\",\"description\":\"QA979091336 harvest event\",\"location\":\"Nashik\",\"timestamp\":\"2026-12-1"
+    },
+    {
+      "name": "FARMER add event by batchCode",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydt300c5750cr1imbchi\",\"batchId\":\"cmxiqydqu00by750cd7vmhupm\",\"eventType\":\"QUALITY_CHECK\",\"description\":\"QA979091336 quality check\",\"location\":\"QA9"
+    },
+    {
+      "name": "CROSS-ROLE buyer reads farmer batch",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"id\":\"cmxiqydqu00by750cd7vmhupm\",\"batchCode\":\"QA979091336-BATCH\",\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"quantity\":4,\"unit\":\"qtl\",\"origin\":\"QA"
+    },
+    {
+      "name": "FARMER mark notification read",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"id\":\"cmxiqpare00bb750ckddjc1q4\",\"userId\":\"cmudv40ku0000yiw0xoaun9v6\",\"title\":\"💰 Payment secured\",\"message\":\"₹142.8 is secured in escrow for Order KNX-621848. You can safely prep"
+    },
+    {
+      "name": "FARMER mark all notifications read",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true}"
+    },
+    {
+      "name": "FARMER quality analyze (image -> DB scan)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"scan\":{\"id\":\"cmxiqyeix00c8750coikif9zz\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"listingId\":\"cmxiqydhb00bm750chrx1k1p8\",\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"imageUrl\":\"data:image"
+    },
+    {
+      "name": "BUYER publish requirement (RFQ)",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqyeke00cg750cwnja4qma\",\"requirementCode\":\"RFQ-MXIQYEKD\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"cropName\":\"Tomato\",\"variety\":null,\"quantity\":500,\"u"
+    },
+    {
+      "name": "DB persistence: requirement row",
+      "ok": true,
+      "status": 200,
+      "detail": "RFQ-MXIQYEKD 500kg"
+    },
+    {
+      "name": "CROSS-ROLE FPO sees buyer requirement",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"requirements\":[{\"id\":\"cmxg68h1s005p757oxud9uqsj\",\"requirementCode\":\"RFQ-SEED-MXG68H1Q-0\",\"buyerId\":\"cmupvkxm9000iyij4rhpzy1u1\",\"cropNam"
+    },
+    {
+      "name": "CROSS-ROLE FPO got requirement notification",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"notifications\":[{\"id\":\"cmxiqyekp00cj750cjk1v0vld\",\"userId\":\"cmudv40mn0007yiw01c7474zy\",\"title\":\"New buyer requirement\",\"message\":\"FreshMart Foods needs 500 kg"
+    },
+    {
+      "name": "BUYER run supplier matching",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"requirementId\":\"cmxiqyeke00cg750cwnja4qma\",\"matches\":[{\"supplierType\":\"FARMER\",\"supplierId\":\"cmuoo42kw000byircfasy228e\",\"supplierName\":\"Meena Bhosale\",\"lis"
+    },
+    {
+      "name": "BUYER place order on farmer listing",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"id\":\"cmxiqyes400d8750cw8yv20pu\",\"orderNumber\":\"KNX-093843\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"status\":\"PENDING_PAYMENT\",\"subtotal\":3200"
+    },
+    {
+      "name": "REALTIME farmer socket gets NEW_ORDER",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"type\":\"NEW_ORDER\",\"orderNumber\":\"KNX-093843\",\"status\":\"PENDING_PAYMENT\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"timestamp\":\"2026-12-11T08:51:33.892Z\"}"
+    },
+    {
+      "name": "DB persistence: order + items + payment + timeline",
+      "ok": true,
+      "status": 200,
+      "detail": "KNX-093843 PENDING_PAYMENT items=1 payment=true timeline=1"
+    },
+    {
+      "name": "CROSS-ROLE farmer sees buyer order",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"orders\":[{\"id\":\"cmxiqyes400d8750cw8yv20pu\",\"orderNumber\":\"KNX-093843\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyi"
+    },
+    {
+      "name": "BUYER sees own order",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"orders\":[{\"id\":\"cmxiqyes400d8750cw8yv20pu\",\"orderNumber\":\"KNX-093843\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyi"
+    },
+    {
+      "name": "FPO order feed reads after buyer write",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"orders\":[{\"id\":\"cmxiqoal600ah750c828t5dow\",\"orderNumber\":\"KNX-621848\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyi"
+    },
+    {
+      "name": "BUYER pay order (escrow lock)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"payment\":{\"id\":\"cmxiqyes900dd750cis3og2zq\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"amount\":3264,\"method\":\"UPI\",\"status\":\"PAID\",\"transactionI"
+    },
+    {
+      "name": "Escrow row created & held",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"id\":\"cmxiqyfla00dk750ckg214f6t\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"paymentId\":\"cmxiqyes900dd750cis3og2zq\",\"amount\":3264,\"currency\":\"INR\",\"status\":\"HELD\",\"paymentProvider\":\"RA"
+    },
+    {
+      "name": "CROSS-ROLE farmer sees new payment",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"payments\":[{\"id\":\"cmxiqyes900dd750cis3og2zq\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"amount\":3264"
+    },
+    {
+      "name": "FARMER accept buyer order",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqyes400d8750cw8yv20pu\",\"orderNumber\":\"KNX-093843\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"status\":\"CONFIRMED"
+    },
+    {
+      "name": "GUARD FPO cannot act on farmer order",
+      "ok": true,
+      "status": 403,
+      "detail": "{\"success\":false,\"message\":\"This order does not belong to your FPO\",\"errorCode\":\"FORBIDDEN\",\"timestamp\":\"2026-12-11T08:51:35.150Z\"}"
+    },
+    {
+      "name": "GUARD buyer cannot force order status",
+      "ok": true,
+      "status": 403,
+      "detail": "{\"error\":\"Not your order\"}"
+    },
+    {
+      "name": "FARMER ship order (payment secured)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqyes400d8750cw8yv20pu\",\"orderNumber\":\"KNX-093843\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"status\":\"SHIPPED\","
+    },
+    {
+      "name": "REALTIME buyer socket gets ORDER_STATUS_UPDATE",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"type\":\"ORDER_STATUS_UPDATE\",\"status\":\"SHIPPED\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"timestamp\":\"2026-12-11T08:51:35.229Z\"}"
+    },
+    {
+      "name": "REALTIME farmer socket gets ORDER_STATUS_UPDATE",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"type\":\"ORDER_STATUS_UPDATE\",\"status\":\"SHIPPED\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"timestamp\":\"2026-12-11T08:51:35.229Z\"}"
+    },
+    {
+      "name": "FARMER create shipment for order",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"shipment\":{\"id\":\"cmxiqygt800e3750c7ks6drut\",\"shipmentCode\":\"SHP-MXIQYGT7\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"vehicleId\":\"cmun9odt20005yikolvr5qio9\",\"st"
+    },
+    {
+      "name": "BUYER confirm delivery (release escrow)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"escrow\":{\"id\":\"cmxiqyfla00dk750ckg214f6t\",\"orderId\":\"cmxiqyes400d8750cw8yv20pu\",\"paymentId\":\"cmxiqyes900dd750cis3og2zq\",\"amount\":3264,\"currency\":\"INR\",\"status\":\"RELEASED\",\"paymen"
+    },
+    {
+      "name": "DB persistence: escrow released",
+      "ok": true,
+      "status": 200,
+      "detail": "RELEASED"
+    },
+    {
+      "name": "BUYER submit offer",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqyh0q00ep750c5aa1vlg0\",\"orderNumber\":\"KNX-OFR-096745\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"status\":\"PENDI"
+    },
+    {
+      "name": "BUYER cancel order (stock returned)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqyh0q00ep750c5aa1vlg0\",\"orderNumber\":\"KNX-OFR-096745\",\"buyerId\":\"cmudv4121002iyiw0f372029l\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"status\":\"CANCE"
+    },
+    {
+      "name": "BUYER update profile",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmudv4121002iyiw0f372029l\",\"companyName\":\"FreshMart Foods\",\"contactPerson\":\"Rajesh Sharma\",\"email\":\"buyer@demo.com\",\"phone\":\"+91 87654 32109\",\"locatio"
+    },
+    {
+      "name": "BUYER matching preview",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"weights\":{\"quantity\":0.3,\"quality\":0.2,\"price\":0.2,\"distance\":0.1,\"delivery\":0.1,\"reliability\":0.1},\"matches\":[{\"supplierType\":\"FARMER\",\"supplierId\":\"cmuoo"
+    },
+    {
+      "name": "FPO update profile",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmudv40mn0007yiw01c7474zy\",\"name\":\"Sahyadri Cooperative FPO\",\"email\":\"fpo@demo.com\",\"phone\":\"+91 76543 21098\",\"password\":\"$2a$10$/eGAEMBgSIZeAR6pBeVMK"
+    },
+    {
+      "name": "FPO add item to aggregation batch",
+      "ok": true,
+      "status": 201,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydqu00by750cd7vmhupm\",\"batchCode\":\"QA979091336-BATCH\",\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"quantity\":6,\"u"
+    },
+    {
+      "name": "DB persistence: FPO aggregation raised batch quantity",
+      "ok": true,
+      "status": 200,
+      "detail": "batch quantity=6"
+    },
+    {
+      "name": "FPO advance batch status",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"id\":\"cmxiqydqu00by750cd7vmhupm\",\"batchCode\":\"QA979091336-BATCH\",\"cropId\":\"cmudv40qs000wyiw0dzvizjyi\",\"farmerId\":\"cmudv40p5000jyiw0qx3n1xki\",\"quantity\":6,\"u"
+    },
+    {
+      "name": "FPO aggregation feed reads written batch",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"batches\":[{\"id\":\"cmxiqydqu00by750cd7vmhupm\",\"batchCode\":\"QA979091336-BATCH\",\"status\":\"GRADED\",\"value\":18120,\"createdAt\":\"2026-12-11T08:"
+    },
+    {
+      "name": "FPO requirement feed (buyer data)",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"requirements\":[{\"id\":\"cmxg68h1s005p757oxud9uqsj\",\"requirementCode\":\"RFQ-SEED-MXG68H1Q-0\",\"buyerId\":\"cmupvkxm9000iyij4rhpzy1u1\",\"cropNam"
+    },
+    {
+      "name": "FPO inventory reflects writes",
+      "ok": true,
+      "status": 200,
+      "detail": "{\"success\":true,\"data\":{\"inventory\":[{\"cropId\":\"cmudv40qy0014yiw0m04pq5ja\",\"cropName\":\"Wheat\",\"category\":\"Cereal\",\"available\":30000,\"sold\":0,\"value\":735000,\"avg"
+    },
+    {
+      "name": "GUARD buyer cannot create farmer listing",
+      "ok": true,
+      "status": 403,
+      "detail": "{\"error\":\"Only farmers can create listings\"}"
+    },
+    {
+      "name": "GUARD farmer cannot publish buyer RFQ",
+      "ok": true,
+      "status": 403,
+      "detail": "{\"error\":\"Access denied. Requires role: BUYER\"}"
+    },
+    {
+      "name": "GUARD oversell rejected",
+      "ok": true,
+      "status": 409,
+      "detail": "{\"error\":\"Only 6 qtl available for Tomato\"}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "data_source": "SIMULATED",
+  "label": "SIMULATED",
+  "caption": "SIMULATED pilot projection \u2014 illustrative scenario, not observed user outcomes",
+  "note": "Illustrative only. Figures come from a deterministic scenario seed; no real participants, no field pilot, no measured outcomes.",
+  "participants": 0,
+  "real_user_count": 0,
+  "simulated_farmer_count": 25,
+  "duration_weeks_simulated": 6,
+  "income_change_pct": 12.21,
+  "post_harvest_loss_change_pct": -12.7,
+  "hours_to_find_buyer": 4.47,
+  "transparency_score": 4.36,
+  "fpo_volume_quintals": 297.37,
+  "method": "Deterministic scenario model (Python random.Random seed=20261129); no participant data was collected or used.",
+  "generated_by": "scripts/simulate_pilot.py"
+}

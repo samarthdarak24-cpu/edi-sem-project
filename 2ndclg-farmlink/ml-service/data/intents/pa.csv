@@ -1,0 +1,55 @@
+text,intent
+ਟਮਾਟਰ ਦਾ ਭਾਅ ਕੀ ਹੈ,price_query
+ਕਣਕ ਦਾ ਭਾਅ ਕੀ ਹੈ,price_query
+ਪਿਆਜ਼ ਦਾ ਭਾਅ ਕੀ ਹੈ,price_query
+ਟਮਾਟਰ ਦੀ ਕੀਮਤ ਦੱਸੋ,price_query
+ਕਣਕ ਦੀ ਕੀਮਤ ਦੱਸੋ,price_query
+ਪਿਆਜ਼ ਦੀ ਕੀਮਤ ਦੱਸੋ,price_query
+ਟਮਾਟਰ ਦਾ ਰੇਟ ਜਾਣਨਾ ਹੈ,price_query
+ਕਣਕ ਦਾ ਰੇਟ ਜਾਣਨਾ ਹੈ,price_query
+ਪਿਆਜ਼ ਦਾ ਰੇਟ ਜਾਣਨਾ ਹੈ,price_query
+ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਦਿਓ,weather_advisory
+ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਦਿਓ ਕਿਰਪਾ ਕਰਕੇ,weather_advisory
+ਮੌਸਮ ਦੀ ਜਾਣਕਾਰੀ ਦਿਓ ਅੱਜ,weather_advisory
+ਮੌਸਮ ਕਿਵੇਂ ਹੈ,weather_advisory
+ਮੌਸਮ ਕਿਵੇਂ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,weather_advisory
+ਮੌਸਮ ਕਿਵੇਂ ਹੈ ਅੱਜ,weather_advisory
+ਕੀ ਮੀਂਹ ਪਵੇਗਾ,weather_advisory
+ਕੀ ਮੀਂਹ ਪਵੇਗਾ ਕਿਰਪਾ ਕਰਕੇ,weather_advisory
+ਕੀ ਮੀਂਹ ਪਵੇਗਾ ਅੱਜ,weather_advisory
+ਸਕੀਮ ਬਾਰੇ ਦੱਸੋ,scheme_info
+ਸਕੀਮ ਬਾਰੇ ਦੱਸੋ ਕਿਰਪਾ ਕਰਕੇ,scheme_info
+ਸਕੀਮ ਬਾਰੇ ਦੱਸੋ ਅੱਜ,scheme_info
+ਸਰਕਾਰੀ ਸਕੀਮ ਕਿਹੜੀ ਹੈ,scheme_info
+ਸਰਕਾਰੀ ਸਕੀਮ ਕਿਹੜੀ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,scheme_info
+ਸਰਕਾਰੀ ਸਕੀਮ ਕਿਹੜੀ ਹੈ ਅੱਜ,scheme_info
+ਸਬਸਿਡੀ ਮਿਲੇਗੀ,scheme_info
+ਸਬਸਿਡੀ ਮਿਲੇਗੀ ਕਿਰਪਾ ਕਰਕੇ,scheme_info
+ਸਬਸਿਡੀ ਮਿਲੇਗੀ ਅੱਜ,scheme_info
+ਖਰੀਦਦਾਰ ਜੋੜੋ,market_linkage
+ਖਰੀਦਦਾਰ ਜੋੜੋ ਕਿਰਪਾ ਕਰਕੇ,market_linkage
+ਖਰੀਦਦਾਰ ਜੋੜੋ ਅੱਜ,market_linkage
+ਖਰੀਦਦਾਰ ਚਾਹੀਦਾ ਹੈ,market_linkage
+ਖਰੀਦਦਾਰ ਚਾਹੀਦਾ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,market_linkage
+ਖਰੀਦਦਾਰ ਚਾਹੀਦਾ ਹੈ ਅੱਜ,market_linkage
+ਮੰਡੀ ਵਿੱਚ ਵੇਚਣਾ ਹੈ,market_linkage
+ਮੰਡੀ ਵਿੱਚ ਵੇਚਣਾ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,market_linkage
+ਮੰਡੀ ਵਿੱਚ ਵੇਚਣਾ ਹੈ ਅੱਜ,market_linkage
+ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ,complaint
+ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ ਕਿਰਪਾ ਕਰਕੇ,complaint
+ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ ਅੱਜ,complaint
+ਮੇਰੀ ਸ਼ਿਕਾਇਤ ਸੁਣੋ,complaint
+ਮੇਰੀ ਸ਼ਿਕਾਇਤ ਸੁਣੋ ਕਿਰਪਾ ਕਰਕੇ,complaint
+ਮੇਰੀ ਸ਼ਿਕਾਇਤ ਸੁਣੋ ਅੱਜ,complaint
+ਭੁਗਤਾਨ ਦੀ ਸਮੱਸਿਆ ਹੈ,complaint
+ਭੁਗਤਾਨ ਦੀ ਸਮੱਸਿਆ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,complaint
+ਭੁਗਤਾਨ ਦੀ ਸਮੱਸਿਆ ਹੈ ਅੱਜ,complaint
+ਮੇਰੇ ਆਰਡਰ ਦਿਖਾਓ,navigation
+ਮੇਰੇ ਆਰਡਰ ਦਿਖਾਓ ਕਿਰਪਾ ਕਰਕੇ,navigation
+ਮੇਰੇ ਆਰਡਰ ਦਿਖਾਓ ਅੱਜ,navigation
+ਆਰਡਰ ਕਿੱਥੇ ਵੇਖੀਏ,navigation
+ਆਰਡਰ ਕਿੱਥੇ ਵੇਖੀਏ ਕਿਰਪਾ ਕਰਕੇ,navigation
+ਆਰਡਰ ਕਿੱਥੇ ਵੇਖੀਏ ਅੱਜ,navigation
+ਐਪ ਵਿੱਚ ਕਿੱਥੇ ਜਾਣਾ ਹੈ,navigation
+ਐਪ ਵਿੱਚ ਕਿੱਥੇ ਜਾਣਾ ਹੈ ਕਿਰਪਾ ਕਰਕੇ,navigation
+ਐਪ ਵਿੱਚ ਕਿੱਥੇ ਜਾਣਾ ਹੈ ਅੱਜ,navigation

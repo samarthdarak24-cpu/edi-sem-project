@@ -1,0 +1,16 @@
+{
+  "data_source": "SYNTHETIC",
+  "model": "IsolationForest(n_estimators=200, contamination=0.02)",
+  "precision": 0.923,
+  "recall": 1.0,
+  "normal_count": 900,
+  "synthetic_anomaly_count": 60,
+  "features": [
+    "price_dev_vs_fair",
+    "qty_zscore_for_crop",
+    "buyer_orders_24h",
+    "account_age_days",
+    "hour_of_day",
+    "repeat_pair_ratio"
+  ]
+}

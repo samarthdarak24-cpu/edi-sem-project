@@ -1,0 +1,57 @@
+[
+  {
+    "arrival_date": "29/11/2026",
+    "state": "Maharashtra",
+    "district": "Pune",
+    "market": "Pune",
+    "commodity": "Tomato",
+    "variety": "Hybrid",
+    "min_price": 1800,
+    "max_price": 2400,
+    "modal_price": 2100
+  },
+  {
+    "arrival_date": "29/11/2026",
+    "state": "Maharashtra",
+    "district": "Nashik",
+    "market": "Nashik",
+    "commodity": "Onion",
+    "variety": "Red",
+    "min_price": 1600,
+    "max_price": 2200,
+    "modal_price": 1950
+  },
+  {
+    "arrival_date": "29/11/2026",
+    "state": "Maharashtra",
+    "district": "Nagpur",
+    "market": "Nagpur",
+    "commodity": "Wheat",
+    "variety": "Sharbati",
+    "min_price": 2300,
+    "max_price": 2800,
+    "modal_price": 2550
+  },
+  {
+    "arrival_date": "29/11/2026",
+    "state": "Karnataka",
+    "district": "Bengaluru",
+    "market": "Bengaluru",
+    "commodity": "Potato",
+    "variety": "Jyoti",
+    "min_price": 1400,
+    "max_price": 1900,
+    "modal_price": 1650
+  },
+  {
+    "arrival_date": "29/11/2026",
+    "state": "Karnataka",
+    "district": "Belgaum",
+    "market": "Belgaum",
+    "commodity": "Maize",
+    "variety": "Yellow",
+    "min_price": 2000,
+    "max_price": 2400,
+    "modal_price": 2200
+  }
+]

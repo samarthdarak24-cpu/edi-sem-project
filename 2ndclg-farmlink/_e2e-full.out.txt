@@ -1,0 +1,83 @@
+
+=== STEP 1: FARMER LOGIN (real login form API + session) ===
+  PASS  farmer login returns session — Samarth Patil / FARMER
+  PASS  farmer dashboard renders with real identity — Namaste, Samarth Patil! 👋
+
+=== STEP 2: FARMER QUALITY SCAN (500 kg tomato lot) ===
+  FAIL  quality scan completed and rendered — score/grade visible, body=40
+
+=== STEP 3: FARMER PUBLISHES 500 kg TOMATO LOT ===
+  PASS  Add Produce modal opens
+  PASS  produce published through the UI — page body=1963
+        (produce publish) 1 bad: GET https://images.unsplash.com/photo-1541344999736-4a98982f3427?auto=format&fit=crop&w=600&q=80 :: net::ERR_B
+  PASS  500 kg Tomato lot exists in DB — cmuojls3f0003yi58i7r04zar status=ACTIVE avail=500
+
+=== STEP 4: FARMER SEES THE LOT IN OWN PRODUCE LIST ===
+  PASS  new lot visible on farmer produce page — {"has500":true,"hasTomato":true}
+
+=== STEP 5: BUYER CREATES 500 kg TOMATO REQUIREMENT ===
+  PASS  buyer login returns session — Rajesh Sharma
+  PASS  requirement form opens
+  PASS  requirement published via UI — body=1472
+  PASS  requirement row exists in DB — RFQ-MUOJM3L0 500 kg PROPOSALS_AVAILABLE
+  PASS  AI matching ran at publish time — PROPOSALS_AVAILABLE
+
+=== STEP 6: AI MATCHING — SCORED, EXPLAINABLE ===
+  PASS  supplier matches page renders — body=15011
+  FAIL  match scores render
+  PASS  explainable reasons render
+  PASS  DB has ranked candidates for the new requirement — 5 candidates, top=100% Imran Shaikh
+
+=== STEP 7: BUILD + ACCEPT PROPOSAL (reserve inventory, create order) ===
+  FAIL  build-proposal control present — button not found
+  FAIL  proposal row exists in DB — none
+
+=== STEP 8: ORDER + PAYMENT -> ESCROW HELD ===
+  PASS  procurement order exists — KNX-ALLOC-956850 CONFIRMED ₹275000
+  FAIL  Pay Now control rendered
+  FAIL  payment processed (sandbox UPI) — paymentStatus=PENDING status=CONFIRMED
+  FAIL  escrow record created and HELD — undefined ₹undefined via undefined
+
+=== STEP 9: FARMER FULFILS — LOGISTICS STATE MACHINE ===
+  PASS  farmer logistics renders — body=3175
+  FAIL  shipment planned for the order — none
+
+=== STEP 10: BUYER CONFIRMS DELIVERY -> ESCROW RELEASED ===
+  FAIL  Confirm Delivery control rendered
+  FAIL  order COMPLETED after buyer confirmation — status=CONFIRMED
+  FAIL  escrow RELEASED to supplier — status=undefined releasedAt=—
+
+=== STEP 11: FARMER SEES THE SALE ===
+  PASS  farmer orders page lists the sale
+  PASS  farmer payments page shows earnings — 2325 chars
+        (farmer sale view) 1 bad: GET https://images.unsplash.com/photo-1541344999736-4a98982f3427?auto=format&fit=crop&w=200&q=80 :: net::ERR_B
+
+=== STEP 12: TRACEABILITY — FULL JOURNEY ===
+  FAIL  buyer traceability page renders — body=267
+  FAIL  blockchain ledger recorded order events — 0 chained record(s)
+  FAIL  hash chain integrity verified — valid=undefined
+  FAIL  order detail page renders — 403 — Not your section
+  FAIL  order detail shows timeline
+  FAIL  order detail shows ledger proofs
+
+==========================================================================
+E2E TRANSACTION: 18/35 assertions passed
+
+FAILED:
+  - quality scan completed and rendered (score/grade visible, body=40)
+  - match scores render
+  - build-proposal control present (button not found)
+  - proposal row exists in DB (none)
+  - Pay Now control rendered
+  - payment processed (sandbox UPI) (paymentStatus=PENDING status=CONFIRMED)
+  - escrow record created and HELD (undefined ₹undefined via undefined)
+  - shipment planned for the order (none)
+  - Confirm Delivery control rendered
+  - order COMPLETED after buyer confirmation (status=CONFIRMED)
+  - escrow RELEASED to supplier (status=undefined releasedAt=—)
+  - buyer traceability page renders (body=267)
+  - blockchain ledger recorded order events (0 chained record(s))
+  - hash chain integrity verified (valid=undefined)
+  - order detail page renders (403 — Not your section)
+  - order detail shows timeline
+  - order detail shows ledger proofs

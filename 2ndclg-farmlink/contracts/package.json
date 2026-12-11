@@ -1,0 +1,23 @@
+{
+  "name": "kisanexus-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for KisanNexus - Quality Certificates, Payment Escrow, and Traceability",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "clean": "hardhat clean"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "hardhat": "^2.22.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.0.0",
+    "chai": "^4.3.0",
+    "@types/chai": "^4.3.0",
+    "mocha": "^10.0.0"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "at": "2026-12-09T17:27:39.589Z",
+  "base": "http://127.0.0.1:4173",
+  "total": 21,
+  "pass": 21,
+  "fail": 0,
+  "results": [
+    {
+      "role": "farmer",
+      "route": "/farmer/dashboard",
+      "ok": true,
+      "len": 2566,
+      "h1": "Namaste, Samarth Patil! 👋",
+      "sample": "Namaste, Samarth Patil! 👋 Here's what's happening on your farm today. Total Produce Listed 7816.3 Q",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/produce",
+      "ok": true,
+      "len": 6304,
+      "h1": "My Produce",
+      "sample": "My Produce Manage your crops, inventory, and marketplace listings Add Produce Total Produce 53.9t Av",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/orders",
+      "ok": true,
+      "len": 7722,
+      "h1": "Orders",
+      "sample": "Orders Manage your farm orders from placement to payment 69 Total Orders ₹13924K Total Value ↑ 18% 6",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/payments",
+      "ok": true,
+      "len": 6247,
+      "h1": "Payments",
+      "sample": "Payments TOTAL EARNINGS ₹1.2Cr 7204.3% this month RECEIVED ₹62.6L From 30 payments PENDING ₹14.5K 1 ",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/price",
+      "ok": true,
+      "len": 3995,
+      "h1": "Live Mandi Prices",
+      "sample": "Live Mandi Prices Real APMC modal prices from the platform database · updated 09 Dec, 10:56 pm Refre",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/quality-verify",
+      "ok": true,
+      "len": 475,
+      "h1": "Quality Verify",
+      "sample": "Quality Verify AI-powered crop quality laboratory & blockchain certification System Online New Scan ",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "farmer",
+      "route": "/farmer/traceability",
+      "ok": true,
+      "len": 1281,
+      "h1": "Traceability",
+      "sample": "Traceability Track produce from your farm to the final delivery using batch codes. Lookup Batch by C",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/dashboard",
+      "ok": true,
+      "len": 1852,
+      "h1": "Good Evening, Sahyadri Cooperative FPO",
+      "sample": "Good Evening, Sahyadri Cooperative FPO Aggregate member produce, track batches and move stock effici",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/lots",
+      "ok": true,
+      "len": 2158,
+      "h1": "Aggregated Lots",
+      "sample": "Aggregated Lots Every batch this FPO has pooled from member farmers, with its source trace intact. A",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/inventory",
+      "ok": true,
+      "len": 3715,
+      "h1": "Inventory Management",
+      "sample": "Inventory Management Track stock levels, batches, and storage locations + Add Stock Export Report To",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/orders",
+      "ok": true,
+      "len": 6104,
+      "h1": "Orders",
+      "sample": "Orders Fulfil buyer orders by allocating from your inventory. All PENDING CONFIRMED PROCESSING SHIPP",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/payments",
+      "ok": true,
+      "len": 13462,
+      "h1": "Payments",
+      "sample": "Payments Track receivables, settlements, and platform fees Download Invoice Payment Settings Receiva",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/requirements",
+      "ok": true,
+      "len": 6122,
+      "h1": "Buyer Requirements",
+      "sample": "Buyer Requirements Open procurement demand from verified buyers. Match your pooled stock against it.",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "fpo",
+      "route": "/fpo/settlements",
+      "ok": true,
+      "len": 4148,
+      "h1": "Farmer Settlements",
+      "sample": "Farmer Settlements Track payments to farmers and FPO commission earnings. ₹2,311,653 Total Paid ₹11,",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/dashboard",
+      "ok": true,
+      "len": 2247,
+      "h1": "Good evening, Rajesh Sharma",
+      "sample": "Good evening, Rajesh Sharma Your sourcing, supplier and spend intelligence at a glance. Supply chain",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/marketplace",
+      "ok": true,
+      "len": 1831,
+      "h1": "Marketplace",
+      "sample": "Marketplace Discover and procure fresh produce directly from verified farmers. Find Suppliers Browse",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/orders",
+      "ok": true,
+      "len": 7845,
+      "h1": "Order Management",
+      "sample": "Order Management Track and manage every order placed on the marketplace. Refresh Total Orders 81 Pen",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/suppliers",
+      "ok": true,
+      "len": 2914,
+      "h1": "Supplier / FPO Directory",
+      "sample": "Supplier / FPO Directory Manage your network of verified FPO suppliers Favorites Total Suppliers 22 ",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/procurement",
+      "ok": true,
+      "len": 1008,
+      "h1": "Procurement Hub",
+      "sample": "Procurement Hub One platform for spot orders, RFQs, and recurring subscriptions. New Subscription RF",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/escrow",
+      "ok": true,
+      "len": 2462,
+      "h1": "Escrow",
+      "sample": "Escrow Funds held against each procurement order until you accept delivery. SANDBOX PAYMENTS Orders ",
+      "bad": [],
+      "errs": []
+    },
+    {
+      "role": "buyer",
+      "route": "/buyer/requirements",
+      "ok": true,
+      "len": 5278,
+      "h1": "Procurement Requirements",
+      "sample": "BULK PROCUREMENT Procurement Requirements Post demand and let AI supplier matching find the best sup",
+      "bad": [],
+      "errs": []
+    }
+  ]
+}

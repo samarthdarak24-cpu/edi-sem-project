@@ -1,0 +1,15 @@
+{
+  "crop": "Potato",
+  "data_source": "SIMULATED",
+  "model": "XGBRegressor(n_estimators=500,max_depth=6,lr=0.05)",
+  "n_features": 63,
+  "mape_xgb": 1.5,
+  "rmse_xgb": 37.87,
+  "accuracy_xgb": 98.5,
+  "mape_seasonal_naive": 7.25,
+  "train_rows": 364,
+  "validation_rows": 78,
+  "test_rows": 78,
+  "split": "time-based; no random shuffle; causal STL features",
+  "stl": "STL trend/seasonal/residual are causal (expanding window, period=52). If statsmodels is missing or a fit fails, the three values are zero-filled."
+}

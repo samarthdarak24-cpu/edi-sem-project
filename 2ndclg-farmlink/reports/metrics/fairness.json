@@ -1,0 +1,171 @@
+{
+  "data_source": "SIMULATED",
+  "scope": "Distributional audit of SIMULATED weekly mandi prices and arrivals only.",
+  "by_crop": {
+    "groups": {
+      "Maize": {
+        "rows": 1560,
+        "mean_price_qtl": 2292.86,
+        "price_index_vs_overall": 1.0,
+        "mean_arrivals_qtl": 856.96,
+        "arrivals_index_vs_overall": 1.004
+      },
+      "Onion": {
+        "rows": 1560,
+        "mean_price_qtl": 2189.79,
+        "price_index_vs_overall": 0.955,
+        "mean_arrivals_qtl": 852.62,
+        "arrivals_index_vs_overall": 0.999
+      },
+      "Potato": {
+        "rows": 1560,
+        "mean_price_qtl": 1995.93,
+        "price_index_vs_overall": 0.871,
+        "mean_arrivals_qtl": 851.42,
+        "arrivals_index_vs_overall": 0.998
+      },
+      "Tomato": {
+        "rows": 1560,
+        "mean_price_qtl": 2392.97,
+        "price_index_vs_overall": 1.044,
+        "mean_arrivals_qtl": 854.08,
+        "arrivals_index_vs_overall": 1.001
+      },
+      "Wheat": {
+        "rows": 1560,
+        "mean_price_qtl": 2588.6,
+        "price_index_vs_overall": 1.129,
+        "mean_arrivals_qtl": 852.4,
+        "arrivals_index_vs_overall": 0.999
+      }
+    },
+    "max_min_price_index_ratio": 1.296,
+    "note": "Distributional proxy only: no real farmer outcomes or allocation decisions are measured."
+  },
+  "by_market": {
+    "groups": {
+      "Aurangabad": {
+        "rows": 780,
+        "mean_price_qtl": 2281.74,
+        "price_index_vs_overall": 0.996,
+        "mean_arrivals_qtl": 848.14,
+        "arrivals_index_vs_overall": 0.994
+      },
+      "Bengaluru": {
+        "rows": 780,
+        "mean_price_qtl": 2302.96,
+        "price_index_vs_overall": 1.005,
+        "mean_arrivals_qtl": 860.62,
+        "arrivals_index_vs_overall": 1.008
+      },
+      "Delhi": {
+        "rows": 780,
+        "mean_price_qtl": 2353.92,
+        "price_index_vs_overall": 1.027,
+        "mean_arrivals_qtl": 894.24,
+        "arrivals_index_vs_overall": 1.048
+      },
+      "Hubli": {
+        "rows": 780,
+        "mean_price_qtl": 2318.84,
+        "price_index_vs_overall": 1.012,
+        "mean_arrivals_qtl": 869.24,
+        "arrivals_index_vs_overall": 1.018
+      },
+      "Ludhiana": {
+        "rows": 780,
+        "mean_price_qtl": 2374.77,
+        "price_index_vs_overall": 1.036,
+        "mean_arrivals_qtl": 908.72,
+        "arrivals_index_vs_overall": 1.065
+      },
+      "Mumbai": {
+        "rows": 780,
+        "mean_price_qtl": 2246.3,
+        "price_index_vs_overall": 0.98,
+        "mean_arrivals_qtl": 823.61,
+        "arrivals_index_vs_overall": 0.965
+      },
+      "Mysuru": {
+        "rows": 780,
+        "mean_price_qtl": 2337.76,
+        "price_index_vs_overall": 1.02,
+        "mean_arrivals_qtl": 881.97,
+        "arrivals_index_vs_overall": 1.033
+      },
+      "Nagpur": {
+        "rows": 780,
+        "mean_price_qtl": 2268.4,
+        "price_index_vs_overall": 0.99,
+        "mean_arrivals_qtl": 836.75,
+        "arrivals_index_vs_overall": 0.98
+      },
+      "Nashik": {
+        "rows": 780,
+        "mean_price_qtl": 2226.7,
+        "price_index_vs_overall": 0.971,
+        "mean_arrivals_qtl": 812.01,
+        "arrivals_index_vs_overall": 0.951
+      },
+      "Pune": {
+        "rows": 780,
+        "mean_price_qtl": 2208.91,
+        "price_index_vs_overall": 0.964,
+        "mean_arrivals_qtl": 799.69,
+        "arrivals_index_vs_overall": 0.937
+      }
+    },
+    "max_min_price_index_ratio": 1.075,
+    "note": "Distributional proxy only: no real farmer outcomes or allocation decisions are measured."
+  },
+  "by_farm_size_proxy": {
+    "groups": {
+      "large>=5ha": {
+        "rows": 3086,
+        "mean_price_qtl": 2291.85,
+        "price_index_vs_overall": 1.0,
+        "mean_arrivals_qtl": 850.6,
+        "arrivals_index_vs_overall": 0.997
+      },
+      "medium2-5ha": {
+        "rows": 3103,
+        "mean_price_qtl": 2291.41,
+        "price_index_vs_overall": 1.0,
+        "mean_arrivals_qtl": 855.49,
+        "arrivals_index_vs_overall": 1.002
+      },
+      "small<2ha": {
+        "rows": 1611,
+        "mean_price_qtl": 2293.58,
+        "price_index_vs_overall": 1.001,
+        "mean_arrivals_qtl": 855.22,
+        "arrivals_index_vs_overall": 1.002
+      }
+    },
+    "max_min_price_index_ratio": 1.001,
+    "note": "Distributional proxy only: no real farmer outcomes or allocation decisions are measured."
+  },
+  "farm_size_proxy_label": "SYNTHETIC_PROXY_NO_REAL_FARMERS (uniform 0.5-8.0 hectares)",
+  "by_gender_proxy": {
+    "groups": {
+      "F": {
+        "rows": 3102,
+        "mean_price_qtl": 2287.83,
+        "price_index_vs_overall": 0.998,
+        "mean_arrivals_qtl": 853.45,
+        "arrivals_index_vs_overall": 1.0
+      },
+      "M": {
+        "rows": 4698,
+        "mean_price_qtl": 2294.8,
+        "price_index_vs_overall": 1.001,
+        "mean_arrivals_qtl": 853.53,
+        "arrivals_index_vs_overall": 1.0
+      }
+    },
+    "max_min_price_index_ratio": 1.003,
+    "note": "Distributional proxy only: no real farmer outcomes or allocation decisions are measured."
+  },
+  "gender_proxy_label": "SYNTHETIC_PROXY_NO_REAL_USERS (random 40/60 F/M label)",
+  "gender_note": "No real user gender data exists. The gender column is a random synthetic proxy and MUST NOT be read as a finding about real people."
+}

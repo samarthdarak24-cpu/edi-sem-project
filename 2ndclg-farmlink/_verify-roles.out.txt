@@ -1,0 +1,52 @@
+
+=== farmer@demo.com ===
+  OK /farmer/dashboard          len=  1243
+  OK /farmer/produce            len=  1683
+  OK /farmer/payments           len=  2325
+  OK /farmer/orders             len=  1159
+  OK /farmer/quality            len=   869
+  OK /farmer/quality-verify     len=   869
+  OK /farmer/marketplace        len=  2090
+THIN /farmer/traceability       len=   480
+  OK /farmer/logistics          len=  3175
+  OK /farmer/demand             len=   723
+  OK /farmer/price              len=  2482
+  OK /farmer/schemes            len=  3431
+  OK /farmer/settings           len=   911
+
+=== fpo@demo.com ===
+  OK /fpo/dashboard             len=  1966
+  OK /fpo/farmers               len=  1042
+  OK /fpo/inventory             len=  2739
+  OK /fpo/orders                len=  1039
+  OK /fpo/quality               len=  1360
+  OK /fpo/payments              len=  2344
+  OK /fpo/logistics             len=  1805
+  OK /fpo/marketplace           len=  2077
+  OK /fpo/reports               len=  1102
+
+=== buyer@demo.com ===
+  OK /buyer/dashboard           len=  2443
+  OK /buyer/marketplace         len=  1606
+  OK /buyer/requirements        len=  1372
+  OK /buyer/orders              len=  1506
+  OK /buyer/payments            len=  1514
+  OK /buyer/suppliers           len=  1334
+THIN /buyer/quality             len=   657
+  OK /buyer/traceability        len=   889
+  OK /buyer/procurement         len=   830
+
+=== admin@demo.com ===
+  OK /admin/dashboard           len=  1080
+  OK /admin/orders              len=  1915
+  OK /admin/users               len=  1490
+  OK /admin/payments            len=  1675
+  OK /admin/reports             len=   825
+  OK /admin/verification        len=   703
+  OK /admin/produce             len=  2206
+
+admin/dashboard: heading=true cropNames=true
+
+=== SUMMARY ===
+thin routes: /farmer/traceability, /buyer/quality
+routes with errors: 0

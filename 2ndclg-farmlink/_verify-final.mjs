@@ -1,0 +1,14 @@
+import { launch, goto, diag, resetDiag, loginViaApi, close, shot } from './_harness.mjs';
+const page = await launch({ viewport: { width: 1440, height: 900 } });
+await loginViaApi(page, 'fpo@demo.com');
+await page.waitForTimeout(600);
+resetDiag(page);
+await goto(page, '/fpo/lots', { wait: 2200 });
+const t = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 600));
+const d = diag(page);
+console.log('FPO /lots body sample:', t.slice(0, 500));
+console.log('console errors:', d.consoleErrors.length, '| http:', d.badResponses.length, '| pageErrors:', d.pageErrors.length);
+await shot(page, 'final_fpo_lots');
+const hasPool = /Pool value\s*₹[\d,]+/.test(t) || /₹3,?562,?600|₹35,?62,?600/.test(t);
+console.log('Pool value rendered:', hasPool, '| has 0 pool:', /Pool value\s*₹0/.test(t));
+await close(page);

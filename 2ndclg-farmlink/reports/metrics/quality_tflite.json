@@ -1,0 +1,82 @@
+{
+  "status": "EXPORTED",
+  "item": "Q-04",
+  "data_source": "SYNTHETIC",
+  "generated_at": "2026-11-29T12:43:41.715163+00:00",
+  "source_checkpoint": "ml-service\\models\\quality_resnet50.pt",
+  "sample_image": "ml-service\\data\\quality\\test\\A+\\A+_0000.png",
+  "host": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.12.10"
+  },
+  "software": {
+    "torch": "2.15.0+cpu",
+    "onnx": "1.20.1",
+    "tensorflow": "unavailable: ImportError: DLL load failed while importing _pywrap_tensorflow_lite_metrics_wrapper: The specified procedure could not be found.",
+    "onnx2tf": "2.6.9",
+    "ai_edge_litert": "2.1.2"
+  },
+  "conversion": "PyTorch -> ONNX opset 17 -> onnx2tf full integer quantisation (int8 in/out, per-channel weights)",
+  "errors": [],
+  "onnx_stage": {
+    "onnx_bytes": 93983150,
+    "onnx_opset": 17,
+    "checkpoint_classes": [
+      "A+",
+      "A",
+      "B",
+      "C"
+    ],
+    "pytorch_sample_probs": [
+      0.99531,
+      0.00463,
+      2e-05,
+      5e-05
+    ]
+  },
+  "tflite": {
+    "path": "ml-service\\models\\quality_int8.tflite",
+    "converter_output": "ml-service\\models\\.tflite_build\\saved_model\\quality_resnet50_full_integer_quant.tflite",
+    "size_bytes": 24243032,
+    "size_kib": 23674.8,
+    "sha256": "b7ddf5589aca232f8a3e7d0851fc3aa89e2407b575878f08d839f6807850616c"
+  },
+  "benchmark": {
+    "input_dtype": "int8",
+    "output_dtype": "int8",
+    "input_shape": [
+      1,
+      160,
+      160,
+      3
+    ],
+    "input_quantization": {
+      "scale": 0.01578163541853428,
+      "zero_point": -16
+    },
+    "output_quantization": {
+      "scale": 0.1563269942998886,
+      "zero_point": 2
+    },
+    "benchmark_iterations": 100,
+    "benchmark_threads": 1,
+    "latency_ms": {
+      "mean": 9807.477,
+      "median": 9649.496,
+      "p95": 9979.644,
+      "min": 9531.265,
+      "max": 15727.961
+    },
+    "sample_prediction": {
+      "expected_class": "A+",
+      "predicted_class": "A",
+      "probabilities": [
+        0.2305,
+        0.2695,
+        0.2305,
+        0.2695
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-10T11:50:36.890Z",
+  "results": [
+    {
+      "case": "FPO inventory Export Report",
+      "ok": true,
+      "detail": "download=fpo-inventory-report.csv"
+    },
+    {
+      "case": "fpo All tab",
+      "ok": true,
+      "detail": "activeClass=true, idempotent=true, switchWorks=true"
+    },
+    {
+      "case": "buyer All tab",
+      "ok": true,
+      "detail": "activeClass=true, idempotent=true, switchWorks=true"
+    }
+  ]
+}

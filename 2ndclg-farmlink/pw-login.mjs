@@ -1,0 +1,14 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ headless: true });
+const p = await b.newPage();
+await p.goto('http://localhost:8080/login', { waitUntil: 'load', timeout: 90000 });
+await p.waitForTimeout(3000);
+await p.getByPlaceholder('Mobile Number or Email').fill('farmer@demo.com');
+await p.getByPlaceholder('Password').fill('password123');
+await p.getByRole('button', { name: 'Sign In' }).click();
+await p.waitForURL(/\/farmer\/dashboard/, { timeout: 20000 }).catch(e => console.log('no nav', e.message.slice(0,100)));
+await p.waitForTimeout(2500);
+const keys = await p.evaluate(() => Object.fromEntries(Object.entries(localStorage).map(([k,v]) => [k, String(v).slice(0,80)])));
+console.log('url:', p.url());
+console.log('localStorage:', JSON.stringify(keys, null, 1).slice(0, 900));
+await b.close();

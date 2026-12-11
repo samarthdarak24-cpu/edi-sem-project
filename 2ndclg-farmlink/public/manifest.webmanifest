@@ -1,0 +1,17 @@
+{
+  "name": "KisanNexus — Connecting Farms to Better Markets",
+  "short_name": "KisanNexus",
+  "description": "AI-powered agricultural marketplace for farmers, FPOs and buyers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f8f5",
+  "theme_color": "#25382D",
+  "lang": "en",
+  "icons": [
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

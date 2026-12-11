@@ -1,0 +1,26 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.0
+statsmodels>=0.14
+shap>=0.45
+rapidfuzz>=3.9
+joblib>=1.4
+httpx>=0.27
+pydantic-settings>=2.3
+redis>=5.0
+pytest>=8
+
+# Quality grading (Q-02), intent classifier (N-02) and multipart uploads (Q-03).
+# torchvision must match torch: 2.15.x -> 0.29.x, otherwise importing it fails
+# with "operator torchvision::nms does not exist".
+# Security (X-10): transformers 4.46.3 carried CVE-2026-5241 (CVSS 9.6).
+# The fine-tuned MuRIL and quality models were trained and served with
+# transformers 5.22.1 / torch 2.15.0 locally, so these floors are verified.
+torch>=2.15.0
+torchvision>=0.29.0
+transformers>=5.10.0
+pillow>=10.0
+python-multipart>=0.0.9

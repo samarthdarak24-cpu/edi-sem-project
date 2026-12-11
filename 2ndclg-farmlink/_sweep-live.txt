@@ -1,0 +1,83 @@
+
+=== FARMER (farmer@demo.com) ===
+✓ /farmer/dashboard                h1=Namaste, Samarth Patil! 👋 
+✓ /farmer/marketplace              h1=Marketplace                
+✓ /farmer/farm                     h1=My Farm                    
+✓ /farmer/produce                  h1=—                          
+✓ /farmer/orders                   h1=Orders                     
+✓ /farmer/logistics                h1=Smart Logistics            
+✓ /farmer/ai-intelligence          h1=AI-Powered Intelligence    
+✓ /farmer/ai-insights              h1=AI Insights                
+✓ /farmer/demand                   h1=AI Insights                
+✓ /farmer/price                    h1=—                          
+✓ /farmer/quality-verify           h1=Quality Verify             
+✓ /farmer/traceability             h1=Traceability               
+✓ /farmer/payments                 h1=—                          
+✓ /farmer/schemes                  h1=Government Schemes         
+✓ /farmer/assistant                h1=AI Assistant               
+✓ /farmer/settings                 h1=Settings                   
+✓ /farmer/blockchain               h1=Blockchain Verify          
+
+=== FPO (fpo@demo.com) ===
+✓ /fpo/dashboard                   h1=Good Morning, Sahyadri FPO 
+✓ /fpo/farmers                     h1=—                          
+✓ /fpo/produce                     h1=Produce                    
+✓ /fpo/stock-hub                   h1=Stock Hub                  
+✓ /fpo/inventory                   h1=—                          
+✓ /fpo/orders                      h1=Orders                     
+✓ /fpo/buyers                      h1=Buyers                     
+✓ /fpo/marketplace                 h1=—                          
+✓ /fpo/quality                     h1=—                          
+✓ /fpo/payments                    h1=—                          
+✓ /fpo/logistics                   h1=Logistics                  
+✓ /fpo/analytics                   h1=Analytics                  
+✓ /fpo/ai-insights                 h1=—                          
+✓ /fpo/schemes                     h1=Government Schemes         
+✓ /fpo/assistant                   h1=AI Assistant               
+✓ /fpo/settings                    h1=Settings                   
+✓ /fpo/blockchain                  h1=Blockchain Verify          
+
+=== BUYER (buyer@demo.com) ===
+✓ /buyer/dashboard                 h1=Good evening, Rajesh Sharm 
+✓ /buyer/marketplace               h1=Marketplace                
+✓ /buyer/orders                    h1=—                          
+✓ /buyer/suppliers                 h1=—                          
+✓ /buyer/procurement               h1=Procurement Hub            
+✓ /buyer/requirements              h1=Procurement Requirements   
+✓ /buyer/quality                   h1=—                          
+✓ /buyer/payments                  h1=—                          
+✓ /buyer/traceability              h1=—                          
+✓ /buyer/ai-insights               h1=—                          
+✓ /buyer/schemes                   h1=Government Schemes         
+✓ /buyer/assistant                 h1=AI Assistant               
+✓ /buyer/settings                  h1=Settings                   
+✓ /buyer/blockchain                h1=Blockchain Verify          
+
+=== ADMIN (admin@demo.com) ===
+✓ /admin/dashboard                 h1=Platform Overview          
+✓ /admin/users                     h1=Users                      
+✓ /admin/farmers                   h1=Farmers                    
+✓ /admin/fpos                      h1=FPOs                       
+✓ /admin/buyers                    h1=Buyers                     
+✓ /admin/produce                   h1=Produce                    
+✓ /admin/orders                    h1=All Orders                 
+✓ /admin/payments                  h1=Payments                   
+✓ /admin/settlements               h1=Settlements                
+✗ /admin/verification              h1=Verification Queue         THIN(378)
+✗ /admin/reports                   h1=Platform Reports           THIN(369)
+✓ /admin/schemes                   h1=Government Schemes         
+✓ /admin/analytics                 h1=Platform Analytics         
+✓ /admin/mandi                     h1=—                          
+✓ /admin/blockchain                h1=Blockchain Verify          
+✓ /admin/settings                  h1=Settings                   
+
+======================================================================
+62/64 routes clean
+
+Issues (2):
+
+  /admin/verification
+    thin body: 378 chars (h1=Verification Queue)
+
+  /admin/reports
+    thin body: 369 chars (h1=Platform Reports)

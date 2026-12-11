@@ -1,0 +1,124 @@
+{
+  "status": "TUNED",
+  "data_source": "SIMULATED",
+  "selection_metric": "MAPE on final holdout weeks, XGB refit only on earlier weeks",
+  "validation_rows": 400,
+  "band_date_from": "2025-11-03",
+  "band_date_to": "2025-12-22",
+  "xgb_only_holdout_mape": 0.9599,
+  "leakage_check": "Each holdout week is predicted by an XGB model refit on strictly earlier weeks, so no tuning row was in any training set. The LSTM leg uses its saved checkpoint on the same weeks.",
+  "grid_step": 0.05,
+  "best": {
+    "lstm_weight": 0.0,
+    "xgb_weight": 1.0,
+    "mape": 0.9599
+  },
+  "grid": [
+    {
+      "lstm_weight": 0.0,
+      "xgb_weight": 1.0,
+      "mape": 0.9599
+    },
+    {
+      "lstm_weight": 0.05,
+      "xgb_weight": 0.95,
+      "mape": 1.0466
+    },
+    {
+      "lstm_weight": 0.1,
+      "xgb_weight": 0.9,
+      "mape": 1.1449
+    },
+    {
+      "lstm_weight": 0.15,
+      "xgb_weight": 0.85,
+      "mape": 1.2592
+    },
+    {
+      "lstm_weight": 0.2,
+      "xgb_weight": 0.8,
+      "mape": 1.3864
+    },
+    {
+      "lstm_weight": 0.25,
+      "xgb_weight": 0.75,
+      "mape": 1.5194
+    },
+    {
+      "lstm_weight": 0.3,
+      "xgb_weight": 0.7,
+      "mape": 1.6597
+    },
+    {
+      "lstm_weight": 0.35,
+      "xgb_weight": 0.65,
+      "mape": 1.8051
+    },
+    {
+      "lstm_weight": 0.4,
+      "xgb_weight": 0.6,
+      "mape": 1.9534
+    },
+    {
+      "lstm_weight": 0.45,
+      "xgb_weight": 0.55,
+      "mape": 2.1072
+    },
+    {
+      "lstm_weight": 0.5,
+      "xgb_weight": 0.5,
+      "mape": 2.2621
+    },
+    {
+      "lstm_weight": 0.55,
+      "xgb_weight": 0.45,
+      "mape": 2.419
+    },
+    {
+      "lstm_weight": 0.6,
+      "xgb_weight": 0.4,
+      "mape": 2.577
+    },
+    {
+      "lstm_weight": 0.65,
+      "xgb_weight": 0.35,
+      "mape": 2.7366
+    },
+    {
+      "lstm_weight": 0.7,
+      "xgb_weight": 0.3,
+      "mape": 2.8978
+    },
+    {
+      "lstm_weight": 0.75,
+      "xgb_weight": 0.25,
+      "mape": 3.0591
+    },
+    {
+      "lstm_weight": 0.8,
+      "xgb_weight": 0.2,
+      "mape": 3.2211
+    },
+    {
+      "lstm_weight": 0.85,
+      "xgb_weight": 0.15,
+      "mape": 3.3847
+    },
+    {
+      "lstm_weight": 0.9,
+      "xgb_weight": 0.1,
+      "mape": 3.549
+    },
+    {
+      "lstm_weight": 0.95,
+      "xgb_weight": 0.05,
+      "mape": 3.7137
+    },
+    {
+      "lstm_weight": 1.0,
+      "xgb_weight": 0.0,
+      "mape": 3.8791
+    }
+  ],
+  "note": "lstm_weight is the LSTM share; XGB share is 1 - lstm_weight. If the best weight is 0.00 the honest conclusion is that XGB alone wins on this SIMULATED series and the LSTM adds no value."
+}

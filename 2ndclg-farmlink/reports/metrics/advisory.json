@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-11-29T20:33:36.877294+00:00",
+  "data_source": "ICAR/KVK-style DEMO SUMMARIES (not verbatim source text)",
+  "documents": [
+    {
+      "file": "fertiliser_wheat.md",
+      "document_title": "Wheat nutrient management (demo advisory)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22 (public circular) — summarised for the KisanNexus RAG demo",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY for the KisanNexus RAG demo; not verbatim circular text. Confirm dose, source and timing with your local KVK and the latest state bulletin before use.",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management, split application, micronutrient"
+    },
+    {
+      "file": "icar_ipm_tomato.md",
+      "document_title": "ICAR/KVK demo advisory — tomato",
+      "source_title": "ICAR/KVK vegetable IPM guidance (demo excerpt; verify against the latest state KVK bulletin before field use)",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "ICAR Krishi Vigyan Kendra portal",
+      "status": "DEMO SUMMARY, not verbatim guidance; confirm with local KVK before field use",
+      "keywords": "टमाटर, tomato, IPM, aphid, whitefly, sticky trap, nursery, irrigation, harvesting"
+    },
+    {
+      "file": "ipm_tomato.md",
+      "document_title": "Tomato IPM scouting and low-risk options (demo advisory)",
+      "source_title": "ICAR/KVK vegetable IPM guidance, ICAR Krishi Vigyan Kendra portal (https://kvk.icar.gov.in/) — public portal, not a verbatim bulletin",
+      "source_url": "https://kvk.icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), Krishi Vigyan Kendra portal",
+      "status": "DEMO SUMMARY for the KisanNexus RAG demo; not verbatim source text. Confirm every recommendation and label with your local KVK before field use.",
+      "keywords": "टमाटर, tomato, IPM, scouting, aphids, whitefly, sticky trap, neem, Trichoderma, rotation, nursery, record keeping"
+    },
+    {
+      "file": "kvk_fertiliser_wheat.md",
+      "document_title": "KVK demo advisory — wheat nutrient management",
+      "source_title": "State KVK wheat nutrient-management bulletin (demo excerpt; confirm local recommendation before use)",
+      "source_url": "https://icar.gov.in/",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY, not verbatim guidance; confirm with local KVK before field use",
+      "keywords": "गेहूं, wheat, fertiliser, nitrogen, FYM, soil test, nutrient management"
+    },
+    {
+      "file": "soil_health_seed_treatment.md",
+      "document_title": "Soil-borne disease and seed treatment (demo advisory)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK.",
+      "keywords": "मिट्टी, soil, seed treatment, ट्राइकोडर्मा, Trichoderma, crop rotation, wilt, disease management, बीज उपचार"
+    },
+    {
+      "file": "tomato_early_blight.md",
+      "document_title": "Tomato early blight and fruit rot (demo advisory)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY. Text below is a short summary written for the KisanNexus RAG demo. It is not a verbatim reproduction of the PDF; have the local KVK confirm recommendations before using them in the field.",
+      "keywords": "टमाटर, tomato, early blight, fruit rot, मancaozeb, पत्ती धब्बा, disease, spray"
+    },
+    {
+      "file": "tomato_fruit_borer_ipm.md",
+      "document_title": "Tomato fruit borer and leaf miner IPM (demo advisory)",
+      "source_title": "ICAR Kharif Agro-Advisory for Farmers 2021",
+      "source_url": "http://www.icar.gov.in/sites/default/files/2022-09/Kharif-agro-advisory-2021-final.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY. Not verbatim source text; verify dose and label with your KVK before spraying.",
+      "keywords": "टमाटर, tomato, fruit borer, leaf miner, फल छेदक, पत्ती खोदक, neem, NSKE, spinosad, ipm, pest"
+    },
+    {
+      "file": "tomato_nursery_transplant.md",
+      "document_title": "Tomato nursery and transplanting (demo advisory)",
+      "source_title": "ICAR English Kharif Agro-Advisories for Farmers 2025",
+      "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY. Short summary for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK before field use.",
+      "keywords": "टमाटर, tomato, nursery, transplant, spacing, seed treatment, रोपाई, अंतराल, बीज उपचार"
+    },
+    {
+      "file": "tomato_quality_temperature.md",
+      "document_title": "Tomato fruit quality, temperature and storage caution (demo advisory)",
+      "source_title": "ICAR Rabi Agro-Advisory for Farmers 2021-22",
+      "source_url": "https://icar.gov.in/sites/default/files/Circulars/Rabi-Agro-Advisory-2021-22.pdf",
+      "publisher": "Indian Council of Agricultural Research (ICAR), New Delhi",
+      "status": "DEMO SUMMARY for the KisanNexus RAG demo, not verbatim PDF text. Confirm with your KVK.",
+      "keywords": "टमाटर, tomato, temperature, quality, storage, cold chain, 21-24, pH, soil"
+    }
+  ],
+  "chunk_count": 28,
+  "retrieval": "keyword",
+  "embedding_model": null,
+  "embedding_error": "ImportError: DLL load failed while importing _swigfaiss: An Application Control policy has blocked this file.",
+  "model_version": "advisory-rag-v1",
+  "used_llm_key": false,
+  "smoke_test": {}
+}

@@ -1,0 +1,615 @@
+[
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/profile",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 14
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/farms",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 3
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/produce",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 37
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/orders",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 50
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/payments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 40
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/notifications",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 2
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/farmer/analytics/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 12
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/dashboard",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 15
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/marketplace?limit=10",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 10
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/mandi/prices",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 30
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/quality/scans",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 44
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/traceability",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 21
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/blockchain/verify",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 1
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/logistics/shipments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/payments?limit=5",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 40
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/orders?limit=5",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/notifications",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 2
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/crops",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 17
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/escrow/list",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 40
+  },
+  {
+    "role": "farmer",
+    "method": "POST",
+    "path": "/api/ai/demand",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 16
+  },
+  {
+    "role": "farmer",
+    "method": "POST",
+    "path": "/api/ai/price",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 17
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/ai/insights",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 3
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/ai/demand/history?crop=Tomato",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 4
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/ai/price/history?crop=Tomato",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 4
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/mandi/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/blockchain/records",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 50
+  },
+  {
+    "role": "farmer",
+    "method": "GET",
+    "path": "/api/logistics/dashboard",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/profile",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 13
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/farmers",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 3
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/inventory",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 4
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/aggregation",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 15
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/listings",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 14
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/orders",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 35
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/payments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 43
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/settlements",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 3
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/fpo/analytics/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 9
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/logistics/shipments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/quality/scans",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 63
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/traceability",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 42
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/blockchain/verify",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 1
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/marketplace?limit=10",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 10
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/requirements/open",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 38
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/blockchain/records",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 50
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/logistics/dashboard",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "fpo",
+    "method": "GET",
+    "path": "/api/mandi/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/profile",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 13
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/marketplace",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 50
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/orders",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 10
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/payments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 34
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/suppliers",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 21
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/analytics/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 12
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/procurement",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 25
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/buyer/requirements",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 55
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/requirements/open",
+    "status": 403,
+    "ok": true,
+    "expectedRoleGuard": true,
+    "size": 4,
+    "message": "Access denied. Requires role: FPO, FARMER or ADMIN"
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/escrow/list",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/logistics/shipments",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/quality/scans",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 63
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/traceability",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 25
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/blockchain/verify",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 1
+  },
+  {
+    "role": "buyer",
+    "method": "POST",
+    "path": "/api/ai/demand",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 16
+  },
+  {
+    "role": "buyer",
+    "method": "POST",
+    "path": "/api/ai/price",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 17
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/disputes",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 2
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/blockchain/records",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 50
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/logistics/dashboard",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 31
+  },
+  {
+    "role": "buyer",
+    "method": "GET",
+    "path": "/api/mandi/summary",
+    "status": 200,
+    "ok": true,
+    "expectedRoleGuard": false,
+    "size": 5
+  }
+]

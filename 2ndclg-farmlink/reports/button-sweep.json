@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-10T11:48:38.785Z",
+  "phase1": {
+    "total": 0,
+    "flagged": 0,
+    "results": []
+  },
+  "phase2": {
+    "total": 51,
+    "noOp": 3,
+    "results": [
+      {
+        "role": "public",
+        "url": "/",
+        "label": "Tomato",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/",
+        "label": "Onion",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/",
+        "label": "Wheat",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/",
+        "label": "All",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/marketplace",
+        "label": "All",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/marketplace",
+        "label": "Vegetables",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/marketplace",
+        "label": "Grains",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/marketplace",
+        "label": "Cash Crops",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/ai-insights",
+        "label": "Tomato",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/ai-insights",
+        "label": "Onion",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/ai-insights",
+        "label": "Wheat",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "public",
+        "url": "/ai-insights",
+        "label": "All",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/dashboard",
+        "label": "Samarth Patil View profile",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/dashboard",
+        "label": "Total Produce Listed 7840.1 Quintal 17 Active Listings",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/dashboard",
+        "label": "Total Earnings ₹14,23,520 From delivered orders",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/dashboard",
+        "label": "View All Prices & Profit Calculator →",
+        "clicked": true,
+        "changed": true,
+        "requested": true,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/orders",
+        "label": "Samarth Patil View profile",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/orders",
+        "label": "All Orders",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/orders",
+        "label": "New Order",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/orders",
+        "label": "Accepted",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/produce",
+        "label": "Samarth Patil View profile",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/produce",
+        "label": "View",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/produce",
+        "label": "View",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "farmer",
+        "url": "/farmer/produce",
+        "label": "View",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/dashboard",
+        "label": "Sahyadri Cooperative FPO View profile S",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/dashboard",
+        "label": "Export",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/dashboard",
+        "label": "Details",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/dashboard",
+        "label": "Ozar Collection Center",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/inventory",
+        "label": "Sahyadri Cooperative FPO View profile S",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/inventory",
+        "label": "Export Report",
+        "clicked": true,
+        "changed": false,
+        "requested": false,
+        "outcome": "NO_OP"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/inventory",
+        "label": "View details for AuditOnion170895 BATCH-cmus8yb8q001675u8mxrzgjft",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/inventory",
+        "label": "View details for AuditOnion207135 BATCH-cmusebznl003875zw4s2msdco",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/orders",
+        "label": "Sahyadri Cooperative FPO View profile S",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/orders",
+        "label": "All",
+        "clicked": true,
+        "changed": false,
+        "requested": false,
+        "outcome": "NO_OP"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/orders",
+        "label": "PENDING",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "fpo",
+        "url": "/fpo/orders",
+        "label": "PROCESSING",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/dashboard",
+        "label": "Rajesh Sharma View profile R",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/dashboard",
+        "label": "Browse",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/dashboard",
+        "label": "Track",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/dashboard",
+        "label": "Insights",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/orders",
+        "label": "Rajesh Sharma View profile R",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/orders",
+        "label": "Refresh",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/orders",
+        "label": "All (83)",
+        "clicked": true,
+        "changed": false,
+        "requested": false,
+        "outcome": "NO_OP"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/orders",
+        "label": "Pending (5)",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/requirements",
+        "label": "Rajesh Sharma View profile R",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/requirements",
+        "label": "New Requirement",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/requirements",
+        "label": "Requirements 55",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "buyer",
+        "url": "/buyer/requirements",
+        "label": "View matches",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "admin",
+        "url": "/admin/dashboard",
+        "label": "Admin View profile A",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "admin",
+        "url": "/admin/orders",
+        "label": "Admin View profile A",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      },
+      {
+        "role": "admin",
+        "url": "/admin/verification",
+        "label": "Admin View profile A",
+        "clicked": true,
+        "changed": true,
+        "requested": false,
+        "outcome": "RESPONSIVE"
+      }
+    ]
+  }
+}

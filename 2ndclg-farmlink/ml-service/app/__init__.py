@@ -1,0 +1,1 @@
+"""KisanNexus ML service."""

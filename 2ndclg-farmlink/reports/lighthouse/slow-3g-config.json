@@ -1,0 +1,15 @@
+{
+  "extends": "lighthouse:default",
+  "settings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 400,
+      "throughputKbps": 400,
+      "requestLatencyMs": 400,
+      "downloadThroughputKbps": 400,
+      "uploadThroughputKbps": 400,
+      "cpuSlowdownMultiplier": 4
+    }
+  }
+}

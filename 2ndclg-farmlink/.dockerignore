@@ -1,0 +1,16 @@
+.git
+.gitignore
+node_modules
+server/node_modules
+saathi/backend/.venv
+saathi/backend/.venv113
+dist
+build
+*.log
+.tmp-chrome-diag
+checkall-shots
+buyer-orders-shots
+data-audit-shots
+.env
+server/.env
+saathi/backend/.env

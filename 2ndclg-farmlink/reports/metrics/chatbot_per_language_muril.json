@@ -1,0 +1,111 @@
+{
+  "data_source": "TEMPLATE_EXPANDED",
+  "model": "google/muril-base-cased fine-tuned, 6 intents",
+  "intents": [
+    "price_query",
+    "weather_advisory",
+    "scheme_info",
+    "market_linkage",
+    "complaint",
+    "navigation"
+  ],
+  "languages": [
+    "hi",
+    "mr",
+    "kn",
+    "te",
+    "ta",
+    "pa"
+  ],
+  "train_rows": 252,
+  "test_rows": 72,
+  "overall_accuracy": 100.0,
+  "mean_confidence": 0.4271,
+  "uniform_baseline": 0.1667,
+  "per_language": {
+    "hi": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    },
+    "mr": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    },
+    "kn": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    },
+    "te": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    },
+    "ta": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    },
+    "pa": {
+      "rows": 12,
+      "correct": 12,
+      "accuracy": 100.0
+    }
+  },
+  "epochs": 12,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7916
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.7714
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.7015
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.6273
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.5574
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.4817
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.4039
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.3176
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.2272
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.1299
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.0314
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.933
+    }
+  ],
+  "split": "80/20 stratified per intent within each language, seed 20261129",
+  "note": "IndicBERT (ai4bharat/indic-bert) is a gated repo and could not be fetched; google/muril-base-cased used instead.",
+  "caveat": "Training text is template-expanded, so held-out rows share wording with training rows and accuracy is optimistic. Per-language test sets are small (see 'rows'). Treat as a pipeline smoke test, not a generalisation claim."
+}

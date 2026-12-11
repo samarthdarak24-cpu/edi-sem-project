@@ -1,0 +1,11 @@
+import { PrismaClient } from '@prisma/client';
+const p = new PrismaClient();
+const u = await p.user.findMany({ select: { id: true, name: true, email: true, role: true } });
+console.log('USERS:');
+u.forEach((x) => console.log(' ', x.role, '|', x.name, '|', x.email));
+const f = await p.farmerProfile.findFirst({ include: { user: true } });
+console.log('FARMER PROFILE:', f?.farmerCode, '|', f?.user?.name);
+console.log('FARMS:', await p.farm.count());
+const farm = await p.farm.findFirst();
+console.log('FIRST FARM:', JSON.stringify(farm));
+await p.$disconnect();

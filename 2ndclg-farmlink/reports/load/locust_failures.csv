@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/api/rfqs/{id}/quotes,HTTPError('401 Client Error: Unauthorized for url: /api/rfqs/{id}/quotes'),2,2026-11-29T00:24:07Z,2026-11-29T00:24:29Z
+POST,/api/rfqs (create),HTTPError('401 Client Error: Unauthorized for url: /api/rfqs (create)'),3,2026-11-29T00:24:10Z,2026-11-29T00:24:53Z
+POST,/api/assistant/message,HTTPError('401 Client Error: Unauthorized for url: /api/assistant/message'),16,2026-11-29T00:24:03Z,2026-11-29T00:24:53Z
+POST,/api/auth/login (farmer),HTTPError('429 Client Error: Too Many Requests for url: /api/auth/login (farmer)'),2,2026-11-29T00:24:01Z,2026-11-29T00:24:02Z
+POST,/api/auth/login,HTTPError('429 Client Error: Too Many Requests for url: /api/auth/login'),6,2026-11-29T00:24:01Z,2026-11-29T00:24:03Z
+POST,/api/listings (create),HTTPError('401 Client Error: Unauthorized for url: /api/listings (create)'),34,2026-11-29T00:24:02Z,2026-11-29T00:24:53Z

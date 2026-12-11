@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "resolveJsonModule": true,
+    "declaration": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/routes/admin.ts",
+    "src/routes/ai.ts",
+    "src/routes/auth.ts",
+    "src/routes/buyer.ts",
+    "src/routes/farmer.ts",
+    "src/routes/fpo.ts",
+    "src/routes/marketplace.ts",
+    "src/routes/notifications.ts",
+    "src/routes/orders.ts",
+    "src/routes/payments.ts",
+    "src/routes/produce.ts",
+    "src/routes/schemes.ts",
+    "src/routes/traceability.ts"
+  ]
+}

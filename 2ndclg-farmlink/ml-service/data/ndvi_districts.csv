@@ -1,0 +1,61 @@
+district,state,month,crop,ndvi,data_source
+Nashik,Maharashtra,2026-01,wheat,0.559,SYNTHETIC
+Nashik,Maharashtra,2026-02,wheat,0.600,SYNTHETIC
+Nashik,Maharashtra,2026-03,wheat,0.549,SYNTHETIC
+Nashik,Maharashtra,2026-04,wheat,0.510,SYNTHETIC
+Nashik,Maharashtra,2026-05,wheat,0.400,SYNTHETIC
+Nashik,Maharashtra,2026-06,wheat,0.340,SYNTHETIC
+Nashik,Maharashtra,2026-07,wheat,0.301,SYNTHETIC
+Nashik,Maharashtra,2026-08,wheat,0.250,SYNTHETIC
+Nashik,Maharashtra,2026-09,wheat,0.291,SYNTHETIC
+Nashik,Maharashtra,2026-10,wheat,0.320,SYNTHETIC
+Nashik,Maharashtra,2026-11,wheat,0.420,SYNTHETIC
+Nashik,Maharashtra,2026-12,wheat,0.520,SYNTHETIC
+Aurangabad,Maharashtra,2026-01,onion,0.239,SYNTHETIC
+Aurangabad,Maharashtra,2026-02,onion,0.240,SYNTHETIC
+Aurangabad,Maharashtra,2026-03,onion,0.279,SYNTHETIC
+Aurangabad,Maharashtra,2026-04,onion,0.300,SYNTHETIC
+Aurangabad,Maharashtra,2026-05,onion,0.390,SYNTHETIC
+Aurangabad,Maharashtra,2026-06,onion,0.430,SYNTHETIC
+Aurangabad,Maharashtra,2026-07,onion,0.501,SYNTHETIC
+Aurangabad,Maharashtra,2026-08,onion,0.540,SYNTHETIC
+Aurangabad,Maharashtra,2026-09,onion,0.491,SYNTHETIC
+Aurangabad,Maharashtra,2026-10,onion,0.460,SYNTHETIC
+Aurangabad,Maharashtra,2026-11,onion,0.360,SYNTHETIC
+Aurangabad,Maharashtra,2026-12,onion,0.310,SYNTHETIC
+Pune,Maharashtra,2026-01,sugarcane,0.356,SYNTHETIC
+Pune,Maharashtra,2026-02,sugarcane,0.310,SYNTHETIC
+Pune,Maharashtra,2026-03,sugarcane,0.346,SYNTHETIC
+Pune,Maharashtra,2026-04,sugarcane,0.410,SYNTHETIC
+Pune,Maharashtra,2026-05,sugarcane,0.440,SYNTHETIC
+Pune,Maharashtra,2026-06,sugarcane,0.520,SYNTHETIC
+Pune,Maharashtra,2026-07,sugarcane,0.534,SYNTHETIC
+Pune,Maharashtra,2026-08,sugarcane,0.570,SYNTHETIC
+Pune,Maharashtra,2026-09,sugarcane,0.574,SYNTHETIC
+Pune,Maharashtra,2026-10,sugarcane,0.500,SYNTHETIC
+Pune,Maharashtra,2026-11,sugarcane,0.460,SYNTHETIC
+Pune,Maharashtra,2026-12,sugarcane,0.370,SYNTHETIC
+Indore,Madhya Pradesh,2026-01,soybean,0.269,SYNTHETIC
+Indore,Madhya Pradesh,2026-02,soybean,0.270,SYNTHETIC
+Indore,Madhya Pradesh,2026-03,soybean,0.259,SYNTHETIC
+Indore,Madhya Pradesh,2026-04,soybean,0.330,SYNTHETIC
+Indore,Madhya Pradesh,2026-05,soybean,0.420,SYNTHETIC
+Indore,Madhya Pradesh,2026-06,soybean,0.460,SYNTHETIC
+Indore,Madhya Pradesh,2026-07,soybean,0.531,SYNTHETIC
+Indore,Madhya Pradesh,2026-08,soybean,0.520,SYNTHETIC
+Indore,Madhya Pradesh,2026-09,soybean,0.521,SYNTHETIC
+Indore,Madhya Pradesh,2026-10,soybean,0.490,SYNTHETIC
+Indore,Madhya Pradesh,2026-11,soybean,0.390,SYNTHETIC
+Indore,Madhya Pradesh,2026-12,soybean,0.340,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-01,wheat,0.510,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-02,wheat,0.500,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-03,wheat,0.500,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-04,wheat,0.415,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-05,wheat,0.360,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-06,wheat,0.305,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-07,wheat,0.220,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-08,wheat,0.220,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-09,wheat,0.210,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-10,wheat,0.285,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-11,wheat,0.380,SYNTHETIC
+Bhopal,Madhya Pradesh,2026-12,wheat,0.425,SYNTHETIC

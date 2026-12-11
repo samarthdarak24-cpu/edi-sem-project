@@ -1,0 +1,11 @@
+﻿import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
+const ids = ['cmudv40qx000xyiw0e0pkxlxl','cmx31lwlp000k75jse23vjadt'];
+const crops = await prisma.crop.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, variety: true } });
+console.log(crops);
+const scans = await prisma.qualityScan.groupBy({ by: ['cropId'], _count: true, orderBy: { _count: { cropId: 'desc' } } });
+console.log(scans);
+const allCrops = await prisma.crop.findMany({ select: { id: true, name: true } });
+const map = Object.fromEntries(allCrops.map(c => [c.id, c.name]));
+console.log(scans.map(s => ({ cropId: s.cropId, name: map[s.cropId] ?? null, count: s._count })));
+await prisma.$disconnect();

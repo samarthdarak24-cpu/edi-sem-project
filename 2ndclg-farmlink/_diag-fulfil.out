@@ -1,0 +1,99 @@
+FPO orders (API): 42
+    KNX-ALLOC-355620 | status CONFIRMED
+    KNX-PROC-335555 | status ESCROW_FUNDED
+    KNX-ALLOC-984620 | status CONFIRMED
+    KNX-PROC-298456 | status COMPLETED
+    KNX-ALLOC-592710 | status CONFIRMED
+    KNX-PROC-859261 | status PENDING_PAYMENT
+    KNX-ALLOC-559090 | status CONFIRMED
+    KNX-PROC-355904 | status COMPLETED
+    KNX-ALLOC-004570 | status CONFIRMED
+    KNX-PROC-200450 | status COMPLETED
+--- /fpo/logistics body (first 500) ---
+KisanNexus
+Smart Farming, Better Future
+S
+Sahyadri Cooperative FPO
+FPO Manager
+VERIFIED
+Dashboard
+Marketplace
+Farmers
+Produce
+Inventory
+Orders
+Quality
+Payments
+Logistics
+AI Insights
+Blockchain
+Settings
+Sahyadri Cooperative FPO
+View profile
+S
+Logistics
+
+Active shipments, delivery tracking, and transport partner management.
+
+42
+Active Shipments
+11
+Delivered
+3
+Transport Partners
+Active Shipments
+Delivered
+Transport Partners
+Select all 42
+42 of 58 shipments shown
+None selected
+0 selected
+0 of 42 sho
+Mark Shipped buttons: 40 | Mark Delivered buttons: 2
+
+newest procurement order: KNX-PROC-335555 | status ESCROW_FUNDED | id cmuon9ced003nyitgvo76dcb9
+--- /buyer/orders/:id body (first 500) ---
+KisanNexus
+Smart Farming, Better Future
+R
+Rajesh Sharma
+Procurement Lead
+VERIFIED
+Dashboard
+Marketplace
+Requirements
+Orders
+Quality
+Payments
+Suppliers
+Traceability
+AI Insights
+Blockchain
+Settings
+Rajesh Sharma
+View profile
+R
+← All orders
+KNX-PROC-335555
+
+Placed 1/10/2026 · Pune, Maharashtra
+
+ESCROW_FUNDED
+PROCESSING
+Order value
+₹3,47,820
+Subtotal
+₹3,41,000
+Transport
+₹6,820
+Escrow status
+HELD
+Line items
+ITEM	QUANTITY	UNIT PRICE	TOTAL
+Tomato	5,000	₹0	₹0
+Tomato	3,000	₹0	₹0
+Tomato	2,000	₹0	₹0
+Order 
+Pay buttons: 0 | Confirm Delivery buttons: 0
+
+DONE

@@ -1,0 +1,14 @@
+const API='http://localhost:3011', BASE='http://localhost:5173';
+const login=await fetch(`${API}/api/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'buyer@demo.com',password:'password123'})}).then(r=>r.json());
+const token=login.token??login.data?.token, user=login.user??login.data?.user;
+const {chromium}=await import('playwright');
+const b=await chromium.launch(); const c=await b.newContext();
+await c.addInitScript(([t,u])=>{localStorage.setItem('kn_token',t);localStorage.setItem('kisanexus_token',t);localStorage.setItem('kn_user',JSON.stringify(u));localStorage.setItem('kisanexus_user',JSON.stringify(u));},[token,user]);
+const p=await c.newPage();
+const bad=[];
+p.on('requestfailed',r=>bad.push('FAILED '+r.url().slice(0,140)));
+p.on('response',r=>{ if(r.status()>=400) bad.push(r.status()+' '+r.url().slice(0,140)); });
+await p.goto(`${BASE}/buyer/quality`,{waitUntil:'domcontentloaded',timeout:90000});
+await p.waitForTimeout(6000);
+console.log([...new Set(bad)].slice(0,12).join('\n') || 'no failures');
+await b.close();

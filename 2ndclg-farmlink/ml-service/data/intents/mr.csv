@@ -1,0 +1,55 @@
+text,intent
+टोमॅटो चा भाव काय आहे,price_query
+गहू चा भाव काय आहे,price_query
+कांदा चा भाव काय आहे,price_query
+टोमॅटो ची किंमत सांग,price_query
+गहू ची किंमत सांग,price_query
+कांदा ची किंमत सांग,price_query
+टोमॅटो चा दाम जाणून घ्यायचा आहे,price_query
+गहू चा दाम जाणून घ्यायचा आहे,price_query
+कांदा चा दाम जाणून घ्यायचा आहे,price_query
+हवामान माहिती द्या,weather_advisory
+हवामान माहिती द्या कृपया,weather_advisory
+हवामान माहिती द्या आज,weather_advisory
+हवामान कसे आहे,weather_advisory
+हवामान कसे आहे कृपया,weather_advisory
+हवामान कसे आहे आज,weather_advisory
+पाऊस पडेल का,weather_advisory
+पाऊस पडेल का कृपया,weather_advisory
+पाऊस पडेल का आज,weather_advisory
+योजनेबद्दल सांग,scheme_info
+योजनेबद्दल सांग कृपया,scheme_info
+योजनेबद्दल सांग आज,scheme_info
+सरकारी योजना कोणती आहे,scheme_info
+सरकारी योजना कोणती आहे कृपया,scheme_info
+सरकारी योजना कोणती आहे आज,scheme_info
+अनुदान मिळेल का,scheme_info
+अनुदान मिळेल का कृपया,scheme_info
+अनुदान मिळेल का आज,scheme_info
+खरेदीदार जोडा,market_linkage
+खरेदीदार जोडा कृपया,market_linkage
+खरेदीदार जोडा आज,market_linkage
+खरेदीदार हवा आहे,market_linkage
+खरेदीदार हवा आहे कृपया,market_linkage
+खरेदीदार हवा आहे आज,market_linkage
+मंडईत विकायचे आहे,market_linkage
+मंडईत विकायचे आहे कृपया,market_linkage
+मंडईत विकायचे आहे आज,market_linkage
+तक्रार नोंदवा,complaint
+तक्रार नोंदवा कृपया,complaint
+तक्रार नोंदवा आज,complaint
+माझी तक्रार ऐका,complaint
+माझी तक्रार ऐका कृपया,complaint
+माझी तक्रार ऐका आज,complaint
+पेमेंटची अडचण आहे,complaint
+पेमेंटची अडचण आहे कृपया,complaint
+पेमेंटची अडचण आहे आज,complaint
+माझे ऑर्डर दाखवा,navigation
+माझे ऑर्डर दाखवा कृपया,navigation
+माझे ऑर्डर दाखवा आज,navigation
+ऑर्डर कुठे पाहावे,navigation
+ऑर्डर कुठे पाहावे कृपया,navigation
+ऑर्डर कुठे पाहावे आज,navigation
+अ‍ॅपमध्ये कुठे जावे,navigation
+अ‍ॅपमध्ये कुठे जावे कृपया,navigation
+अ‍ॅपमध्ये कुठे जावे आज,navigation

@@ -1,0 +1,334 @@
+{
+  "at": "2026-12-09T17:00:37.931Z",
+  "accounts": 35,
+  "bad": 0,
+  "out": [
+    {
+      "email": "farmer@demo.com",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:50",
+        "/api/farmer/produce": "200:37",
+        "/api/farmer/payments": "200:40"
+      }
+    },
+    {
+      "email": "samarth@kisanexus.com",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:7",
+        "/api/farmer/produce": "200:5",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "farmer2@demo.com",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:5",
+        "/api/farmer/produce": "200:4",
+        "/api/farmer/payments": "200:2"
+      }
+    },
+    {
+      "email": "anita@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:1",
+        "/api/farmer/produce": "200:3",
+        "/api/farmer/payments": "200:1"
+      }
+    },
+    {
+      "email": "vijay@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:5",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:3"
+      }
+    },
+    {
+      "email": "priya@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:1",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:1"
+      }
+    },
+    {
+      "email": "imran@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:13",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:6"
+      }
+    },
+    {
+      "email": "fpo@demo.com",
+      "role": "FPO",
+      "sizes": {
+        "/api/fpo/orders": "200:35",
+        "/api/fpo/payments": "200:43",
+        "/api/fpo/aggregation": "200:15",
+        "/api/fpo/analytics/summary": "200:9"
+      }
+    },
+    {
+      "email": "sahyadri@kisanexus.com",
+      "role": "FPO",
+      "sizes": {
+        "/api/fpo/orders": "200:2",
+        "/api/fpo/payments": "200:3",
+        "/api/fpo/aggregation": "200:2",
+        "/api/fpo/analytics/summary": "200:9"
+      }
+    },
+    {
+      "email": "krishna@kisanexus.com",
+      "role": "FPO",
+      "sizes": {
+        "/api/fpo/orders": "200:6",
+        "/api/fpo/payments": "200:4",
+        "/api/fpo/aggregation": "200:2",
+        "/api/fpo/analytics/summary": "200:9"
+      }
+    },
+    {
+      "email": "buyer@demo.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:10",
+        "/api/buyer/payments": "200:34",
+        "/api/buyer/requirements": "200:55",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "rajesh@freshmart.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:4",
+        "/api/buyer/payments": "200:2",
+        "/api/buyer/requirements": "200:2",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "buyer2@demo.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:2",
+        "/api/buyer/payments": "200:2",
+        "/api/buyer/requirements": "200:2",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "amit@greenbasket.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:3",
+        "/api/buyer/payments": "200:3",
+        "/api/buyer/requirements": "200:3",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "procurement@freshroots.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:3",
+        "/api/buyer/payments": "200:3",
+        "/api/buyer/requirements": "200:3",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "buys@staragrofoods.in",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:3",
+        "/api/buyer/payments": "200:3",
+        "/api/buyer/requirements": "200:3",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "demo@farmlink.local",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "suresh.jadhav@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "meena.bhosale@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "ganesh.pawar@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "kavita.shinde@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "ramesh.gaikwad@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "sunita.mane@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "dattatray.patil@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "vaishali.d@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "nitin.chavan@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "ashwini.kale@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "prakash.more@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "shobha.kadam@farm.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:1",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "vikram@nashikagro.in",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:2",
+        "/api/buyer/payments": "200:2",
+        "/api/buyer/requirements": "200:2",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "deepa@sahyadriretail.in",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:2",
+        "/api/buyer/payments": "200:2",
+        "/api/buyer/requirements": "200:2",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "farmer@farmlink.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "adityasharma@gmail.com",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    },
+    {
+      "email": "rajesh@gmail.com",
+      "role": "BUYER",
+      "sizes": {
+        "/api/buyer/orders": "200:2",
+        "/api/buyer/payments": "200:2",
+        "/api/buyer/requirements": "200:2",
+        "/api/buyer/analytics/summary": "200:12"
+      }
+    },
+    {
+      "email": "demo.farmer@kisannexus.in",
+      "role": "FARMER",
+      "sizes": {
+        "/api/farmer/orders": "200:4",
+        "/api/farmer/produce": "200:2",
+        "/api/farmer/payments": "200:4"
+      }
+    }
+  ]
+}

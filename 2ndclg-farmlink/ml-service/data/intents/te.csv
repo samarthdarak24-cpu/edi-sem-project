@@ -1,0 +1,55 @@
+text,intent
+టమాటా ధర ఎంత,price_query
+గోధుమ ధర ఎంత,price_query
+ఉల్లి ధర ఎంత,price_query
+టమాటా రేటు చెప్పండి,price_query
+గోధుమ రేటు చెప్పండి,price_query
+ఉల్లి రేటు చెప్పండి,price_query
+టమాటా ధర తెలుసుకోవాలి,price_query
+గోధుమ ధర తెలుసుకోవాలి,price_query
+ఉల్లి ధర తెలుసుకోవాలి,price_query
+వాతావరణ సమాచారం ఇవ్వండి,weather_advisory
+వాతావరణ సమాచారం ఇవ్వండి దయచేసి,weather_advisory
+వాతావరణ సమాచారం ఇవ్వండి ఈరోజు,weather_advisory
+వాతావరణం ఎలా ఉంది,weather_advisory
+వాతావరణం ఎలా ఉంది దయచేసి,weather_advisory
+వాతావరణం ఎలా ఉంది ఈరోజు,weather_advisory
+వర్షం పడుతుందా,weather_advisory
+వర్షం పడుతుందా దయచేసి,weather_advisory
+వర్షం పడుతుందా ఈరోజు,weather_advisory
+పథకం గురించి చెప్పండి,scheme_info
+పథకం గురించి చెప్పండి దయచేసి,scheme_info
+పథకం గురించి చెప్పండి ఈరోజు,scheme_info
+ప్రభుత్వ పథకం ఏది,scheme_info
+ప్రభుత్వ పథకం ఏది దయచేసి,scheme_info
+ప్రభుత్వ పథకం ఏది ఈరోజు,scheme_info
+సబ్సిడీ వస్తుందా,scheme_info
+సబ్సిడీ వస్తుందా దయచేసి,scheme_info
+సబ్సిడీ వస్తుందా ఈరోజు,scheme_info
+కొనుగోలుదారులను జోడించండి,market_linkage
+కొనుగోలుదారులను జోడించండి దయచేసి,market_linkage
+కొనుగోలుదారులను జోడించండి ఈరోజు,market_linkage
+కొనుగోలుదారు కావాలి,market_linkage
+కొనుగోలుదారు కావాలి దయచేసి,market_linkage
+కొనుగోలుదారు కావాలి ఈరోజు,market_linkage
+మార్కెట్‌లో అమ్మాలి,market_linkage
+మార్కెట్‌లో అమ్మాలి దయచేసి,market_linkage
+మార్కెట్‌లో అమ్మాలి ఈరోజు,market_linkage
+ఫిర్యాదు నమోదు చేయండి,complaint
+ఫిర్యాదు నమోదు చేయండి దయచేసి,complaint
+ఫిర్యాదు నమోదు చేయండి ఈరోజు,complaint
+నా ఫిర్యాదు వినండి,complaint
+నా ఫిర్యాదు వినండి దయచేసి,complaint
+నా ఫిర్యాదు వినండి ఈరోజు,complaint
+చెల్లింపు సమస్య ఉంది,complaint
+చెల్లింపు సమస్య ఉంది దయచేసి,complaint
+చెల్లింపు సమస్య ఉంది ఈరోజు,complaint
+నా ఆర్డర్లు చూపండి,navigation
+నా ఆర్డర్లు చూపండి దయచేసి,navigation
+నా ఆర్డర్లు చూపండి ఈరోజు,navigation
+ఆర్డర్ ఎక్కడ చూడాలి,navigation
+ఆర్డర్ ఎక్కడ చూడాలి దయచేసి,navigation
+ఆర్డర్ ఎక్కడ చూడాలి ఈరోజు,navigation
+యాప్‌లో ఎక్కడికి వెళ్లాలి,navigation
+యాప్‌లో ఎక్కడికి వెళ్లాలి దయచేసి,navigation
+యాప్‌లో ఎక్కడికి వెళ్లాలి ఈరోజు,navigation

@@ -1,0 +1,17 @@
+const API='http://localhost:3011', BASE='http://localhost:5173';
+const login=await fetch(`${API}/api/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'fpo@demo.com',password:'password123'})}).then(r=>r.json());
+const token=login.token??login.data?.token, user=login.user??login.data?.user;
+const {chromium}=await import('playwright');
+const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1440,height:1100}});
+await c.addInitScript(([t,u])=>{localStorage.setItem('kn_token',t);localStorage.setItem('kisanexus_token',t);localStorage.setItem('kn_user',JSON.stringify(u));localStorage.setItem('kisanexus_user',JSON.stringify(u));},[token,user]);
+const p=await c.newPage(); const errs=[];
+p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160))});
+p.on('pageerror',e=>errs.push('PAGEERROR '+String(e).slice(0,160)));
+await p.goto(`${BASE}/fpo/payments`,{waitUntil:'domcontentloaded',timeout:90000});
+await p.waitForTimeout(5000);
+const rows = await p.locator('tbody tr').allInnerTexts();
+console.log('ROW COUNT:', rows.length);
+rows.slice(0,5).forEach((r,i)=>console.log(`row${i}:`, r.replace(/\s*\n\s*/g,' | ')));
+console.log('\nERRORS:', [...new Set(errs)].slice(0,5).join(' ;; ') || 'none');
+await p.screenshot({path:'_fpo-payments.png'});
+await b.close();

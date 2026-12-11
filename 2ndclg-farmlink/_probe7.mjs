@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+const require_ = createRequire(import.meta.url);
+const { chromium } = require_('C:/Users/darak/AppData/Roaming/npm/node_modules/omniroute/node_modules/playwright');
+const b = await chromium.launch({headless:true, executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe', args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const p = await b.newPage();
+p.on('pageerror', e=>console.log('PAGEERR', String(e.stack||e).slice(0,500)));
+p.on('requestfailed', r=>console.log('REQFAIL', r.url(), r.failure()?.errorText));
+await p.goto('http://localhost:5173/', {waitUntil:'load', timeout:60000});
+console.log('load event fired');
+await p.waitForTimeout(8000);
+console.log('ROOTLEN', await p.evaluate(()=>document.getElementById('root')?.innerHTML.length||0));
+console.log('TXT', JSON.stringify((await p.evaluate(()=>document.body.innerText)).replace(/\s+/g,' ').slice(0,200)));
+await b.close();

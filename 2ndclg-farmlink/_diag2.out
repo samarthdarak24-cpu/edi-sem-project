@@ -1,0 +1,133 @@
+
+=== /farmer/logistics (farmer@demo.com) — wait 6s ===
+h1: Smart Logistics | bodyLen: 3745
+BODY TEXT:
+ KisanNexus
+Smart Farming, Better Future
+Samarth Patil
+Progressive Farmer
+VERIFIED
+Dashboard
+My Produce
+Add Produce
+Orders
+Smart Logistics
+NEW
+AI Intelligence
+NEW
+Payments
+Live Mandi
+Quality Verify
+Traceability
+Government Schemes
+Settings
+Settings
+Samarth Patil
+View profile
+Smart Logistics
+AI-Optimized
+
+Track your produce, optimize delivery and reduce transportation delays.
+
+08
+
+Currently in transit
+
+13
+
+92% on-time delivery
+
+₹61,399
+
+3,411 km planned freight
+
+—
+
+4/6 vehicles free · 114.9t in transit
+
+Active Shipments
+
+Real-time tracking for all in-transit produce
+
+SHP-DEMO-023
+
+Picked Up
+
+Pomegranate • 3,000 kg • Order KNX-2026-1001
+
+₹4,800
+
+10.9 km
+
+50% complete · 5.5 km left
+Simulated trac
+consoleErrors: 0
+
+=== /buyer/requirements (buyer@demo.com) — wait 6s ===
+h1: Procurement Requirements | bodyLen: 3248
+BODY TEXT:
+ KisanNexus
+Smart Farming, Better Future
+R
+Rajesh Sharma
+Procurement Lead
+VERIFIED
+Dashboard
+Marketplace
+Requirements
+Orders
+Quality
+Payments
+Suppliers
+Traceability
+AI Insights
+Blockchain
+Settings
+Rajesh Sharma
+View profile
+R
+BULK PROCUREMENT
+Procurement Requirements
+
+Post demand and let AI supplier matching find the best supply — from one supplier or aggregated across many.
+
+New Requirement
+Open requirements
+
+7
+
+Proposals ready
+
+6
+
+Accepted
+
+18
+
+Total procured
+
+1,26,000 kg
+
+Requirements 32
+AI Matching
+Proposals
+Accepted
+RFQ-MUOM72LG
+10,000 kg Tomato
+Pune
+Grade A
+₹32–₹38/kg
+View matches
+Accepted
+RFQ-MUOLOXT5
+10,000 kg Tomato
+Pune
+Grade A
+₹32–₹38/kg
+View matches
+Accepted
+RFQ-MUOLNXFE
+10,000 kg
+consoleErrors: 0
+
+DONE

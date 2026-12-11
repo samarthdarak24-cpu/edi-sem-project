@@ -1,0 +1,18 @@
+PASS  demo accounts exist (3 roles)  — f=true b=true fpo=true
+PASS  farmer login lands on dashboard  — path=/farmer/dashboard
+PASS  Add Produce opens modal with Publish button  — click=CLICKED
+PASS  farmer produce listing created (backend +1)  — before=3 after=4 pub=CLICKED
+PASS  buyer login lands on dashboard  — path=/buyer/dashboard
+PASS  Buy Now opens order modal  — click=CLICKED
+PASS  buyer order created (backend +1)  — before=6 after=7 confirm=CLICKED
+PASS  new order has real id  — cmuidpbwk0039yifkokj6b08b
+PASS  buyer payment accepted (200)  — status=200
+PASS  order advanced past PENDING_PAYMENT  — status=CONFIRMED payStatus=PROCESSING
+PASS  buyer orders UI shows the new order  — 611 chars
+PASS  fpo login lands on dashboard  — path=/fpo/dashboard
+PASS  FPO marketplace renders  — 1936 chars
+PASS  FPO has a Create Listing control  — count=1
+PASS  FPO Create Listing opens a real form (not a stub alert)  — click=CLICKED
+PASS  FPO listing created via modal (backend +1)  — before=5 after=6 submit=CLICKED
+PASS  FPO orders page renders  — 318 chars
+PASS  no uncaught console errors  — clean

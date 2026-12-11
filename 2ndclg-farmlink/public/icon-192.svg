@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="KisanNexus">
+  <rect width="192" height="192" rx="44" fill="#25382D"/>
+  <path d="M96 148V84" stroke="#D7F45B" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 104c-24-2-38-16-40-40 24 2 38 16 40 40Z" fill="#D7F45B"/>
+  <path d="M96 88c22-4 34-18 36-40-22 4-34 18-36 40Z" fill="#9CCB45"/>
+  <path d="M52 152h88" stroke="#D7F45B" stroke-width="10" stroke-linecap="round"/>
+</svg>

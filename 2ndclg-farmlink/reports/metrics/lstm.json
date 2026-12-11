@@ -1,0 +1,15 @@
+{
+  "data_source": "SIMULATED",
+  "status": "TRAINED",
+  "model": "LSTM(128->64->32, dropout=0.2, seq_len=52)",
+  "optimizer": "Adam(lr=0.001), MSE, best validation checkpoint",
+  "epochs": 12,
+  "mape_lstm": 3.96,
+  "rmse_lstm": 107.81,
+  "accuracy_lstm": 96.04,
+  "mape_naive_last_price": 4.47,
+  "train_rows": 2850,
+  "validation_rows": 1150,
+  "test_rows": 1200,
+  "note": "One global model on SIMULATED weekly series across 5 crops x 10 markets; time-based split per series."
+}

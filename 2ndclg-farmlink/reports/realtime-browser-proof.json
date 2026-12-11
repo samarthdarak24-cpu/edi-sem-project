@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-09T17:15:18.738Z",
+  "orderId": "cmxg68h08005d757o3tvopij5",
+  "orderNumber": "KNX-SEED-MXG68H07-1",
+  "originalStatus": "IN_TRANSIT",
+  "pushedStatus": "DELIVERED",
+  "patchStatus": 200,
+  "apiCallsBefore": 1,
+  "apiCallsAfter": 2,
+  "reSyncTriggered": true,
+  "expectedLabel": "Delivered",
+  "orderCardText": "KNX-SEED-MXG68H07-1 Delivered",
+  "newStatusRendered": true,
+  "excerpt": "KisanNexus Smart Farming, Better Future Samarth Patil Progressive Farmer VERIFIED Dashboard My Produce Add Produce Orders Smart Logistics NEW AI Intelligence NEW Payments Live Mandi Quality Verify Traceability Government Schemes Settings Settings Language English हिन्दी मराठी ಕನ್ನಡ తెలుగు தமிழ் ਪੰਜਾਬੀ Samarth Patil View profile Orders Manage your farm orders from placement to payment 69 Total Orde"
+}

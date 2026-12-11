@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmLink - SIH 2025 Technical Approach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    /* 16:9 Canvas */
+    .slide-canvas {
+      width: 1280px;
+      height: 720px;
+      background: #ffffff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px 10px 40px;
+    }
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid #000000;
+      border-radius: 50px;
+      padding: 6px 20px;
+    }
+    .logo-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: #16a34a;
+    }
+    .logo-badge span {
+      font-size: 22px;
+      font-weight: 900;
+      color: #000;
+      letter-spacing: -0.5px;
+    }
+
+    .title-area {
+      text-align: center;
+    }
+    .main-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #000;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .sub-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-top: 3px;
+    }
+    .problem-stmt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 2px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .sih-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sih-text {
+      text-align: right;
+      line-height: 1.15;
+    }
+    .sih-text .title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sih-text .year {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2563eb;
+    }
+
+    /* MAIN CONTENT */
+    .content-area {
+      display: flex;
+      flex: 1;
+      padding: 10px 40px 14px 40px;
+      gap: 28px;
+    }
+
+    /* LEFT SIDEBAR */
+    .left-col {
+      width: 290px;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px solid #000;
+      padding-right: 24px;
+    }
+    .col-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 12px;
+    }
+    .tech-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .tech-list li span {
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-right: 4px;
+    }
+
+    .tech-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: auto;
+    }
+    .tech-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .proto-links {
+      border-top: 1.5px dashed #cbd5e1;
+      padding-top: 12px;
+      font-size: 12.5px;
+    }
+    .proto-group {
+      margin-bottom: 6px;
+    }
+    .proto-lbl {
+      font-weight: 800;
+      color: #000;
+    }
+    .proto-url {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* RIGHT FLOWCHART CANVAS */
+    .right-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* CARDS */
+    .card {
+      border: 2px solid #000000;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 10px 14px;
+      position: relative;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-text {
+      font-size: 11.5px;
+      color: #4b5563;
+      margin-top: 4px;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    /* ARROWS */
+    .arrow-horiz {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      min-width: 55px;
+      text-align: center;
+    }
+    .arrow-horiz svg {
+      width: 44px;
+      height: 12px;
+      fill: none;
+      stroke: #000;
+      stroke-width: 2;
+    }
+
+    /* ROW 1: INPUT -> GATEWAY -> FEEDBACK */
+    .row-1 {
+      display: grid;
+      grid-template-columns: 210px 48px 290px 40px 240px;
+      align-items: center;
+    }
+    .input-box {
+      background: #f8fafc;
+    }
+    .feedback-box {
+      background: #f8fafc;
+      border: 2px solid #000;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .feedback-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #000;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .pills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .fpill {
+      background: #e2e8f0;
+      padding: 3px 6px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      color: #1e293b;
+    }
+
+    /* ROW 2: AI CORE -> DECISION BRANCH -> LOGISTICS */
+    .row-2 {
+      display: grid;
+      grid-template-columns: 310px 100px 380px;
+      gap: 12px;
+      align-items: center;
+    }
+    .ai-card {
+      border: 2.5px solid #2563eb;
+      background: #eff6ff;
+    }
+    .ai-feature {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .branch-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      border: 1.5px solid #16a34a;
+      color: #15803d;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .badge-no {
+      background: #fee2e2;
+      border: 1.5px solid #dc2626;
+      color: #b91c1c;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .logistics-card {
+      border: 2px solid #9333ea;
+      background: #faf5ff;
+    }
+
+    /* ROW 3: BLOCKCHAIN & SETTLEMENT */
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 34px 1fr 34px 1fr;
+      align-items: center;
+    }
+    .escrow-card {
+      border: 2px solid #059669;
+      background: #f0fdf4;
+    }
+    .ipfs-card {
+      border: 2px solid #0284c7;
+      background: #f0f9ff;
+    }
+    .settle-card {
+      border: 2px solid #ea580c;
+      background: #fff7ed;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #0284c7;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 40px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide-canvas">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="logo-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>FarmLink</span>
+      </div>
+
+      <div class="title-area">
+        <div class="main-title">TECHNICAL APPROACH</div>
+        <div class="sub-title">Ministry of Consumer Affairs, Food & Public Distribution (DoCA) | Agriculture & FoodTech</div>
+        <div class="problem-stmt-tag">Solution: Eliminating Intermediaries • Direct Marketplace • AI Demand Forecasting & Route Optimization</div>
+      </div>
+
+      <div class="sih-badge">
+        <div class="sih-text">
+          <div class="title">SMART INDIA HACKATHON</div>
+          <div class="year">2025</div>
+        </div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="#f59e0b">
+          <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7zM9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-area">
+      <!-- LEFT SIDEBAR -->
+      <div class="left-col">
+        <div class="col-title">Techstack Used:</div>
+        <ul class="tech-list">
+          <li><span>1.</span> React 19 & TypeScript (PWA)</li>
+          <li><span>2.</span> Python (FastAPI) & Node.js</li>
+          <li><span>3.</span> AI Demand Forecasting (LSTM)</li>
+          <li><span>4.</span> VRP Route Optimizer Engine</li>
+          <li><span>5.</span> Computer Vision (ResNet)</li>
+          <li><span>6.</span> Whisper Voice AI (Saathi)</li>
+          <li><span>7.</span> Solidity Escrow (Polygon PoS)</li>
+          <li><span>8.</span> IPFS & PostgreSQL</li>
+        </ul>
+
+        <div class="tech-logos">
+          <span class="tech-pill">⚛️ React 19</span>
+          <span class="tech-pill">🐍 FastAPI</span>
+          <span class="tech-pill">🟣 Polygon</span>
+          <span class="tech-pill">📜 Solidity</span>
+        </div>
+
+        <div class="proto-links">
+          <div class="proto-group">
+            <span class="proto-lbl">Prototype:</span><br>
+            <span class="proto-url">Link: FarmLink Live WebApp</span>
+          </div>
+          <div class="proto-group">
+            <span class="proto-lbl">Prototype Video Link:</span><br>
+            <span class="proto-url">▶ YouTube Demo Video</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT DIAGRAM -->
+      <div class="right-col">
+        <!-- ROW 1 -->
+        <div class="row-1">
+          <div class="card input-box">
+            <div class="card-title">👤 User / Farmer Input</div>
+            <div class="card-text">• Vernacular voice query<br>• Camera produce photo<br>• Buyer bulk demand</div>
+          </div>
+
+          <div class="arrow-horiz">
+            <span>Audio/GPS</span>
+            <svg viewBox="0 0 44 12"><path d="M0 6h40m-6-4l6 4-6 4"/></svg>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎙️ Saathi Voice Gateway</div>
+            <div class="card-text">WebSocket streaming with Opus compression, multi-dialect intent extraction & direct function calling.</div>
+          </div>
+
+          <div class="arrow-horiz">
+            <span>Sync</span>
+            <svg viewBox="0 0 44 12"><path d="M0 6h40m-6-4l6 4-6 4"/></svg>
+          </div>
+
+          <div class="feedback-box">
+            <div class="feedback-title">🔄 Continuous Feedback Loop</div>
+            <div class="pills-grid">
+              <div class="fpill">DoCA Price Feeds</div>
+              <div class="fpill">Buyer Reviews</div>
+              <div class="fpill">Auto Retraining</div>
+              <div class="fpill">Instant Deploy</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2 -->
+        <div class="row-2">
+          <div class="card ai-card">
+            <div class="card-title" style="color:#1d4ed8;">🤖 AI & Quality Intelligence Core</div>
+            <div class="ai-feature">📈 14-30 Day Demand Forecasting (LSTM)</div>
+            <div class="ai-feature">⚖️ Mandi Price Corridor (Agmarknet & DoCA)</div>
+            <div class="ai-feature">🔍 CV Quality Grading (Grade A/B/C)</div>
+          </div>
+
+          <div class="branch-col">
+            <div class="badge-ok">✔ Grade A/B</div>
+            <div class="badge-no">✖ Defective</div>
+          </div>
+
+          <div class="card logistics-card">
+            <div class="card-title" style="color:#7e22ce;">🚚 Smart Logistics & Route Optimization</div>
+            <div class="card-text">
+              <strong>Capacitated Vehicle Routing (CVRP):</strong> Clusters rural pickups from FPOs into full-truckload runs. Cuts transit costs by <strong>30%</strong> with real-time GPS tracking.
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3 -->
+        <div class="row-3">
+          <div class="card escrow-card">
+            <div class="card-title" style="color:#047857;">🔒 Polygon Smart Escrow</div>
+            <div class="card-text">Buyer funds locked in <code>PaymentEscrow.sol</code> on order creation, ensuring zero default risk.</div>
+          </div>
+
+          <div class="arrow-horiz">
+            <svg viewBox="0 0 30 12"><path d="M0 6h26m-6-4l6 4-6 4"/></svg>
+          </div>
+
+          <div class="card ipfs-card">
+            <div class="card-title" style="color:#0284c7;">🏷️ IPFS Batch Traceability</div>
+            <div class="card-text">Immutable QR code minted containing farm GPS origin, harvest timestamp, and AI grade.</div>
+          </div>
+
+          <div class="arrow-horiz">
+            <svg viewBox="0 0 30 12"><path d="M0 6h26m-6-4l6 4-6 4"/></svg>
+          </div>
+
+          <div class="card settle-card">
+            <div class="card-title" style="color:#c2410c;">⚡ Instant Delivery Settlement</div>
+            <div class="card-text">Buyer QR scan verification triggers immediate automated escrow payout into farmer's bank account.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <span>@SIH Idea submission - Template</span>
+      <span>Slide 3</span>
+    </div>
+  </div>
+
+</body>
+</html>

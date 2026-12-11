@@ -1,0 +1,388 @@
+{
+  "workflows": [
+    {
+      "name": "UI Login (farmer@demo.com)",
+      "pass": true,
+      "detail": "status=200 url=http://localhost:5173/farmer/dashboard tokenPrefix=v1."
+    },
+    {
+      "name": "Contact Form -> DB -> Admin Inbox",
+      "pass": true,
+      "detail": "status=201 visibleInAdmin=true"
+    },
+    {
+      "name": "Farmer Produce Create -> Reload -> Persist",
+      "pass": false,
+      "detail": "status=201 persisted=false id=cmxhiw03k000e75105pr1av6k"
+    },
+    {
+      "name": "Voice Assistant (\"Saathi\") Chat -> Backend",
+      "pass": true,
+      "detail": "status=200"
+    }
+  ],
+  "buttonAudit": [
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Tomato",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Onion",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Wheat",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "All",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Vegetables",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Grains",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Cash Crops",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "View Details",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "All",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Vegetables",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Grains",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Cash Crops",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "View Details",
+      "status": "OK"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/dashboard",
+      "label": "View All Prices & Profit Calculator →",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/dashboard",
+      "label": "View Full Insight",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/dashboard",
+      "label": "View All",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/dashboard",
+      "label": "View All",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "All Orders",
+      "status": "NO_OP"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "New Order",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "Accepted",
+      "status": "NO_OP"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "Preparing",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "Ready",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "In Transit",
+      "status": "OK"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "Delivered",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "Export",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "Details",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "Ozar Collection Center",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "More Details",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "View Orders",
+      "status": "OK"
+    },
+    {
+      "role": "fpo",
+      "path": "/fpo/dashboard",
+      "label": "Contact Buyer",
+      "status": "OK"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Refresh",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "All (84)",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Pending (5)",
+      "status": "OK"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Accepted (0)",
+      "status": "OK"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Processing (1)",
+      "status": "OK"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Ready (2)",
+      "status": "OK"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "In Transit (2)",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Delivered (18)",
+      "status": "OK"
+    }
+  ],
+  "noOps": [
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Tomato",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "All",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "All",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "View Details",
+      "status": "NO_OP"
+    },
+    {
+      "role": "public",
+      "path": "/marketplace",
+      "label": "Procure",
+      "status": "NO_OP"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "All Orders",
+      "status": "NO_OP"
+    },
+    {
+      "role": "farmer",
+      "path": "/farmer/orders",
+      "label": "Accepted",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "Refresh",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "All (84)",
+      "status": "NO_OP"
+    },
+    {
+      "role": "buyer",
+      "path": "/buyer/orders",
+      "label": "In Transit (2)",
+      "status": "NO_OP"
+    }
+  ]
+}

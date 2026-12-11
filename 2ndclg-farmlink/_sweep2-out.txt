@@ -1,0 +1,96 @@
+
+=== FARMER (farmer@demo.com) — logged in as Samarth Patil [FARMER] ===
+  --- RBAC negative tests for farmer ---
+
+=== FPO (fpo@demo.com) — logged in as Sahyadri Cooperative FPO [FPO] ===
+  --- RBAC negative tests for fpo ---
+
+=== BUYER (buyer@demo.com) — logged in as Rajesh Sharma [BUYER] ===
+  --- RBAC negative tests for buyer ---
+
+=== ADMIN (admin@demo.com) — logged in as Admin [ADMIN] ===
+
+==============================================================================
+  ok   /farmer/dashboard              h1=Namaste, Samarth Patil! 👋           
+  ok   /farmer/farm                   h1=My Farm                              
+  ok   /farmer/produce                h1=—                                    
+  ok   /farmer/marketplace            h1=Marketplace                          
+  ok   /farmer/demand                 h1=AI Insights                          
+  ok   /farmer/price                  h1=—                                    
+  ok   /farmer/quality                h1=Quality Verify                       
+  ok   /farmer/quality-verify         h1=Quality Verify                       
+  ok   /farmer/orders                 h1=Orders                               
+  ok   /farmer/payments               h1=—                                    
+  ok   /farmer/logistics              h1=Smart Logistics                      
+  ok   /farmer/traceability           h1=Traceability                         
+  ok   /farmer/schemes                h1=Government Schemes                   
+  ok   /farmer/settings               h1=Settings                             
+  ok   /farmer/ai-insights            h1=AI Insights                          
+  ok   /farmer/ai-intelligence        h1=AI-Powered Intelligence              
+  ok   /farmer/assistant              h1=AI Assistant                         
+  ok   /farmer/blockchain             h1=Blockchain Verify                    
+  ok   RBAC farmer -> /buyer/requirements blocked=true
+  ok   RBAC farmer -> /fpo/farmers blocked=true
+  ok   RBAC farmer -> /admin/users blocked=true
+  ok   /fpo/dashboard                 h1=Good Morning, Sahyadri FPO           
+  ok   /fpo/farmers                   h1=—                                    
+  ok   /fpo/inventory                 h1=—                                    
+  ok   /fpo/lots                      h1=Aggregated Lots                      
+  ok   /fpo/stock-hub                 h1=Stock Hub                            
+  ok   /fpo/quality                   h1=—                                    
+  ok   /fpo/certificates              h1=Quality Certificates                 
+  ok   /fpo/marketplace               h1=—                                    
+  ok   /fpo/requirements              h1=Buyer Requirements                   
+  ok   /fpo/orders                    h1=Orders                               
+  ok   /fpo/logistics                 h1=Logistics                            
+  ok   /fpo/payments                  h1=—                                    
+  ok   /fpo/traceability              h1=Traceability                         
+  ok   /fpo/reports                   h1=FPO Reports                          
+  ok   /fpo/analytics                 h1=Analytics                            
+  ok   /fpo/produce                   h1=Produce                              
+  ok   /fpo/buyers                    h1=Buyers                               
+  ok   /fpo/ai-insights               h1=—                                    
+  ok   /fpo/assistant                 h1=AI Assistant                         
+  ok   RBAC fpo -> /buyer/requirements blocked=true
+  ok   RBAC fpo -> /farmer/dashboard blocked=true
+  ok   RBAC fpo -> /admin/users blocked=true
+  ok   /buyer/dashboard               h1=Good evening, Rajesh Sharma          
+  ok   /buyer/marketplace             h1=Marketplace                          
+  ok   /buyer/requirements            h1=Procurement Requirements             
+  ok   /buyer/matches                 h1=Supplier Matches                     
+  ok   /buyer/bids                    h1=Supplier Bids                        
+  ok   /buyer/suppliers               h1=—                                    
+  ok   /buyer/procurement             h1=Procurement Hub                      
+  ok   /buyer/orders                  h1=—                                    
+  ok   /buyer/payments                h1=—                                    
+  ok   /buyer/escrow                  h1=Escrow                               
+  ok   /buyer/logistics               h1=Inbound Logistics                    
+  ok   /buyer/traceability            h1=—                                    
+  ok   /buyer/quality                 h1=—                                    
+  ok   /buyer/analytics               h1=Good evening, Rajesh Sharma          
+  ok   /buyer/ai-insights             h1=—                                    
+  ok   /buyer/assistant               h1=AI Assistant                         
+  ok   RBAC buyer -> /farmer/dashboard blocked=true
+  ok   RBAC buyer -> /fpo/farmers blocked=true
+  ok   RBAC buyer -> /admin/users blocked=true
+  ok   /admin/dashboard               h1=Platform Overview                    
+  ok   /admin/users                   h1=Users                                
+  ok   /admin/farmers                 h1=Farmers                              
+  ok   /admin/fpos                    h1=FPOs                                 
+  ok   /admin/buyers                  h1=Buyers                               
+  ok   /admin/produce                 h1=Produce                              
+  ok   /admin/orders                  h1=All Orders                           
+  ok   /admin/payments                h1=Payments                             
+  ok   /admin/settlements             h1=Settlements                          
+  ok   /admin/verification            h1=Verification Queue                   
+  ok   /admin/quality                 h1=Quality Analytics                    
+  ok   /admin/traceability            h1=Traceability Oversight               
+  ok   /admin/audit                   h1=Audit Trail                          
+  FAIL /admin/reports                 h1=—                                    pageerr:httpEscrow is not defined thin(253)
+  ok   /admin/analytics               h1=Platform Analytics                   
+  ok   /admin/mandi                   h1=—                                    
+  ok   /admin/blockchain              h1=Blockchain Verify                    
+  ok   /admin/schemes                 h1=Government Schemes                   
+  ok   /admin/settings                h1=Settings                             
+
+1 issue(s)

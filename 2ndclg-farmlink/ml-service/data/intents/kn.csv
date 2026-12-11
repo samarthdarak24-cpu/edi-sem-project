@@ -1,0 +1,55 @@
+text,intent
+ಟೊಮೇಟೊ ಬೆಲೆ ಎಷ್ಟು,price_query
+ಗೋಧಿ ಬೆಲೆ ಎಷ್ಟು,price_query
+ಈರುಳ್ಳಿ ಬೆಲೆ ಎಷ್ಟು,price_query
+ಟೊಮೇಟೊ ದರ ಹೇಳಿ,price_query
+ಗೋಧಿ ದರ ಹೇಳಿ,price_query
+ಈರುಳ್ಳಿ ದರ ಹೇಳಿ,price_query
+ಟೊಮೇಟೊ ಬೆಲೆ ತಿಳಿಯಲು ಬಯಸುತ್ತೇನೆ,price_query
+ಗೋಧಿ ಬೆಲೆ ತಿಳಿಯಲು ಬಯಸುತ್ತೇನೆ,price_query
+ಈರುಳ್ಳಿ ಬೆಲೆ ತಿಳಿಯಲು ಬಯಸುತ್ತೇನೆ,price_query
+ಹವಾಮಾನ ಮಾಹಿತಿ ನೀಡಿ,weather_advisory
+ಹವಾಮಾನ ಮಾಹಿತಿ ನೀಡಿ ದಯವಿಟ್ಟು,weather_advisory
+ಹವಾಮಾನ ಮಾಹಿತಿ ನೀಡಿ ಇಂದು,weather_advisory
+ಹವಾಮಾನ ಹೇಗಿದೆ,weather_advisory
+ಹವಾಮಾನ ಹೇಗಿದೆ ದಯವಿಟ್ಟು,weather_advisory
+ಹವಾಮಾನ ಹೇಗಿದೆ ಇಂದು,weather_advisory
+ಮಳೆ ಬರುತ್ತದೆಯೇ,weather_advisory
+ಮಳೆ ಬರುತ್ತದೆಯೇ ದಯವಿಟ್ಟು,weather_advisory
+ಮಳೆ ಬರುತ್ತದೆಯೇ ಇಂದು,weather_advisory
+ಯೋಜನೆಯ ಬಗ್ಗೆ ಹೇಳಿ,scheme_info
+ಯೋಜನೆಯ ಬಗ್ಗೆ ಹೇಳಿ ದಯವಿಟ್ಟು,scheme_info
+ಯೋಜನೆಯ ಬಗ್ಗೆ ಹೇಳಿ ಇಂದು,scheme_info
+ಸರ್ಕಾರಿ ಯೋಜನೆ ಯಾವುದು,scheme_info
+ಸರ್ಕಾರಿ ಯೋಜನೆ ಯಾವುದು ದಯವಿಟ್ಟು,scheme_info
+ಸರ್ಕಾರಿ ಯೋಜನೆ ಯಾವುದು ಇಂದು,scheme_info
+ಸಬ್ಸಿಡಿ ಸಿಗುತ್ತದೆಯೇ,scheme_info
+ಸಬ್ಸಿಡಿ ಸಿಗುತ್ತದೆಯೇ ದಯವಿಟ್ಟು,scheme_info
+ಸಬ್ಸಿಡಿ ಸಿಗುತ್ತದೆಯೇ ಇಂದು,scheme_info
+ಖರೀದಿದಾರರನ್ನು ಸೇರಿಸಿ,market_linkage
+ಖರೀದಿದಾರರನ್ನು ಸೇರಿಸಿ ದಯವಿಟ್ಟು,market_linkage
+ಖರೀದಿದಾರರನ್ನು ಸೇರಿಸಿ ಇಂದು,market_linkage
+ಖರೀದಿದಾರ ಬೇಕು,market_linkage
+ಖರೀದಿದಾರ ಬೇಕು ದಯವಿಟ್ಟು,market_linkage
+ಖರೀದಿದಾರ ಬೇಕು ಇಂದು,market_linkage
+ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮಾರಾಟ ಮಾಡಬೇಕು,market_linkage
+ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮಾರಾಟ ಮಾಡಬೇಕು ದಯವಿಟ್ಟು,market_linkage
+ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮಾರಾಟ ಮಾಡಬೇಕು ಇಂದು,market_linkage
+ದೂರು ದಾಖಲಿಸಿ,complaint
+ದೂರು ದಾಖಲಿಸಿ ದಯವಿಟ್ಟು,complaint
+ದೂರು ದಾಖಲಿಸಿ ಇಂದು,complaint
+ನನ್ನ ದೂರು ಕೇಳಿ,complaint
+ನನ್ನ ದೂರು ಕೇಳಿ ದಯವಿಟ್ಟು,complaint
+ನನ್ನ ದೂರು ಕೇಳಿ ಇಂದು,complaint
+ಪಾವತಿ ಸಮಸ್ಯೆ ಇದೆ,complaint
+ಪಾವತಿ ಸಮಸ್ಯೆ ಇದೆ ದಯವಿಟ್ಟು,complaint
+ಪಾವತಿ ಸಮಸ್ಯೆ ಇದೆ ಇಂದು,complaint
+ನನ್ನ ಆರ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ,navigation
+ನನ್ನ ಆರ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ ದಯವಿಟ್ಟು,navigation
+ನನ್ನ ಆರ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ ಇಂದು,navigation
+ಆರ್ಡರ್ ಎಲ್ಲಿ ನೋಡಬೇಕು,navigation
+ಆರ್ಡರ್ ಎಲ್ಲಿ ನೋಡಬೇಕು ದಯವಿಟ್ಟು,navigation
+ಆರ್ಡರ್ ಎಲ್ಲಿ ನೋಡಬೇಕು ಇಂದು,navigation
+ಆ್ಯಪ್‌ನಲ್ಲಿ ಎಲ್ಲಿ ಹೋಗಬೇಕು,navigation
+ಆ್ಯಪ್‌ನಲ್ಲಿ ಎಲ್ಲಿ ಹೋಗಬೇಕು ದಯವಿಟ್ಟು,navigation
+ಆ್ಯಪ್‌ನಲ್ಲಿ ಎಲ್ಲಿ ಹೋಗಬೇಕು ಇಂದು,navigation
