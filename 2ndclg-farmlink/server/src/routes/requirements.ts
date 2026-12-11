@@ -44,6 +44,7 @@ import { asyncHandler, ok, fail } from '../config/response.js';
 import { matchingService } from '../services/matching.service.js';
 import { blockchainService } from '../services/blockchain.service.js';
 import { notifyUser } from '../lib/websocket.js';
+import { fpoScopeIds } from './fpoModule.js';
 import { z } from 'zod';
 
 const router = Router();
@@ -1048,7 +1049,7 @@ router.get(
     let ownCropNames: string[] = [];
     if (req.userRole === 'FPO') {
       const rows = await prisma.produceListing.findMany({
-        where: { fpoId: req.userId!, status: 'ACTIVE' },
+        where: { fpoId: { in: await fpoScopeIds(req.userId!) }, status: 'ACTIVE' },
         select: { cropName: true },
         distinct: ['cropName'],
       });

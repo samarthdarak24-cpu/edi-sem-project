@@ -85,7 +85,16 @@ const FpoMarketplace: React.FC = () => {
     const qty = req.canSupply > 0 ? Math.min(kgRequired, req.canSupply) : kgRequired;
     const ceilingPerKg = requirementPricePerKg(req.maxPrice, req.unit);
     setSelectedRequirement(req);
-    setQuotePrice(ceilingPerKg > 0 ? String(Math.round(ceilingPerKg * 0.95 * 100) / 100) : '');
+    // Start from our own lowest asking rate when we hold the crop: the
+    // buyer-ceiling default (95% of max) quotes ₹0.95/kg on the tomato RFQ
+    // whose ceiling is recorded per quintal — far below cost.
+    setQuotePrice(
+      req.pricePerKg > 0
+        ? String(Math.round(req.pricePerKg * 100) / 100)
+        : ceilingPerKg > 0
+          ? String(Math.round(ceilingPerKg * 0.95 * 100) / 100)
+          : '',
+    );
     setQuoteQty(qty > 0 ? String(Math.round(qty)) : '');
     setQuoteNotes('');
     setQuoteError('');
@@ -150,7 +159,9 @@ const FpoMarketplace: React.FC = () => {
       try {
         const res: any = await httpFpo.submitQuote(requirementId, {
           pricePerKg: Math.round(requirement.pricePerKg * 100) / 100,
-          quantityKg: Math.min(requirement.quantity, requirement.canSupply),
+          // requirement.quantity is in the requirement's own unit (1000 qtl),
+          // the quote API takes kg — convert before comparing with stock.
+          quantityKg: Math.min(requirementQuantityKg(requirement.quantity, requirement.unit), requirement.canSupply),
           notes: 'Bulk quotation submitted from the FPO marketplace.',
         });
         if (res?.success) submitted += 1;

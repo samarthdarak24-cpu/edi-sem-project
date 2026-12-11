@@ -34,6 +34,8 @@ import { escrowService } from '../services/escrow.service.js';
 import { blockchainService } from '../services/blockchain.service.js';
 import { notifyUser, notifyOrderStatusUpdate, notifyOrderParties, notifyOrderStatus } from '../lib/websocket.js';
 import { listingWithImages, listingsWithImages } from '../lib/images.js';
+import { fpoScopeIds } from './fpoModule.js';
+import { canSellerTransition, restockOrderItems, ensureShipmentForOrder } from '../lib/order-lifecycle.js';
 import { z } from 'zod';
 
 const router = Router();
@@ -55,7 +57,7 @@ async function resolveBuyer(userId: string) {
 /** Listing ids owned by this FPO (listings carry `fpoId = user.id`). */
 async function fpoListingIds(userId: string): Promise<string[]> {
   const rows = await prisma.produceListing.findMany({
-    where: { fpoId: userId },
+    where: { fpoId: { in: await fpoScopeIds(userId) } },
     select: { id: true },
   });
   return rows.map((r) => r.id);
@@ -253,6 +255,8 @@ const farmerAction = (action: 'accept' | 'reject' | 'ship') =>
 
     if (order.status === 'COMPLETED' || order.status === 'CANCELLED')
       return res.status(409).json(fail(`Order already ${order.status}`, 'INVALID_TRANSITION'));
+    if (!canSellerTransition(order.status, target.status))
+      return res.status(409).json(fail(`Cannot move order from ${order.status} to ${target.status}`, 'INVALID_TRANSITION'));
 
     // Shipping releases the goods before the money is secured: the escrow
     // that confirm-delivery releases only exists once the buyer has paid.
@@ -273,21 +277,9 @@ const farmerAction = (action: 'accept' | 'reject' | 'ship') =>
     });
 
     if (target.status === 'CANCELLED') {
-      // Return reserved stock to the listing so it can be re-sold.
-      const items = await prisma.orderItem.findMany({ where: { orderId: order.id } });
-      for (const it of items) {
-        if (!it.listingId) continue;
-        const l = await prisma.produceListing.findUnique({ where: { id: it.listingId } });
-        if (!l) continue;
-        await prisma.produceListing.update({
-          where: { id: l.id },
-          data: {
-            availableQuantity: Math.min(l.quantity, l.availableQuantity + it.quantity),
-            status: 'ACTIVE',
-          },
-        });
-      }
+      await restockOrderItems(order.id);
     }
+    if (action === 'ship') await ensureShipmentForOrder(order.id, 'SHIPPED');
 
     void notifyOrderParties(order.id, { type: 'ORDER_STATUS_UPDATE', status: target.status }, [req.userId!]);
 
@@ -460,6 +452,8 @@ const fpoAction = (action: 'accept' | 'reject' | 'ship') =>
 
     if (order.status === 'COMPLETED' || order.status === 'CANCELLED')
       return res.status(409).json(fail(`Order already ${order.status}`, 'INVALID_TRANSITION'));
+    if (!canSellerTransition(order.status, target.status))
+      return res.status(409).json(fail(`Cannot move order from ${order.status} to ${target.status}`, 'INVALID_TRANSITION'));
 
     if (action === 'ship' && order.paymentStatus !== 'PAID' && order.status !== 'ESCROW_FUNDED')
       return res.status(409).json(fail('Buyer payment is not secured in escrow yet — this order cannot ship until the buyer pays', 'PAYMENT_PENDING'));
@@ -474,6 +468,8 @@ const fpoAction = (action: 'accept' | 'reject' | 'ship') =>
     await writeProof('ORDER_EVENT', order.id, {
       orderNumber: order.orderNumber, event: target.status, actor: 'FPO',
     });
+    if (target.status === 'CANCELLED') await restockOrderItems(order.id);
+    if (action === 'ship') await ensureShipmentForOrder(order.id, 'SHIPPED');
     void notifyOrderParties(order.id, { type: 'ORDER_STATUS_UPDATE', status: target.status }, [req.userId!]);
 
     res.json(ok(updated, `Order ${action}ed`));
@@ -493,7 +489,7 @@ router.delete('/fpo/farmers/:id', authMiddleware, asyncHandler(async (req: any, 
   if (!farmer) return res.status(404).json(fail('Farmer not found', 'NOT_FOUND'));
 
   const result = await prisma.produceListing.updateMany({
-    where: { farmerId: farmer.id, fpoId: req.userId! },
+    where: { farmerId: farmer.id, fpoId: { in: await fpoScopeIds(req.userId!) } },
     data: { fpoId: null },
   });
   if (!result.count) return res.status(404).json(fail('Farmer is not a member of this FPO', 'NOT_FOUND'));
@@ -717,7 +713,7 @@ router.post('/orders/:id/cancel', authMiddleware, asyncHandler(async (req: any, 
   }
   if (!allowed && me?.role === 'FPO') {
     const fpoItem = await prisma.orderItem.findFirst({
-      where: { orderId: order.id, listing: { fpoId: req.userId! } },
+      where: { orderId: order.id, listing: { fpoId: { in: await fpoScopeIds(req.userId!) } } },
       select: { id: true },
     });
     allowed = !!fpoItem;

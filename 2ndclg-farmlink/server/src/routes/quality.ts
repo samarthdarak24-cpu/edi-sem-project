@@ -7,6 +7,7 @@ import type { AuthRequest } from '../middleware/auth.js';
 import { prisma, PUBLIC_USER_SELECT } from '../lib/prisma.js';
 import { httpFetch } from '../lib/http.js';
 import { gradeQualityImage, persistDetections } from '../services/quality-vision.js';
+import { fpoScopeIds } from './fpoModule.js';
 
 const router = Router();
 
@@ -145,7 +146,17 @@ const handleQualityScan = asyncHandler(async (req: AuthRequest, res) => {
       ? vision.recommendations.map(String)
       : ['Re-grade after sorting'];
 
-    const farmer = await prisma.farmerProfile.findUnique({ where: { userId: req.user!.id } });
+    let farmer = await prisma.farmerProfile.findUnique({ where: { userId: req.user!.id } });
+    if (!farmer && req.user!.role === 'FPO') {
+      // FPOs scan member produce: attribute the scan to the first member
+      // farmer in scope (same convention as FPO listing creation).
+      const scopeIds = await fpoScopeIds(req.user!.id);
+      const member = await prisma.produceListing.findFirst({
+        where: { fpoId: { in: scopeIds } },
+        select: { farmerId: true },
+      });
+      if (member) farmer = await prisma.farmerProfile.findUnique({ where: { id: member.farmerId } });
+    }
     if (!farmer) return res.status(403).json(fail('Farmer profile not found', 'FORBIDDEN'));
 
     const scan = await prisma.qualityScan.create({
@@ -285,9 +296,26 @@ router.get(
   authenticate,
   asyncHandler(async (req: AuthRequest, res) => {
     const farmer = await prisma.farmerProfile.findUnique({ where: { userId: req.user!.id } });
-    if (!farmer) return res.json(ok([]));
+    let scanWhere: any;
+    if (farmer) {
+      scanWhere = { farmerId: farmer.id };
+    } else if (req.user!.role === 'FPO') {
+      // FPOs have no FarmerProfile: their feed is member farmers' scans
+      // (previously this returned [] and the FPO quality page only ever
+      // showed pre-seeded fixture rows).
+      const scopeIds = await fpoScopeIds(req.user!.id);
+      const members = await prisma.produceListing.findMany({
+        where: { fpoId: { in: scopeIds } },
+        select: { farmerId: true },
+        distinct: ['farmerId'],
+      });
+      const memberIds = members.map((m) => m.farmerId).filter(Boolean);
+      scanWhere = { farmerId: memberIds.length ? { in: memberIds } : '__no_members__' };
+    } else {
+      return res.json(ok([]));
+    }
     const scans = await prisma.qualityScan.findMany({
-      where: { farmerId: farmer.id },
+      where: scanWhere,
       orderBy: { createdAt: 'desc' },
       include: { result: true, certificate: true },
     });

@@ -14,7 +14,7 @@ import {
 } from 'recharts';
 import {
   useFpoFarmers, useFpoProfile, useFpoAggregation,
-  useFpoNotifications, useFpoInsights, isOwnFpoListing,
+  useFpoNotifications, useFpoInsights, isOwnFpoListing, MONTH_ABBR,
 } from './fpoLive';
 import { useSystem } from '../../system/SystemContext';
 import { db } from '../../system/store';
@@ -73,8 +73,9 @@ function WeatherGlyph({ icon, className }: { icon: string; className?: string })
  * block that never changed. It now reads the same /api/weather route the
  * farmer header uses and refreshes every 10 minutes.
  */
-function useFpoWeather(city?: string, state?: string): LiveWeather | null {
+function useFpoWeather(city?: string, state?: string): { weather: LiveWeather | null; failed: boolean } {
   const [weather, setWeather] = useState<LiveWeather | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!city) return;
@@ -85,10 +86,12 @@ function useFpoWeather(city?: string, state?: string): LiveWeather | null {
         const qs = new URLSearchParams({ city });
         if (state) qs.set('state', state);
         const res = await fetch(`/api/weather?${qs.toString()}`);
-        if (!res.ok) return;
+        if (!res.ok) { if (alive) setFailed(true); return; }
         const payload = await res.json();
         const d = payload?.data;
-        if (!alive || !d || !Number.isFinite(Number(d.temp))) return;
+        if (!alive) return;
+        if (!d || !Number.isFinite(Number(d.temp))) { setFailed(true); return; }
+        setFailed(false);
         setWeather({
           temp: Number(d.temp),
           feelsLike: Number(d.feelsLike ?? d.temp),
@@ -101,7 +104,9 @@ function useFpoWeather(city?: string, state?: string): LiveWeather | null {
           rainChance: Number(d.rainChance ?? 0),
         });
       } catch {
-        // Keep the previous reading rather than showing a fake one.
+        // Keep the previous reading rather than showing a fake one, but tell
+        // the card the fetch failed instead of spinning forever.
+        if (alive) setFailed(true);
       }
     };
 
@@ -110,7 +115,7 @@ function useFpoWeather(city?: string, state?: string): LiveWeather | null {
     return () => { alive = false; clearInterval(timer); };
   }, [city, state]);
 
-  return weather;
+  return { weather, failed };
 }
 
 type Period = 'month' | 'quarter' | 'all';
@@ -168,9 +173,15 @@ const FpoDashboard: React.FC = () => {
 
   const [period, setPeriod] = useState<Period>('month');
   const [trendMode, setTrendMode] = useState<'collected' | 'dispatched'>('collected');
+  // The chart has its own period (default All Time = trailing 12 months).
+  // Sharing the header period — which defaults to "This Month" and filters
+  // the order cards — would leave the harvest trend with a single near-zero
+  // month most of the year.
+  const [trendPeriod, setTrendPeriod] = useState<Period>('all');
 
   // Weather is keyed off the FPO's own district, not a fixed city string.
-  const weather = useFpoWeather(profile.district !== '—' ? profile.district : undefined, profile.state);
+  const noDistrict = !profile.district || profile.district === '—';
+  const { weather, failed: weatherFailed } = useFpoWeather(noDistrict ? undefined : profile.district, profile.state);
 
   const topFarmers = [...memberFarmers].sort((a, b) => b.totalQuantity - a.totalQuantity).slice(0, 5);
   // Buyer orders are read from the shared store, so an order placed on the
@@ -263,11 +274,51 @@ const FpoDashboard: React.FC = () => {
     }).length;
   }, [memberFarmers]);
 
-  // Chart data follows the trend toggle instead of a toast.
-  const trendData = useMemo(
-    () => aggregation.monthlyTrend.map((m) => ({ ...m, dispatched: m.quantity })),
-    [aggregation.monthlyTrend],
-  );
+  // Chart data: collected tonnes by harvest month (from fpoLive) vs
+  // dispatched tonnes by month from this FPO's shipped/delivered orders.
+  // Previously the default "Collected" series read a `collected` key that
+  // was never produced (only `dispatched` existed, as a copy of collected),
+  // so the chart rendered axes and month labels with no line at all.
+  const trendData = useMemo(() => {
+    const collected = new Map(aggregation.monthlyTrend.map((m) => [m.monthKey, m.quantity]));
+    const dispatched = new Map<string, number>();
+    for (const o of fpoOrderScope(sessionFpoId)) {
+      if (!['SHIPPED', 'DELIVERED'].includes(String(o.status))) continue;
+      const key = String(o.deliveredAt || o.createdAt || '').slice(0, 7);
+      if (!key) continue;
+      const tonnes =
+        o.items.reduce((s, i) => {
+          const u = String(i.unit ?? 'qtl').toLowerCase();
+          const factor = u.includes('qtl') || u.includes('quintal') ? 100 : u.includes('ton') ? 1000 : 1;
+          return s + (i.quantity ?? 0) * factor;
+        }, 0) / 1000;
+      dispatched.set(key, Number(((dispatched.get(key) ?? 0) + tonnes).toFixed(1)));
+    }
+    const keys = [...new Set([...collected.keys(), ...dispatched.keys()])].sort();
+    if (!keys.length) return [];
+    const rows: { month: string; monthKey: string; collected: number; dispatched: number }[] = [];
+    let [y, m] = keys[0].split('-').map(Number);
+    const [endY, endM] = keys[keys.length - 1].split('-').map(Number);
+    while (y < endY || (y === endY && m <= endM)) {
+      const key = `${y}-${String(m).padStart(2, '0')}`;
+      rows.push({
+        month: `${MONTH_ABBR[m - 1] ?? key} ${String(y).slice(2)}`,
+        monthKey: key,
+        collected: collected.get(key) ?? 0,
+        dispatched: dispatched.get(key) ?? 0,
+      });
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+      if (rows.length > 36) break;
+    }
+    const now = new Date();
+    const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    if (trendPeriod === 'month') return rows.filter((r) => r.monthKey >= monthKeyOf(now));
+    if (trendPeriod === 'quarter') {
+      return rows.filter((r) => r.monthKey >= monthKeyOf(new Date(now.getFullYear(), now.getMonth() - 2, 1)));
+    }
+    return rows.slice(-12);
+  }, [aggregation.monthlyTrend, version, sessionFpoId, trendPeriod]);
 
   // Warehouse occupancy and today's intake, derived from real stock rows.
   const warehouse = useMemo(() => {
@@ -394,12 +445,20 @@ const FpoDashboard: React.FC = () => {
                         <span className="text-5xl font-bold text-foreground">{weather.temp}°</span>
                         <span className="text-2xl font-bold text-foreground">C</span>
                       </>
+                    ) : noDistrict || weatherFailed ? (
+                      <span className="text-5xl font-bold text-foreground-muted">—</span>
                     ) : (
                       <Loader2 className="w-8 h-8 animate-spin text-foreground-muted" />
                     )}
                   </div>
                   <p className="text-foreground-secondary text-xs mt-1">
-                    {weather ? `High: ${weather.high}°  Low: ${weather.low}°` : 'Fetching live reading…'}
+                    {weather
+                      ? `High: ${weather.high}°  Low: ${weather.low}°`
+                      : noDistrict
+                        ? 'Location not set for this FPO'
+                        : weatherFailed
+                          ? 'Weather unavailable right now'
+                          : 'Fetching live reading…'}
                   </p>
                 </div>
                 <div className="text-center">
@@ -464,8 +523,8 @@ const FpoDashboard: React.FC = () => {
                   <option value="dispatched">Dispatched</option>
                 </select>
                 <select
-                  value={period}
-                  onChange={(e) => setPeriod(e.target.value as Period)}
+                  value={trendPeriod}
+                  onChange={(e) => setTrendPeriod(e.target.value as Period)}
                   aria-label="Trend period"
                   className="text-xs font-medium text-foreground-secondary bg-background-secondary px-3 py-1.5 rounded-lg border border-border outline-none focus:border-brand-fresh"
                 >
@@ -476,21 +535,30 @@ const FpoDashboard: React.FC = () => {
               </div>
             </div>
             <div className="h-64 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={trendData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="fpoAnGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#9CCB45" stopOpacity={0.3} />
-                      <stop offset="100%" stopColor="#9CCB45" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip contentStyle={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, fontSize: 12 }}
-                    formatter={(v: any) => [`${v} T`, trendMode === 'collected' ? 'Collected' : 'Dispatched']} />
-                  <Area type="monotone" dataKey={trendMode} stroke="#3F6B3F" strokeWidth={2.5} fill="url(#fpoAnGrad)" strokeLinejoin="round" strokeLinecap="round" />
-                </AreaChart>
-              </ResponsiveContainer>
+              {trendData.length ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={trendData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="fpoAnGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#9CCB45" stopOpacity={0.3} />
+                        <stop offset="100%" stopColor="#9CCB45" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                    <YAxis domain={[0, 'auto']} tickFormatter={(v: number) => `${v}T`} stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
+                    <Tooltip contentStyle={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, fontSize: 12 }}
+                      formatter={(v: any) => [`${v} T`, trendMode === 'collected' ? 'Collected' : 'Dispatched']} />
+                    <Area type="monotone" dataKey={trendMode} stroke="#3F6B3F" strokeWidth={2.5} fill="url(#fpoAnGrad)" strokeLinejoin="round" strokeLinecap="round" dot={{ r: 3 }} />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="h-full grid place-items-center text-center px-6">
+                  <p className="text-sm text-foreground-secondary">
+                    No collections or dispatches recorded in this period yet.<br />
+                    Harvests from member farmers will appear here by month.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -732,7 +800,7 @@ const FpoDashboard: React.FC = () => {
           <h3 className="font-bold text-foreground mb-3 flex items-center gap-2"><Activity className="w-4 h-4 text-[#3F6B3F]" /> Recent Activity</h3>
           <div className="space-y-2">
             {notifications.slice(0, 5).map((n) => (
-              <div key={n.id} className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#F5F6EF]">
+              <div key={n.id} onClick={() => { if (n.linkTo) navigate(n.linkTo); }} className={`flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#F5F6EF]${n.linkTo ? ' cursor-pointer' : ''}`}>
                 <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
                   n.type === 'order' ? 'bg-blue-100 text-blue-600' :
                   n.type === 'payment' ? 'bg-emerald-100 text-emerald-600' :

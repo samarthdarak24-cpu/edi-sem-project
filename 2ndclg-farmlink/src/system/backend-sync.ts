@@ -281,7 +281,9 @@ export async function syncFromBackend(): Promise<SyncResult> {
     // Farms
     const farms = await apiGet<any>('/farmer/farms');
     const list = farms?.farms ?? farms ?? [];
-    if (Array.isArray(list)) {
+    // null means the fetch FAILED (apiGet never throws) — replacing the table
+    // with the derived [] would wipe good rows and persist the empty result.
+    if (farms !== null && Array.isArray(list)) {
       replaceTable(db.farms, list.map((f: any) => ({
         id: f.id,
         farmerId: f.farmerId ?? farmerProfileId,
@@ -363,7 +365,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
   // signed-in farmer (or FPO) owns never reaches the store — order and
   // traceability screens then cannot resolve its uploaded photo and fall
   // back to the stock crop image. Merge own stock (all statuses) in.
-  if (Array.isArray(listings)) {
+  if (mkt !== null && Array.isArray(listings)) {
     try {
       const ownPath = role === 'FARMER' ? '/farmer/produce?limit=200' : role === 'FPO' ? '/fpo/listings?limit=200' : null;
       if (ownPath) {
@@ -376,7 +378,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
       }
     } catch { /* marketplace rows alone still populate the store */ }
   }
-  if (Array.isArray(listings)) {
+  if (mkt !== null && Array.isArray(listings)) {
     const mapped: ProduceListing[] = listings.map((l: any) => {
       const farmerName = l.farmer?.user?.name ?? l.farmer?.name ?? '';
 
@@ -470,7 +472,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
   // Endpoint differs per role; /orders is role-scoped on the server.
   const ord = await apiGet<any>('/orders?limit=200');
   const orders = ord?.orders ?? ord ?? [];
-  if (Array.isArray(orders)) {
+  if (ord !== null && Array.isArray(orders)) {
     // Buyers see only their own orders, so the UI's buyerId must be the *user* id.
     const buyerKeyForUI = role === 'BUYER' ? currentUser.id : null;
 
@@ -608,7 +610,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
     // ---- payments (derived from orders + payment rows) -------------------
     const pay = await apiGet<any>('/payments?limit=200');
     const payments = pay?.payments ?? pay ?? [];
-    if (Array.isArray(payments)) {
+    if (pay !== null && Array.isArray(payments)) {
       replaceTable(db.payments, payments.map((p: any) => {
         const parent = mappedOrders.find((o) => o.id === p.orderId);
         // The payment row is nested under its order, which is the only place
@@ -646,7 +648,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
     // (or the whole envelope) left db.escrows empty, so both buyer and farmer
     // screens claimed there was no escrow even for funded orders.
     const escrows = esc?.data ?? esc?.escrows ?? esc ?? [];
-    if (Array.isArray(escrows)) {
+    if (esc !== null && Array.isArray(escrows)) {
       replaceTable(db.escrows, escrows.map((e: any) => {
         const parent = mappedOrders.find((o) => o.id === e.orderId);
         return {
@@ -672,13 +674,14 @@ export async function syncFromBackend(): Promise<SyncResult> {
   // ---- notifications ------------------------------------------------------
   const notif = await apiGet<any>('/notifications');
   const notifications = notif?.notifications ?? notif ?? [];
-  if (Array.isArray(notifications)) {
+  if (notif !== null && Array.isArray(notifications)) {
     replaceTable(db.notifications, notifications.map((n: any) => ({
       id: n.id,
       userId: currentUser.id,
       role,
       type: mapNotificationType(n.type, n.message ?? n.title ?? ''),
       message: n.message ?? n.title ?? '',
+      linkTo: (n as any).linkTo ?? undefined,
       read: Boolean(n.read),
       createdAt: day(n.createdAt),
     })) as AppNotification[]);
@@ -692,6 +695,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
     replaceTable(db.quality, scanList.map((s: any) => ({
       id: s.id,
       produceId: s.listingId ?? '',
+      farmerId: s.farmerId ?? undefined,
       grade: s.grade ?? 'B',
       imageUrl: s.imageUrl,
       qualityScore: Number(s.overallScore ?? 0),
@@ -764,7 +768,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
   if (role === 'FPO') {
     const members = await apiGet<any>('/fpo/farmers');
     const memberList = members?.farmers ?? members ?? [];
-    if (Array.isArray(memberList) && fpoId) {
+    if (members !== null && Array.isArray(memberList) && fpoId) {
       // Register each member so resolveSellerName() can label their orders.
       for (const m of memberList) {
         const uid = m.userId ?? m.user?.id;
@@ -813,7 +817,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
 
     const inv = await apiGet<any>('/fpo/inventory');
     const invList = inv?.inventory ?? inv ?? [];
-    if (Array.isArray(invList) && fpoId) {
+    if (inv !== null && Array.isArray(invList) && fpoId) {
       replaceTable(db.inventory, invList.map((i: any) => ({
         fpoId,
         cropId: i.cropId ?? i.id,
@@ -841,9 +845,10 @@ export async function syncFromBackend(): Promise<SyncResult> {
 
     const aggregation = await apiGet<any>('/fpo/aggregation');
     const batchList = aggregation?.batches ?? aggregation ?? [];
-    if (Array.isArray(batchList)) {
+    if (aggregation !== null && Array.isArray(batchList)) {
       replaceTable(db.aggregationBatches, batchList.map((b: any) => ({
         id: b.id,
+        batchCode: b.batchCode ?? undefined,
         fpoId,
         cropId: b.cropId ?? b.items?.[0]?.cropId ?? '',
         cropName: b.cropName ?? b.items?.[0]?.crop ?? 'Produce',
@@ -904,7 +909,7 @@ export async function syncFromBackend(): Promise<SyncResult> {
   // ---- shipments (orders in motion) ---------------------------------------
   const ship = await apiGet<any>('/logistics/shipments');
   const shipList = ship?.shipments ?? ship ?? [];
-  if (Array.isArray(shipList)) {
+  if (ship !== null && Array.isArray(shipList)) {
     replaceTable(db.shipments, shipList.map((s: any) => ({
       id: s.id,
       orderId: s.orderId,

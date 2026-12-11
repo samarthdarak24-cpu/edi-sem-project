@@ -37,6 +37,7 @@ import { asyncHandler, ok, fail } from '../config/response.js';
 import { routeService, type StopSpec } from '../services/route.service.js';
 import { matchingService } from '../services/matching.service.js';
 import { notifyUser, notifyOrderParties } from '../lib/websocket.js';
+import { fpoScopeIds } from './fpoModule.js';
 import { z } from 'zod';
 
 const router = Router();
@@ -267,7 +268,7 @@ async function shipmentScopeWhere(userId: string): Promise<any> {
     return farmer ? { order: { farmerId: farmer.id } } : { id: '__none__' };
   }
   if (role === 'FPO') {
-    return { order: { items: { some: { listing: { fpoId: userId } } } } };
+    return { order: { items: { some: { listing: { fpoId: { in: await fpoScopeIds(userId) } } } } } };
   }
   if (role === 'BUYER') {
     const buyer = await prisma.buyer.findUnique({ where: { email: user?.email ?? '' }, select: { id: true } });

@@ -39,33 +39,56 @@ export const BlockchainVerifyPage: React.FC<{ role?: string }> = ({ role = 'farm
   const [selectedTrace, setSelectedTrace] = useState<TraceRecord | null>(null);
   const [searchCode, setSearchCode] = useState('');
   const [searchResult, setSearchResult] = useState<any>(null);
+  const [searchError, setSearchError] = useState('');
   const [paymentRecords, setPaymentRecords] = useState<PaymentBlockchainRecord[]>(DEFAULT_PAYMENTS);
+  const [chainStatus, setChainStatus] = useState<{ valid: boolean; brokenAt?: number } | null>(null);
 
   const loadData = async () => {
     try {
-      const [dashRes, traceRes, contractRes, paymentRes] = await Promise.allSettled([
+      const [dashRes, traceRes, contractRes, paymentRes, chainRes] = await Promise.allSettled([
         httpBlockchain.getDashboard(),
         httpBlockchain.getTraces(),
         httpBlockchain.getContracts(),
         httpBlockchain.getPayments(),
+        httpBlockchain.verifyChain(),
       ]);
       if (dashRes.status === 'fulfilled' && dashRes.value.success) setDashboard(dashRes.value.data);
       if (traceRes.status === 'fulfilled' && traceRes.value.success) setTraces(traceRes.value.data || []);
       if (contractRes.status === 'fulfilled' && contractRes.value.success) setContracts(contractRes.value.data || []);
       if (paymentRes.status === 'fulfilled' && paymentRes.value.success) setPaymentRecords(paymentRes.value.data || []);
+      if (chainRes.status === 'fulfilled' && chainRes.value.success) setChainStatus(chainRes.value.data || null);
     } catch { /* keep whatever loaded successfully */ }
   };
 
   useEffect(() => { loadData(); }, []);
 
   const handleSearch = async () => {
-    if (!searchCode.trim()) return;
-    const res = await httpBlockchain.getTrace(searchCode.trim());
-    if (res.success) {
-      setSearchResult(res.data);
-      setSelectedTrace(res.data);
-      setActiveTab('provenance');
+    const code = searchCode.trim();
+    if (!code) {
+      setSearchError('Enter a batch code or certificate ID first.');
+      return;
     }
+    setSearchError('');
+    try {
+      const res = await httpBlockchain.getTrace(code);
+      if (res.success) {
+        setSearchResult(res.data);
+        setSelectedTrace(res.data);
+        setActiveTab('provenance');
+      } else {
+        // Previously a miss was completely silent — Track/Verify appeared dead.
+        setSearchResult(null);
+        setSearchError(res.message || `No trace record found for “${code}”.`);
+      }
+    } catch (e) {
+      setSearchResult(null);
+      setSearchError(e instanceof Error ? e.message : 'Could not look up that record. Please try again.');
+    }
+  };
+
+  const handleCodeChange = (value: string) => {
+    setSearchCode(value);
+    if (searchError) setSearchError('');
   };
 
   const tabs = [
@@ -89,6 +112,14 @@ export const BlockchainVerifyPage: React.FC<{ role?: string }> = ({ role = 'farm
         </div>
       </div>
 
+      {chainStatus && (
+        <div className={`mb-6 rounded-xl border px-4 py-3 text-sm ${chainStatus.valid ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`} role="status">
+          {chainStatus.valid
+            ? 'Hash chain integrity verified — every record links to the previous block.'
+            : `Hash chain broken at block ${chainStatus.brokenAt ?? '?'} — records from there on cannot be trusted until the ledger is repaired.`}
+        </div>
+      )}
+
       <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
         <div className="flex gap-2">
           {tabs.map(tab => (
@@ -104,7 +135,7 @@ export const BlockchainVerifyPage: React.FC<{ role?: string }> = ({ role = 'farm
         <div className="flex items-center gap-3">
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground-secondary" />
-            <input value={searchCode} onChange={e => setSearchCode(e.target.value)}
+            <input value={searchCode} onChange={e => handleCodeChange(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSearch()}
               placeholder="Enter batch code or certificate ID..."
               className="h-10 pl-9 pr-4 rounded-xl bg-white border border-border text-foreground text-sm focus:outline-none focus:border-brand-fresh w-72" />
@@ -118,6 +149,12 @@ export const BlockchainVerifyPage: React.FC<{ role?: string }> = ({ role = 'farm
           </button>
         </div>
       </div>
+
+      {searchError && (
+        <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+          {searchError}
+        </div>
+      )}
 
       {activeTab === 'overview' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
@@ -364,7 +401,7 @@ export const BlockchainVerifyPage: React.FC<{ role?: string }> = ({ role = 'farm
             <h3 className="font-black text-xl text-foreground mb-2">Verify Product Authenticity</h3>
             <p className="text-sm text-foreground-secondary mb-6">Enter a batch code or certificate ID to verify the supply chain record</p>
             <div className="flex gap-3 mb-6">
-              <input value={searchCode} onChange={e => setSearchCode(e.target.value)}
+              <input value={searchCode} onChange={e => handleCodeChange(e.target.value)}
                 placeholder="e.g., KNX-TMT-2026-01000"
                 className="flex-1 h-12 px-4 rounded-xl bg-surface border border-border text-foreground font-mono focus:outline-none focus:border-brand-fresh" />
               <button onClick={handleSearch}

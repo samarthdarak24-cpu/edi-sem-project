@@ -10,6 +10,7 @@ import { Router } from 'express';
 import { prisma } from '../lib/prisma.js';
 import { authMiddleware, requireRole, type AuthRequest } from '../middleware/auth.js';
 import { asyncHandler, ok } from '../config/response.js';
+import { fpoScopeIds } from './fpoModule.js';
 
 /**
  * Three routers rather than one, because each is mounted under a different role
@@ -118,6 +119,13 @@ farmerAnalyticsRouter.get(
  * ProduceListing.fpoId. So "member farmers" is derived from the distinct
  * farmers who have listed produce under this FPO.
  */
+function kgFactor(unit: string | null | undefined): number {
+  const u = String(unit ?? 'kg').toLowerCase();
+  if (u.includes('qtl') || u.includes('quintal')) return 100;
+  if (u.includes('ton') || u.includes('tonne')) return 1000;
+  return 1;
+}
+
 async function resolveFpoScope(userId: string) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -125,8 +133,8 @@ async function resolveFpoScope(userId: string) {
   });
 
   const listings = await prisma.produceListing.findMany({
-    where: { fpoId: userId },
-    select: { farmerId: true, quantity: true, status: true, cropId: true },
+    where: { fpoId: { in: await fpoScopeIds(userId) } },
+    select: { farmerId: true, quantity: true, status: true, cropId: true, unit: true },
   });
 
   const memberIds = [...new Set(listings.map((l) => l.farmerId))];
@@ -158,8 +166,8 @@ fpoAnalyticsRouter.get(
     for (const l of listings) {
       const name = cropName.get(l.cropId) ?? 'Unknown';
       const row = byCrop.get(name) ?? { cropName: name, available: 0, sold: 0 };
-      if (l.status === 'ACTIVE') row.available += l.quantity;
-      else row.sold += l.quantity;
+      if (l.status === 'ACTIVE') row.available += l.quantity * kgFactor(l.unit);
+      else row.sold += l.quantity * kgFactor(l.unit);
       byCrop.set(name, row);
     }
 
@@ -169,7 +177,7 @@ fpoAnalyticsRouter.get(
         totalFarmers: memberIds.length,
         totalInventory: listings
           .filter((l) => l.status === 'ACTIVE')
-          .reduce((s, l) => s + l.quantity, 0),
+          .reduce((s, l) => s + l.quantity * kgFactor(l.unit), 0),
         activeOrders: orders.filter((o) => IN_FLIGHT.includes(o.status)).length,
         deliveredOrders: orders.filter((o) => REALISED.includes(o.status)).length,
         totalOrders: orders.length,

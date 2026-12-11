@@ -35,6 +35,7 @@ import FpoMarketplace from '../components/dashboard/FpoMarketplace';
 import FpoInventory from '../components/dashboard/FpoInventory';
 import FpoPayments from '../components/dashboard/FpoPayments';
 import FpoQuality from '../components/dashboard/FpoQuality';
+import { listingKgFactor } from '../components/dashboard/fpoLive';
 import FpoFarmers from '../components/dashboard/FpoFarmers';
 import FpoAiInsights from '../components/dashboard/FpoAiInsights';
 import BuyerDashboard from '../components/dashboard/BuyerDashboard';
@@ -3678,7 +3679,7 @@ const FpoAggregationPage: React.FC = () => {
       .filter((p) => p.status === 'ACTIVE' && p.availableQuantity > 0 && memberFarmerIds.has(p.farmerId))
       .forEach((p) => {
         const cur = map.get(p.cropId) ?? { id: p.cropId, name: p.cropName, category: '', available: 0, lots: 0 };
-        cur.available += p.availableQuantity;
+        cur.available += p.availableQuantity * listingKgFactor(p.unit);
         cur.lots += 1;
         map.set(p.cropId, cur);
       });
@@ -3693,7 +3694,9 @@ const FpoAggregationPage: React.FC = () => {
     setError('');
     const items = db.produce
       .filter((p) => p.cropId === selectedCrop.id && p.status === 'ACTIVE' && p.availableQuantity > 0 && memberFarmerIds.has(p.farmerId))
-      .map((p) => ({ farmerId: p.farmerId, produceId: p.id, quantity: p.availableQuantity, qualityGrade: p.qualityGrade ?? 'A' }));
+      // Backend treats item quantity as kg and decrements qty/factor from the
+      // lot — pass true kg here or quintal lots pool at 1/100 of their value.
+      .map((p) => ({ farmerId: p.farmerId, produceId: p.id, quantity: p.availableQuantity * listingKgFactor(p.unit), qualityGrade: p.qualityGrade ?? 'A' }));
 
     const created: any = await httpFpo.createBatch({
       cropId: selectedCrop.id,
@@ -3719,7 +3722,12 @@ const FpoAggregationPage: React.FC = () => {
         <Button onClick={() => setShowCreate(true)} disabled={fpoId === '' }><Plus className="w-4 h-4" /> New Batch</Button>
       </div>
 
-      {error && <ErrorState message={error} onRetry={() => setError('')} />}
+      {error && (
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 flex items-center justify-between gap-3" role="alert">
+          <span>{error}</span>
+          <button onClick={() => setError('')} className="text-xs font-semibold text-red-700 hover:underline shrink-0">Dismiss</button>
+        </div>
+      )}
 
       <div className="space-y-3 mt-5">
         {batches.length === 0 ? <Empty text="No aggregation batches yet. Create your first batch." />
@@ -3729,7 +3737,7 @@ const FpoAggregationPage: React.FC = () => {
                 <div>
                   <div className="font-semibold text-foreground">{b.cropName}</div>
                   <div className="text-xs text-foreground-secondary mt-0.5">
-                    {b.id} · Total: {b.totalQuantity} KG · {b.items?.length || 0} farmers · Grade {b.qualityGrade} ·{' '}
+                    {b.batchCode ?? b.id} · Total: {b.totalQuantity} KG · {b.items?.length || 0} farmers · Grade {b.qualityGrade} ·{' '}
                     <StatusBadge status={b.status} />
                   </div>
                 </div>
@@ -3793,33 +3801,48 @@ export const FpoOrdersPage: React.FC = () => {
     setError('');
     // Scope to the signed-in FPO rather than a hardcoded demo id.
     const rows = fpoOrderScope(getActorIds('FPO').fpoId).map(decorateOrder);
-    const data = statusFilter !== 'All' ? rows.filter((o) => o.status === statusFilter) : rows;
+    // Sync normalises COMPLETED (and PAYMENT_RELEASED/RESOLVED) onto DELIVERED,
+    // so the COMPLETED tab must match DELIVERED or it is permanently empty.
+    const data =
+      statusFilter === 'All'
+        ? rows
+        : rows.filter((o) => (statusFilter === 'COMPLETED' ? o.status === 'DELIVERED' : o.status === statusFilter));
     setOrders(data);
     setLoading(false);
   }, [statusFilter, version]);
 
   useEffect(() => { loadOrders(); }, [loadOrders]);
 
+  const [actionError, setActionError] = useState('');
+
   const handleAction = async (id: string, action: string) => {
     setActionLoading(id);
     setError('');
+    setActionError('');
     // Backend status values — 'ACCEPTED' is only an internal UI state and is
     // rejected by the server's status enum.
     const statusMap: any = { accept: 'CONFIRMED', reject: 'CANCELLED', ship: 'SHIPPED' };
     const next = statusMap[action];
-    if (next) {
-      const res: any = await ds.updateOrderStatus(id, next);
-      // The data service returns { success:false, message } on failure; there
-      // is no `.error` field, so API rejections used to look successful.
-      if (!res || res.success === false) {
-        setError(res?.message ?? 'Could not update the order.');
-        setActionLoading(null);
-        return;
+    try {
+      if (next) {
+        const res: any = await ds.updateOrderStatus(id, next);
+        // The data service returns { success:false, message } on failure; there
+        // is no `.error` field, so API rejections used to look successful.
+        if (!res || res.success === false) {
+          setActionError(res?.message ?? 'Could not update the order.');
+          return;
+        }
+        await syncNow();
       }
-      await syncNow();
+      await loadOrders();
+    } catch (e) {
+      // apiFetch THROWS on HTTP errors (409 payment gate, 403, 404...) rather
+      // than returning {success:false}. Previously that escaped this handler,
+      // leaving the Ship button spinning forever with no message at all.
+      setActionError(e instanceof Error ? e.message : 'Could not update the order.');
+    } finally {
+      setActionLoading(null);
     }
-    await loadOrders();
-    setActionLoading(null);
   };
 
   return (
@@ -3835,6 +3858,11 @@ export const FpoOrdersPage: React.FC = () => {
 
       {loading && <Loading />}
       {error && <ErrorState message={error} onRetry={loadOrders} />}
+      {actionError && (
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+          {actionError}
+        </div>
+      )}
 
       {!loading && !error && (
         <div className="space-y-3 mt-5">
@@ -3872,7 +3900,10 @@ export const FpoOrdersPage: React.FC = () => {
 };
 
 // ====================== FPO SETTLEMENTS PAGE ======================
-const FPO_COMMISSION_RATE = 0.05;
+// Aligned with the payments ledger (useFpoPayments): farmer share 92%,
+// platform fee 2%, remainder is the FPO margin — currently summed here as
+// the retained commission so both pages reconcile.
+const FPO_COMMISSION_RATE = 0.08;
 
 const SETTLEMENT_COLUMNS: DataTableColumn[] = [
   { key: 'farmer', label: 'Farmer' },
@@ -3889,13 +3920,14 @@ const FpoSettlementsPage: React.FC = () => {
   const [bulkNotice, setBulkNotice] = useState('');
 
   // Settlements are derived from the FPO's real order book: every realised
-  // order owes the supplying farmer their share, minus the platform commission
-  // (FPO_COMMISSION_RATE mirrors PLATFORM_COMMISSION_RATE in
-  // server/src/routes/admin.ts). "Paid" comes from the actual Payment row,
-  // not inferred from delivery alone.
+  // (delivered) order owes the supplying farmer their share. "Paid" comes
+  // from the actual Payment row, not inferred from delivery alone. This
+  // matches the Payments page ledger (92% farmer share) — previously this
+  // page accrued payouts on merely-confirmed orders at a different rate, so
+  // the two pages never agreed.
   const settlements = useMemo(() => {
     return fpoOrderScope(getActorIds('FPO').fpoId)
-      .filter((o) => !['CANCELLED', 'PENDING_PAYMENT', 'REJECTED'].includes(o.status))
+      .filter((o) => ['DELIVERED', 'COMPLETED'].includes(o.status))
       .map((o: any) => {
         const amount = o.totalAmount ?? 0;
         const commission = Math.round(amount * FPO_COMMISSION_RATE);
@@ -5093,7 +5125,12 @@ const FpoBuyersPage: React.FC = () => {
       <h1 className="font-display font-bold text-2xl text-foreground">Buyers</h1>
       <p className="text-foreground-secondary text-sm">Buyer orders received and their status.</p>
 
-      {error && <ErrorState message={error} onRetry={() => setError('')} />}
+      {error && (
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 flex items-center justify-between gap-3" role="alert">
+          <span>{error}</span>
+          <button onClick={() => setError('')} className="text-xs font-semibold text-red-700 hover:underline shrink-0">Dismiss</button>
+        </div>
+      )}
 
       {bulkNotice && (
         <p className="text-xs text-foreground-secondary mt-3" data-testid="fpo-buyers-bulk-notice">{bulkNotice}</p>
@@ -5173,15 +5210,23 @@ const FpoLogisticsPage: React.FC = () => {
   const advance = async (id: string, status: 'SHIPPED' | 'DELIVERED') => {
     setActionLoading(id);
     setError('');
-    const res: any = await ds.updateOrderStatus(id, status);
-    // Failures return { success:false, message } — there is no `.error` field,
-    // so checking res.error cleared errors and counted failures as successes.
-    if (!res || res.success === false) {
-      setError(res?.message ?? 'Could not update the shipment.');
-    } else {
-      await syncNow();
+    try {
+      const res: any = await ds.updateOrderStatus(id, status);
+      // Failures return { success:false, message } — there is no `.error` field,
+      // so checking res.error cleared errors and counted failures as successes.
+      if (!res || res.success === false) {
+        setError(res?.message ?? 'Could not update the shipment.');
+      } else {
+        await syncNow();
+      }
+    } catch (e) {
+      // apiFetch throws on HTTP errors (e.g. the 409 escrow gate on Mark
+      // Shipped for an unpaid order). Without this catch the button stayed
+      // in its loading state forever with no message shown.
+      setError(e instanceof Error ? e.message : 'Could not update the shipment.');
+    } finally {
+      setActionLoading(null);
     }
-    setActionLoading(null);
   };
 
   // ESCROW_FUNDED is the post-payment "paid, awaiting fulfilment" state the
@@ -5199,12 +5244,25 @@ const FpoLogisticsPage: React.FC = () => {
     const picked = activeShipments.filter((o: any) => ids.includes(o.id));
     setBulkNotice(`Updating ${picked.length} shipment${picked.length === 1 ? '' : 's'}...`);
     let ok = 0;
+    let firstError = '';
     for (const o of picked) {
-      const res: any = await ds.updateOrderStatus(o.id, status);
-      if (res && res.success !== false) ok += 1;
+      try {
+        const res: any = await ds.updateOrderStatus(o.id, status);
+        if (res && res.success !== false) ok += 1;
+        else if (!firstError) firstError = res?.message ?? 'Could not update the shipment.';
+      } catch (e) {
+        // One rejected shipment (e.g. escrow gate) must not abandon the rest
+        // or leave the "Updating..." notice spinning forever.
+        if (!firstError) firstError = e instanceof Error ? e.message : 'Could not update the shipment.';
+      }
     }
     if (ok > 0) await syncNow();
-    setBulkNotice(`${ok} of ${picked.length} shipment${picked.length === 1 ? '' : 's'} marked ${status}.`);
+    const failed = picked.length - ok;
+    setBulkNotice(
+      failed && firstError
+        ? `${ok} of ${picked.length} shipment${picked.length === 1 ? '' : 's'} marked ${status}; ${failed} failed — ${firstError}`
+        : `${ok} of ${picked.length} shipment${picked.length === 1 ? '' : 's'} marked ${status}.`,
+    );
   };
 
   // Transport partners are the platform's real vehicle fleet (driver + vehicle),
@@ -5269,7 +5327,12 @@ const FpoLogisticsPage: React.FC = () => {
         ))}
       </div>
 
-      {error && <ErrorState message={error} onRetry={() => setError('')} />}
+      {error && (
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 flex items-center justify-between gap-3" role="alert">
+          <span>{error}</span>
+          <button onClick={() => setError('')} className="text-xs font-semibold text-red-700 hover:underline shrink-0">Dismiss</button>
+        </div>
+      )}
 
       {bulkNotice && (
         <p className="text-xs text-foreground-secondary mt-3" data-testid="fpo-logistics-bulk-notice">{bulkNotice}</p>
@@ -6040,11 +6103,23 @@ const FpoProducePage: React.FC = () => {
     [fpoId, version],
   );
 
-  const listings = useMemo(
-    () => (fpoId ? db.produce.filter((p) => p.sellerType === 'FPO' && p.fpoId === fpoId) : []),
+  const listings = useMemo(() => {
+    if (!fpoId) return [];
+    // Own FPO listings plus member farmers' marketplace listings. The
+    // previous filter required sellerType==='FPO', but backend-sync classifies
+    // member (and FPO bulk) listings as FARMER because the attributed farmer
+    // profile's role is FARMER — so after sync this tab was always empty even
+    // though the KPI cards above showed stock. Scope by membership, the same
+    // pattern fpoLive and the dashboard use. Growing-crop drafts are not
+    // marketplace listings yet, so they stay out.
+    const members = new Set(db.fpoFarmers.filter((f) => f.fpoId === fpoId).map((f) => f.farmerId));
+    return db.produce.filter(
+      (p) =>
+        p.status !== 'DRAFT' &&
+        ((p.sellerType === 'FPO' && p.fpoId === fpoId) || (!!p.farmerId && members.has(p.farmerId))),
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fpoId, version],
-  );
+  }, [fpoId, version]);
 
   // Persists the grade on every FPO listing of this crop via the backend
   // (PATCH /fpo/listings/:id). The previous version mutated the in-memory
@@ -6188,8 +6263,8 @@ const FpoProducePage: React.FC = () => {
                         <StatusBadge status={l.status} />
                       </div>
                       <div className="mt-2 space-y-1 text-xs text-foreground-secondary">
-                        <div className="flex justify-between"><span>Available:</span><span className="font-mono font-semibold">{l.availableQuantity} KG</span></div>
-                        <div className="flex justify-between"><span>Price:</span><span className="font-mono text-brand-deep">₹{l.expectedPrice}/Qtl</span></div>
+                        <div className="flex justify-between"><span>Available:</span><span className="font-mono font-semibold">{l.availableQuantity} {String(l.unit ?? 'qtl').toUpperCase()}</span></div>
+                        <div className="flex justify-between"><span>Price:</span><span className="font-mono text-brand-deep">₹{l.expectedPrice}/{String(l.unit ?? 'qtl').toUpperCase()}</span></div>
                         <div className="flex justify-between"><span>Grade:</span><span className="font-mono">{l.qualityGrade} · {l.qualityScore}/100</span></div>
                       </div>
                     </div>

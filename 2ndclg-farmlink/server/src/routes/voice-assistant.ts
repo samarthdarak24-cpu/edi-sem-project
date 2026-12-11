@@ -9,6 +9,7 @@ import {
   type GeminiFunction,
 } from "../services/gemini.js";
 import { generateAssistantResponse, isAiConfigured } from "../services/ai.service.js";
+import { fpoScopeIds } from "./fpoModule.js";
 
 const router = Router();
 
@@ -66,43 +67,65 @@ interface Ctx {
   userId: string | null;
   farmerId: string | null;
   buyerId: string | null;
-  role: "FARMER" | "BUYER" | "GUEST";
+  fpoId: string | null;
+  role: "FARMER" | "BUYER" | "FPO" | "GUEST";
   name: string;
 }
 
 async function resolveContext(token?: string): Promise<Ctx> {
+  // Identity comes ONLY from a verified session token (Authorization header).
+  // Previously a caller-supplied userId in the body was accepted, and with no
+  // token at all the assistant silently operated as the first seeded farmer
+  // ("Demo Farmer") — unauthenticated order reads and CRUD on a real
+  // farmer's listings (audit S5). Anonymous callers now get a GUEST context
+  // with no private data scope; CRUD handlers already refuse guests.
   if (token && typeof token === "string" && token.length > 4) {
     const verifiedUid = verifySessionToken(token);
     if (verifiedUid) {
       const user = await prisma.user.findUnique({ where: { id: verifiedUid } });
       if (user) {
+        if (user.role === "FPO") {
+          return { userId: user.id, farmerId: null, buyerId: null, fpoId: user.id, role: "FPO", name: user.name };
+        }
         const farmer = await prisma.farmerProfile.findUnique({ where: { userId: user.id } });
         if (farmer) {
-          return { userId: user.id, farmerId: farmer.id, buyerId: null, role: "FARMER", name: user.name };
+          return { userId: user.id, farmerId: farmer.id, buyerId: null, fpoId: null, role: "FARMER", name: user.name };
         }
         const buyer = await prisma.buyer.findFirst({
           where: { OR: [{ email: user.email }, { email: user.id }] },
         });
         if (buyer) {
-          return { userId: user.id, farmerId: null, buyerId: buyer.id, role: "BUYER", name: user.name };
+          return { userId: user.id, farmerId: null, buyerId: buyer.id, fpoId: null, role: "BUYER", name: user.name };
         }
-        return { userId: user.id, farmerId: null, buyerId: null, role: "GUEST", name: user.name };
+        return { userId: user.id, farmerId: null, buyerId: null, fpoId: null, role: "GUEST", name: user.name };
       }
     }
   }
-  // Demo / guest mode: operate on the first seeded farmer so CRUD is demonstrable.
-  const farmer = await prisma.farmerProfile.findFirst();
-  if (farmer) {
-    return { userId: null, farmerId: farmer.id, buyerId: null, role: "FARMER", name: "Demo Farmer" };
-  }
-  return { userId: null, farmerId: null, buyerId: null, role: "GUEST", name: "Guest" };
+  return { userId: null, farmerId: null, buyerId: null, fpoId: null, role: "GUEST", name: "Guest" };
+}
+
+function bearerToken(req: { headers: Record<string, unknown> }): string | undefined {
+  const auth = String(req.headers.authorization || "");
+  return auth.startsWith("Bearer ") ? auth.slice(7).trim() : undefined;
 }
 
 // ─── CRUD action handlers (executed by Gemini function-calls) ──────────────────
 async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx): Promise<string> {
   switch (name) {
     case "createProduce": {
-      if (!ctx.farmerId) return "You need to be logged in as a farmer to list produce.";
+      let effectiveFarmerId = ctx.farmerId;
+      let effectiveFpoId: string | undefined;
+      if (ctx.role === "FPO") {
+        const scopeIds = await fpoScopeIds(ctx.userId!);
+        const member = await prisma.produceListing.findFirst({
+          where: { fpoId: { in: scopeIds } },
+          select: { farmerId: true },
+        });
+        if (!member) return "Add a member farmer with stock before listing FPO produce.";
+        effectiveFarmerId = member.farmerId;
+        effectiveFpoId = ctx.userId!;
+      }
+      if (!effectiveFarmerId) return "You need to be logged in as a farmer or FPO to list produce.";
       const cropName = String(args.cropName || "").trim();
       if (!cropName) return "Please tell me the crop name to list.";
       const crops = await prisma.crop.findMany({ where: { name: { contains: cropName } } });
@@ -120,7 +143,8 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
       }
       const listing = await prisma.produceListing.create({
         data: {
-          farmerId: ctx.farmerId,
+          farmerId: effectiveFarmerId,
+          ...(effectiveFpoId ? { fpoId: effectiveFpoId } : {}),
           cropId: crop.id,
           cropName,
           quantity,
@@ -139,9 +163,11 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
     }
 
     case "listMyProduce": {
-      if (!ctx.farmerId) return "Please log in as a farmer to see your listings.";
+      if (!ctx.farmerId && ctx.role !== "FPO") return "Please log in as a farmer or FPO to see your listings.";
       const listings = await prisma.produceListing.findMany({
-        where: { farmerId: ctx.farmerId },
+        where: ctx.role === "FPO"
+          ? { fpoId: { in: await fpoScopeIds(ctx.userId!) } }
+          : { farmerId: ctx.farmerId! },
         orderBy: { createdAt: "desc" },
         take: 12,
       });
@@ -155,7 +181,7 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
     }
 
     case "updateProduce": {
-      if (!ctx.farmerId) return "Please log in as a farmer to update listings.";
+      if (!ctx.farmerId && ctx.role !== "FPO") return "Please log in as a farmer or FPO to update listings.";
       const listing = await findListing(ctx, args);
       if (!listing) return "I could not find that listing to update.";
       const update: Record<string, unknown> = {};
@@ -175,19 +201,21 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
     }
 
     case "deleteProduce": {
-      if (!ctx.farmerId) return "Please log in as a farmer to delete listings.";
+      if (!ctx.farmerId && ctx.role !== "FPO") return "Please log in as a farmer or FPO to delete listings.";
       const listing = await findListing(ctx, args);
       if (!listing) return "I could not find that listing to delete.";
-      if (listing.farmerId !== ctx.farmerId) return "You are not authorised to delete that listing.";
+      if (ctx.role !== "FPO" && listing.farmerId !== ctx.farmerId) return "You are not authorised to delete that listing.";
       await prisma.produceListing.delete({ where: { id: listing.id } });
       return `Deleted your ${listing.cropName} listing.`;
     }
 
     case "listMyOrders": {
-      if (!ctx.farmerId && !ctx.buyerId) return "Please log in to view orders.";
-      const where: Record<string, unknown> = ctx.farmerId
-        ? { farmerId: ctx.farmerId }
-        : { buyerId: ctx.buyerId! };
+      if (!ctx.farmerId && !ctx.buyerId && ctx.role !== "FPO") return "Please log in to view orders.";
+      const where: Record<string, unknown> = ctx.role === "FPO"
+        ? { items: { some: { listing: { fpoId: { in: await fpoScopeIds(ctx.userId!) } } } } }
+        : ctx.farmerId
+          ? { farmerId: ctx.farmerId }
+          : { buyerId: ctx.buyerId! };
       const orders = await prisma.order.findMany({
         where,
         orderBy: { createdAt: "desc" },
@@ -205,7 +233,19 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
 
     case "getMandiPrices": {
       const where: Record<string, unknown> = {};
-      if (args.crop) where.crop = { name: { contains: String(args.crop) } };
+      if (args.crop) {
+        // Match singular/plural-insensitively ("tomatoes" -> Tomato) instead of
+        // a raw contains() that returned no rows for plural spoken forms.
+        const raw = String(args.crop).toLowerCase();
+        const stem = raw.replace(/(oes|es|s)$/, "");
+        const allCrops = await prisma.crop.findMany({ select: { id: true, name: true } });
+        const hit = allCrops.find((c) => {
+          const n = c.name.toLowerCase();
+          return n === stem || n.includes(stem) || stem.includes(n);
+        });
+        if (hit) where.cropId = hit.id;
+        else where.crop = { name: { contains: String(args.crop) } };
+      }
       const prices = await prisma.marketPrice.findMany({
         where,
         include: { crop: true, market: true },
@@ -226,17 +266,52 @@ async function runAction(name: string, args: Record<string, unknown>, ctx: Ctx):
       );
     }
 
+    case "getMyInventory": {
+      const where: Record<string, unknown> | null = ctx.role === "FPO"
+        ? { fpoId: { in: await fpoScopeIds(ctx.userId!) }, status: "ACTIVE" }
+        : ctx.farmerId
+          ? { farmerId: ctx.farmerId, status: "ACTIVE" }
+          : null;
+      if (!where) return "Please log in to see your available stock.";
+      const listings = await prisma.produceListing.findMany({
+        where: where as any,
+        select: { cropName: true, availableQuantity: true, unit: true },
+      });
+      if (!listings.length) return "You have no available stock right now.";
+      const byCrop = new Map<string, number>();
+      for (const l of listings) {
+        const u = String(l.unit ?? "kg").toLowerCase();
+        const factor = u.includes("qtl") || u.includes("quintal") ? 100 : u.includes("ton") ? 1000 : 1;
+        byCrop.set(l.cropName, (byCrop.get(l.cropName) ?? 0) + l.availableQuantity * factor);
+      }
+      const total = [...byCrop.values()].reduce((s, v) => s + v, 0);
+      const parts = [...byCrop.entries()].map(([crop, kg]) => `${crop} ${Math.round(kg).toLocaleString("en-IN")} kg`);
+      return `Available stock: ${parts.join("; ")}. Total ${Math.round(total).toLocaleString("en-IN")} kg.`;
+    }
+
     default:
       return `Unknown action: ${name}.`;
   }
 }
 
 async function findListing(ctx: Ctx, args: Record<string, unknown>) {
+  const scopeWhere = async (): Promise<Record<string, unknown> | null> => {
+    if (ctx.role === "FPO") return { fpoId: { in: await fpoScopeIds(ctx.userId!) } };
+    if (ctx.farmerId) return { farmerId: ctx.farmerId };
+    return null;
+  };
   if (args.listingId) {
-    return prisma.produceListing.findUnique({ where: { id: String(args.listingId) } });
+    const listing = await prisma.produceListing.findUnique({ where: { id: String(args.listingId) } });
+    if (!listing) return null;
+    const where = await scopeWhere();
+    if (!where) return null;
+    if ("fpoId" in where) return listing.fpoId && (where.fpoId as { in: string[] }).in.includes(listing.fpoId) ? listing : null;
+    return listing.farmerId === (where as { farmerId: string }).farmerId ? listing : null;
   }
   if (args.cropName) {
-    const listings = await prisma.produceListing.findMany({ where: { farmerId: ctx.farmerId! } });
+    const where = await scopeWhere();
+    if (!where) return null;
+    const listings = await prisma.produceListing.findMany({ where: where as any });
     return (
       listings.find((l) => l.cropName.toLowerCase() === String(args.cropName).toLowerCase()) || null
     );
@@ -347,6 +422,11 @@ function buildAssistantFunctions(): GeminiFunction[] {
         properties: { crop: { type: "string", description: "Optional crop name" } },
       },
     },
+    {
+      name: "getMyInventory",
+      description: "Show the caller's currently available stock by crop, in kilograms.",
+      parameters: { type: "object", properties: {} },
+    },
   ];
 }
 
@@ -455,6 +535,21 @@ const COMMON_CROPS = [
 ];
 
 async function detectCrop(m: string): Promise<string | null> {
+  const CROP_ALIASES: [RegExp, string][] = [
+    [/(टमाटर|टोमॅटो)/, "Tomato"],
+    [/(प्याज|कांदा)/, "Onion"],
+    [/(आलू|बटाटा)/, "Potato"],
+    [/(गेहूं|गेहूँ|गहू)/, "Wheat"],
+    [/(सोयाबीन)/, "Soybean"],
+    [/(अंगूर|द्राक्षे)/, "Grapes"],
+    [/(अनार|डाळिंब)/, "Pomegranate"],
+    [/(केला|केळी)/, "Banana"],
+    [/(कपास|कापूस)/, "Cotton"],
+    [/(धान|तांदूळ)/, "Rice"],
+  ];
+  for (const [re, name] of CROP_ALIASES) {
+    if (re.test(m)) return name;
+  }
   try {
     const crops = await prisma.crop.findMany({ select: { name: true } });
     for (const c of crops) {
@@ -591,8 +686,13 @@ async function ruleBasedHandler(
   }
 
   // LIST orders
-  if (/(list|show|view|my).*order/i.test(m)) {
+  if (/(order|ऑर्डर)/i.test(m) && /(list|show|view|my|दिखाओ|दाखवा|बताओ)/i.test(m)) {
     return finish(await runAction("listMyOrders", {}, ctx));
+  }
+
+  // INVENTORY / available stock (incl. Hindi/Marathi phrasing)
+  if (/(inventory|stock|available stock|किती माल|माल उपलब्ध|स्टॉक|माझा माल|मेरा स्टॉक|उपलब्ध माल)/i.test(m)) {
+    return finish(await runAction("getMyInventory", {}, ctx));
   }
 
   // LIST produce/listings
@@ -601,9 +701,10 @@ async function ruleBasedHandler(
   }
 
   // MANDI prices
-  if (/mandi|market price|price.*(today|now)|crop price|price of/i.test(m)) {
+  if (/mandi|market price|price.*(today|now)|crop price|price of|भाव|दाम|किंमत/i.test(m)) {
+    const detected = await detectCrop(m);
     const cropMatch = m.match(/price of\s+([a-z]+)/) || m.match(/for\s+([a-z]+)/);
-    return finish(await runAction("getMandiPrices", cropMatch ? { crop: cropMatch[1] } : {}, ctx));
+    return finish(await runAction("getMandiPrices", { crop: detected ?? (cropMatch ? cropMatch[1] : undefined) }, ctx));
   }
 
   if (/(go to|open|navigate|take me|show me|visit|launch)/.test(m)) {
@@ -652,7 +753,9 @@ router.post("/message", async (req, res) => {
     }
 
     const lang = String(body.lang || "en");
-    const ctx = await resolveContext(body.token || body.userId);
+    // Identity comes from the verified Authorization header only — body
+    // userId/token are ignored (they enabled unauthenticated spoofing).
+    const ctx = await resolveContext(bearerToken(req));
     const answer = await answerChat(
       message,
       ctx,
@@ -726,8 +829,9 @@ router.post("/:userId/chat", async (req, res) => {
     }
 
     const lang = String(body.lang || "en");
-    // The voice pipeline identifies the caller by user id in the URL.
-    const ctx = await resolveContext(body.token || body.userId || req.params.userId);
+    // Identity comes from the verified Authorization header only — the
+    // :userId URL param and body userId are NOT trusted (spoofable).
+    const ctx = await resolveContext(bearerToken(req));
     const answer = await answerChat(
       message,
       ctx,

@@ -18,6 +18,11 @@ const GRADE_CONFIG: Record<string, { color: string; bg: string; ring: string }> 
   'A': { color: 'text-blue-700', bg: 'bg-blue-50 border-blue-200', ring: 'ring-blue-500' },
   'B': { color: 'text-amber-700', bg: 'bg-amber-50 border-amber-200', ring: 'ring-amber-500' },
   'C': { color: 'text-red-700', bg: 'bg-red-50 border-red-200', ring: 'ring-red-500' },
+  // The real pipeline also emits D / REJECTED — without these entries the
+  // page crashed with "Cannot read properties of undefined (reading 'ring')"
+  // the first time a low-grade scan existed.
+  'D': { color: 'text-red-700', bg: 'bg-red-50 border-red-200', ring: 'ring-red-500' },
+  'REJECTED': { color: 'text-red-700', bg: 'bg-red-50 border-red-200', ring: 'ring-red-500' },
 };
 
 const FpoQuality: React.FC = () => {
@@ -29,10 +34,34 @@ const FpoQuality: React.FC = () => {
   // and its member farmers, so a new assessment appears here without a reload.
   const scans = useFpoQuality();
 
-  // The previous panel faked a scan with a 2-second timer and a hardcoded
-  // "Grade A+ / 94" result. Real scanning lives in CropQualityPage (YOLO +
-  // OpenCV). Send the FPO there instead of inventing a result on screen.
-  const openRealScanner = () => navigate('/farmer/quality-verify');
+  // Scanning runs on the backend vision pipeline (POST /quality/scan, the
+  // same endpoint the farmer scanner uses). The previous version navigated
+  // to the farmer-only scanner page, which 403s for FPO accounts — so the
+  // scanner now lives inline here instead.
+  const [showScanner, setShowScanner] = useState(false);
+  const [scanCrop, setScanCrop] = useState('');
+  const [scanImageUrl, setScanImageUrl] = useState('');
+  const [scanBusy, setScanBusy] = useState(false);
+  const scanCrops = useMemo(() => [...new Set(scans.map((s) => s.crop).filter(Boolean))], [scans]);
+  const openRealScanner = () => setShowScanner(true);
+
+  const runScan = async () => {
+    if (!scanCrop) { toast.error('Choose a crop to scan.'); return; }
+    if (!scanImageUrl.trim()) { toast.error('Paste an image URL to scan.'); return; }
+    setScanBusy(true);
+    try {
+      const res: any = await httpQuality.scan({ crop: scanCrop, imageUrl: scanImageUrl.trim() } as any);
+      if (!res?.success) { toast.error(res?.message || 'Quality scan failed.'); return; }
+      await syncNow();
+      toast.success('Quality scan complete.');
+      setShowScanner(false);
+      setScanImageUrl('');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Quality scan failed.');
+    } finally {
+      setScanBusy(false);
+    }
+  };
 
   /** Real CSV export built from the scan rows currently on screen. */
   const exportScans = (rows: QualityScanRow[], filename: string) => {
@@ -336,10 +365,10 @@ const FpoQuality: React.FC = () => {
                 <h4 className="text-sm font-semibold text-foreground mb-3">Quality Metrics</h4>
                 <div className="space-y-2">
                   {[
-                    { label: 'Color Score', value: selectedScan.grade === 'A+' ? 95 : selectedScan.grade === 'A' ? 85 : 75 },
-                    { label: 'Size Uniformity', value: selectedScan.grade === 'A+' ? 92 : selectedScan.grade === 'A' ? 82 : 70 },
-                    { label: 'Defect-Free', value: 100 - selectedScan.defects * 10 },
-                    { label: 'Freshness', value: selectedScan.grade === 'A+' ? 96 : selectedScan.grade === 'A' ? 88 : 78 },
+                    { label: 'Color Score', value: Math.min(100, Number.parseInt(String(selectedScan.color ?? ''), 10) || 0) },
+                    { label: 'Size Uniformity', value: Math.min(100, Number.parseInt(String(selectedScan.size ?? ''), 10) || 0) },
+                    { label: 'Defect-Free', value: Math.max(0, 100 - (selectedScan.defects || 0)) },
+                    { label: 'Freshness', value: Math.min(100, selectedScan.freshness || 0) },
                   ].map((metric) => (
                     <div key={metric.label}>
                       <div className="flex justify-between text-xs mb-1">
@@ -384,6 +413,37 @@ const FpoQuality: React.FC = () => {
                 </button>
                 <button onClick={() => setSelectedScan(null)} className="flex-1 h-10 rounded-xl bg-brand-deep text-white text-sm font-medium hover:bg-brand-primary">Close</button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showScanner && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-sm" onClick={() => !scanBusy && setShowScanner(false)}>
+          <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-5" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-semibold text-foreground">New Quality Scan</h3>
+              <button onClick={() => setShowScanner(false)} className="w-8 h-8 rounded-full bg-[#F5F6EF] flex items-center justify-center"><X className="w-4 h-4" /></button>
+            </div>
+            <div className="space-y-3">
+              <label className="block">
+                <span className="text-xs font-medium text-foreground-secondary">Crop</span>
+                <select value={scanCrop} onChange={(e) => setScanCrop(e.target.value)} className="mt-1 w-full h-11 px-3 rounded-xl border border-border bg-white">
+                  <option value="">Select crop…</option>
+                  {scanCrops.map((c) => <option key={c} value={c}>{c}</option>)}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-foreground-secondary">Image URL</span>
+                <input value={scanImageUrl} onChange={(e) => setScanImageUrl(e.target.value)} placeholder="https://… produce photo URL" className="mt-1 w-full h-11 px-3 rounded-xl border border-border bg-white text-sm focus:outline-none focus:border-brand-fresh" />
+              </label>
+              <p className="text-xs text-foreground-secondary">The image is analysed by the backend vision pipeline; the result is stored against the scan and appears in the list.</p>
+            </div>
+            <div className="flex gap-2 mt-4">
+              <button onClick={() => setShowScanner(false)} disabled={scanBusy} className="flex-1 h-10 rounded-xl border border-border text-sm font-medium text-foreground hover:border-brand-fresh disabled:opacity-60">Cancel</button>
+              <button onClick={() => void runScan()} disabled={scanBusy} className="flex-1 h-10 rounded-xl bg-brand-deep text-white text-sm font-medium hover:bg-brand-primary disabled:opacity-60">
+                {scanBusy ? 'Scanning…' : 'Run Scan'}
+              </button>
             </div>
           </div>
         </div>

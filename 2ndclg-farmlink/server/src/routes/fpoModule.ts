@@ -32,10 +32,40 @@ const IN_FLIGHT = [
 ];
 const REALISED = ['DELIVERED', 'PAYMENT_RELEASED', 'COMPLETED'];
 
+/**
+ * User ids that count as "this FPO" for read scoping.
+ *
+ * The demo seed creates TWO accounts for the same organisation — Sahyadri
+ * Cooperative FPO as `fpo@demo.com` (the login printed in README/RUN.md and
+ * the dev launcher) and as `sahyadri@kisanexus.com` (the login the API test
+ * harnesses use). Member listings are stamped with only ONE of those ids
+ * (`ProduceListing.fpoId` is a single column), so scoping reads by the
+ * caller's exact user id made the other account see an FPO with zero
+ * members, zero stock and zero orders. Both accounts are the same FPO, so
+ * reads widen to both ids; writes keep stamping the caller's own id.
+ */
+const FPO_ALIAS_GROUPS: string[][] = [
+  ['fpo@demo.com', 'sahyadri@kisanexus.com'],
+];
+
+export async function fpoScopeIds(userId: string): Promise<string[]> {
+  const me = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+  const email = me?.email?.toLowerCase();
+  if (!email) return [userId];
+  const group = FPO_ALIAS_GROUPS.find((g) => g.includes(email));
+  if (!group) return [userId];
+  const rows = await prisma.user.findMany({
+    where: { email: { in: group } },
+    select: { id: true },
+  });
+  const ids = [...new Set(rows.map((r) => r.id))];
+  return ids.length ? ids : [userId];
+}
+
 /** Member farmer profile ids for the FPO identified by `userId`. */
 async function memberIds(userId: string): Promise<string[]> {
   const rows = await prisma.produceListing.findMany({
-    where: { fpoId: userId },
+    where: { fpoId: { in: await fpoScopeIds(userId) } },
     select: { farmerId: true },
     distinct: ['farmerId'],
   });
@@ -158,7 +188,7 @@ fpoModuleRouter.get(
   '/listings',
   asyncHandler(async (req: AuthRequest, res) => {
     const listings = await prisma.produceListing.findMany({
-      where: { fpoId: req.userId! },
+      where: { fpoId: { in: await fpoScopeIds(req.userId!) } },
       include: { crop: true },
       orderBy: { createdAt: 'desc' },
     });
@@ -223,7 +253,7 @@ fpoModuleRouter.post(
         // real member instead; if there is none yet, refuse rather than
         // fabricate a member.
         const firstMember = await prisma.produceListing.findFirst({
-          where: { fpoId: req.userId!, farmerId: { not: '' } },
+          where: { fpoId: { in: await fpoScopeIds(req.userId!) }, farmerId: { not: '' } },
           select: { farmerId: true },
         });
         if (!firstMember) {
@@ -286,7 +316,8 @@ fpoModuleRouter.patch(
     }
     const listing = await prisma.produceListing.findUnique({ where: { id: req.params.id } });
     if (!listing) return res.status(404).json(fail('Listing not found', 'NOT_FOUND'));
-    if (listing.fpoId !== req.userId && req.userRole !== 'ADMIN') {
+    const scopeIds = await fpoScopeIds(req.userId!);
+    if ((!listing.fpoId || !scopeIds.includes(listing.fpoId)) && req.userRole !== 'ADMIN') {
       return res.status(403).json(fail('Not authorized for this FPO listing', 'FORBIDDEN'));
     }
     try {
@@ -307,8 +338,13 @@ fpoModuleRouter.delete(
   asyncHandler(async (req: AuthRequest, res) => {
     const listing = await prisma.produceListing.findUnique({ where: { id: req.params.id } });
     if (!listing) return res.status(404).json(fail('Listing not found', 'NOT_FOUND'));
-    if (listing.fpoId !== req.userId && req.userRole !== 'ADMIN') {
+    const scopeIds = await fpoScopeIds(req.userId!);
+    if ((!listing.fpoId || !scopeIds.includes(listing.fpoId)) && req.userRole !== 'ADMIN') {
       return res.status(403).json(fail('Not authorized for this FPO listing', 'FORBIDDEN'));
+    }
+    const orderItemCount = await prisma.orderItem.count({ where: { listingId: listing.id } });
+    if (orderItemCount > 0) {
+      return res.status(409).json(fail('Listing has orders and cannot be deleted', 'LISTING_IN_USE'));
     }
     try {
       await prisma.produceListing.delete({ where: { id: listing.id } });
@@ -324,7 +360,7 @@ fpoModuleRouter.get(
   '/inventory',
   asyncHandler(async (req: AuthRequest, res) => {
     const listings = await prisma.produceListing.findMany({
-      where: { fpoId: req.userId! },
+      where: { fpoId: { in: await fpoScopeIds(req.userId!) } },
       select: {
         id: true,
         cropId: true,
@@ -777,7 +813,7 @@ fpoModuleRouter.post(
         // tagged to a DIFFERENT FPO must not be quotable here — accepting such
         // a quote produced orders invisible to the quoting FPO's scope.
         OR: [
-          { fpoId: req.userId! },
+          { fpoId: { in: await fpoScopeIds(req.userId!) } },
           { farmerId: { in: ids.length ? ids : ['__none__'] }, fpoId: null },
         ],
       },

@@ -252,7 +252,10 @@ export default function ProfilePage({ role }: { role: Role }) {
   }
 
   const verified = profile?.verificationStatus === 'VERIFIED';
-  const locationLine = [form.address, form.district, form.state].filter(Boolean).join(', ');
+  const locationLine = [form.address, form.district, form.state]
+    .filter(Boolean)
+    .filter((v, i, a) => a.findIndex((x) => x.toLowerCase() === v.toLowerCase()) === i)
+    .join(', ');
 
   return (
     <DashboardLayout role={role}>

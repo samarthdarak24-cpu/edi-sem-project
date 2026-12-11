@@ -1,5 +1,6 @@
 import { prisma } from '../lib/prisma.js';
 import { notifyPaymentReceived, notifyUser } from '../lib/websocket.js';
+import { restockOrderItems } from '../lib/order-lifecycle.js';
 
 // Escrow Payment State Machine
 // INITIATED → HELD → DELIVERY_VERIFIED → RELEASED
@@ -302,6 +303,10 @@ export class EscrowService {
 
     if (resolution === 'FULL_REFUND') {
       await this.refundFunds(orderId, opts.resolvedById || 'ADMIN', `Dispute resolved: full refund. ${opts.notes || ''}`.trim());
+      // Goods come back: return the reserved stock the cancelled order held.
+      // The plain cancel endpoint restocks; the dispute path previously
+      // leaked it (availableQuantity stayed decremented after refund).
+      await restockOrderItems(orderId, 1);
     } else if (resolution === 'RELEASE_FULL') {
       // Force the escrow back to DELIVERY_VERIFIED so releaseFunds can run
       await prisma.escrowTransaction.update({
@@ -326,6 +331,7 @@ export class EscrowService {
         where: { orderId },
         data: { status: 'PAID', paidAt: new Date() },
       });
+      await restockOrderItems(orderId, escrow.amount > 0 ? Math.min(1, Math.max(0, refundAmount / escrow.amount)) : 0);
       await prisma.order.update({ where: { id: orderId }, data: { status: 'RESOLVED' } });
       await prisma.orderTimeline.create({
         data: { orderId, status: 'RESOLVED', note: `Dispute settled (${resolution}): ₹${refundAmount} refunded to buyer, ₹${releaseAmount} released to farmer` },

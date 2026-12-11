@@ -22,6 +22,7 @@ import { authMiddleware, optionalAuth, type AuthRequest } from '../middleware/au
 import { asyncHandler, ok, fail } from '../config/response.js';
 import { GOVERNMENT_SCHEMES, findSchemes } from '../data/schemes.js';
 import { getCatalogueAsync } from '../services/scheme-catalogue.js';
+import { fpoScopeIds } from './fpoModule.js';
 
 export const miscRouter = Router();
 
@@ -239,6 +240,7 @@ miscRouter.post(
         dailyAverage: currentDemand,
         samplesUsed: window.length,
         modelVersion: 'order-volume-v2',
+        mode: 'heuristic-order-volume',
         momentumBasis,
         windowDays: WINDOW_DAYS,
         generatedAt: new Date().toISOString(),
@@ -256,12 +258,20 @@ miscRouter.post(
         cropId: z.string().optional(),
         cropName: z.string().optional(),
         market: z.string().optional(),
+        quality: z.enum(['A+', 'A', 'B', 'C']).optional(),
+        currentMarketPrice: z.number().positive().optional(),
       })
       .safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json(fail('Invalid price payload', 'VALIDATION_ERROR'));
     }
     const { cropName, market } = parsed.data;
+    // Report quality premiums (C −15%, B 0%, A +10%, A+ +25%). Previously the
+    // endpoint ignored grade entirely and returned the same price for every
+    // quality — the premium is now applied to the predicted band.
+    const GRADE_PREMIUM: Record<string, number> = { 'A+': 1.25, A: 1.1, B: 1, C: 0.85 };
+    const grade = parsed.data.quality ?? 'B';
+    const gradePremium = GRADE_PREMIUM[grade] ?? 1;
 
     // Resolve the crop once so the optional market filter can be applied to a
     // real cropId (SQLite has no `mode: 'insensitive'`).
@@ -301,6 +311,21 @@ miscRouter.post(
     }
 
     if (!prices.length) {
+      if (parsed.data.currentMarketPrice) {
+        const p = Math.round(parsed.data.currentMarketPrice * gradePremium);
+        return res.json(ok({
+          predictedPrice: p,
+          predictedFairPrice: p,
+          minPrice: Math.round(p * 0.95),
+          maxPrice: Math.round(p * 1.05),
+          grade,
+          gradePremium,
+          mode: 'heuristic',
+          basis: 'supplied current price + grade premium (no mandi data)',
+          samples: 0,
+          priceHistory: [],
+        }));
+      }
       return res.json(ok({ predictedPrice: null, basis: 'no market data', samples: 0, priceHistory: [] }));
     }
 
@@ -354,8 +379,13 @@ miscRouter.post(
       predictedPrice = Math.round(latest.price);
       basis = 'latest mandi observation (limited history)';
     }
-    const minPrice = Math.round(stored?.minPrice ?? predictedPrice * 0.95);
-    const maxPrice = Math.round(stored?.maxPrice ?? predictedPrice * 1.05);
+    let minPrice = Math.round(stored?.minPrice ?? predictedPrice * 0.95);
+    let maxPrice = Math.round(stored?.maxPrice ?? predictedPrice * 1.05);
+    if (gradePremium !== 1) {
+      predictedPrice = Math.round(predictedPrice * gradePremium);
+      minPrice = Math.round(minPrice * gradePremium);
+      maxPrice = Math.round(maxPrice * gradePremium);
+    }
     const changePct = currentPrice > 0
       ? Math.round(((predictedPrice - currentPrice) / currentPrice) * 1000) / 10
       : 0;
@@ -407,6 +437,9 @@ miscRouter.post(
         predictedFairPrice: predictedPrice,
         minPrice,
         maxPrice,
+        grade,
+        gradePremium,
+        mode: 'heuristic',
         priceTrend,
         confidence,
         confidenceLabel: confidence >= 0.8 ? 'high' : confidence >= 0.65 ? 'medium' : 'low',
@@ -431,12 +464,19 @@ miscRouter.post(
       .object({
         crop: z.string().optional(),
         cropId: z.string().optional(),
+        produceId: z.string().optional(),
+        imageUrl: z.string().url().optional(),
         moisture: z.number().optional(),
         grade: z.string().optional(),
       })
       .safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json(fail('Invalid quality payload', 'VALIDATION_ERROR'));
+    }
+    // No image and no signals at all: refuse instead of returning the same
+    // simulated 80/A for literally any input (audit Q2/Q3).
+    if (!parsed.data.imageUrl && !parsed.data.produceId && !parsed.data.crop && typeof parsed.data.moisture !== 'number' && !parsed.data.grade) {
+      return res.status(400).json(fail('imageUrl is required for quality assessment', 'VALIDATION_ERROR'));
     }
 
     // Deterministic scoring from supplied signals, so the same input always
@@ -460,6 +500,8 @@ miscRouter.post(
         score,
         grade: band,
         passed: score >= 65,
+        mode: 'heuristic',
+        simulated: true,
         notes: [
           typeof moisture === 'number'
             ? `Moisture ${moisture}% (ideal ~12%)`
@@ -1177,18 +1219,19 @@ miscRouter.get(
         crops: [...new Set(cropRows.map((r) => r.listing?.cropName).filter(Boolean) as string[])],
       };
     } else if (role === 'FPO') {
+      const scopeIds = await fpoScopeIds(req.userId!);
       const [member, memberRows, cropRows] = await Promise.all([
         prisma.produceListing.findFirst({
-          where: { fpoId: req.userId! },
+          where: { fpoId: { in: scopeIds } },
           select: { farmer: { select: { district: true, state: true } } },
         }),
         prisma.produceListing.findMany({
-          where: { fpoId: req.userId! },
+          where: { fpoId: { in: scopeIds } },
           select: { farmerId: true },
           distinct: ['farmerId'],
         }),
         prisma.produceListing.findMany({
-          where: { fpoId: req.userId!, status: 'ACTIVE' },
+          where: { fpoId: { in: scopeIds }, status: 'ACTIVE' },
           select: { cropName: true },
           distinct: ['cropName'],
         }),

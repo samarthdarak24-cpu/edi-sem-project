@@ -5,6 +5,7 @@ import { authenticate } from '../middleware/auth.js';
 import type { AuthRequest } from '../middleware/auth.js';
 import { prisma } from '../lib/prisma.js';
 import { blockchainService } from '../services/blockchain.service.js';
+import { fpoScopeIds } from './fpoModule.js';
 
 const router = Router();
 
@@ -309,11 +310,26 @@ router.get(
       ? await prisma.buyer.findFirst({ where: { OR: [{ email: user.email }, { email: req.user!.id }] } })
       : null;
 
-    const where: any = farmer
-      ? { farmerId: farmer.id }
-      : buyer
-        ? { order: { buyerId: buyer.id } }
-        : { id: '__no_payments__' };
+    // FPO accounts have neither a FarmerProfile nor a Buyer row, so they fell
+    // into the sentinel and the Payments tab was permanently empty. Scope
+    // FPOs to their member farmers' payments, like /fpo/payments does.
+    let where: any;
+    if (farmer) {
+      where = { farmerId: farmer.id };
+    } else if (buyer) {
+      where = { order: { buyerId: buyer.id } };
+    } else if (user?.role === 'FPO') {
+      const scopeIds = await fpoScopeIds(req.user!.id);
+      const memberRows = await prisma.produceListing.findMany({
+        where: { fpoId: { in: scopeIds } },
+        select: { farmerId: true },
+        distinct: ['farmerId'],
+      });
+      const memberIds = memberRows.map((r) => r.farmerId).filter(Boolean);
+      where = { farmerId: memberIds.length ? { in: memberIds } : '__no_fpo_members__' };
+    } else {
+      where = { id: '__no_payments__' };
+    }
 
     const payments = await prisma.payment.findMany({
       where,

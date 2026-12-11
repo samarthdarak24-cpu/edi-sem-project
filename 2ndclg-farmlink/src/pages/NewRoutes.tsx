@@ -700,6 +700,7 @@ export const FpoReportsPage: React.FC = () => {
 // FPO — /fpo/notifications  (the signed-in FPO account's notification feed)
 // ===========================================================================
 export const FpoNotificationsPage: React.FC = () => {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
   const [busyId, setBusyId] = useState('');
   const [busyAll, setBusyAll] = useState(false);
@@ -796,7 +797,7 @@ export const FpoNotificationsPage: React.FC = () => {
             ) : (
               <ul className="divide-y divide-border/60" data-testid="fpo-notifications-list">
                 {visible.map((n) => (
-                  <li key={n.id} className={`flex items-start gap-3 px-2 py-3 ${n.read ? '' : 'bg-brand-fresh/5'}`} data-testid="fpo-notification-row" data-read={n.read ? 'true' : 'false'}>
+                  <li key={n.id} onClick={() => { if (!n.read) void markRead(n.id); if (n.linkTo) navigate(n.linkTo); }} className={`flex items-start gap-3 px-2 py-3 ${n.read ? '' : 'bg-brand-fresh/5'}${n.linkTo ? ' cursor-pointer hover:bg-brand-subtle/50' : ''}`} data-testid="fpo-notification-row" data-read={n.read ? 'true' : 'false'}>
                     <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${n.read ? 'bg-border' : 'bg-brand-primary'}`} aria-label={n.read ? 'Read' : 'Unread'} />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">

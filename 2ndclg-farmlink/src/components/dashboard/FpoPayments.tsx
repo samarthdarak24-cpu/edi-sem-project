@@ -46,6 +46,7 @@ const FpoPayments: React.FC = () => {
       result = result.filter(p =>
         p.id.toLowerCase().includes(q) ||
         p.orderId.toLowerCase().includes(q) ||
+        (p.orderNumber && p.orderNumber.toLowerCase().includes(q)) ||
         (p.buyer && p.buyer.toLowerCase().includes(q)) ||
         (p.farmer && p.farmer.toLowerCase().includes(q))
       );

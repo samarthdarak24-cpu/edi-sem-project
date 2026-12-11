@@ -113,6 +113,7 @@ export interface ProduceListing {
 export interface QualityAssessment {
   id: string;
   produceId: string;
+  farmerId?: string;
   grade: string;
   // CV image-scan outputs. Auto-certifications raised without an image omit these.
   imageUrl?: string;
@@ -219,6 +220,7 @@ export interface Payment {
 
 export interface AggregationBatch {
   id: string;
+  batchCode?: string;
   fpoId: string;
   cropId: string;
   cropName: string;
@@ -309,6 +311,7 @@ export interface AppNotification {
   message: string;
   read: boolean;
   createdAt: string;
+  linkTo?: string;
 }
 
 export interface DemandForecast {

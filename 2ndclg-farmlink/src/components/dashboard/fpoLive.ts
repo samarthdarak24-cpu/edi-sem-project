@@ -18,7 +18,7 @@ import { useMemo } from 'react';
 import { db } from '../../system/store';
 import { useSystem } from '../../system/SystemContext';
 import { getActorIds, getCurrentUser } from '../../system/session';
-import { fpoOrderScope, resolveUserName } from '../../system/relations';
+import { fpoOrderScope, resolveUserName, resolveSellerName } from '../../system/relations';
 import { imagesFor, normalizeImages } from '../../system/cropImages';
 
 /**
@@ -83,7 +83,7 @@ export function memberFarmerIds(): Set<string> {
   );
 }
 
-const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** Storage profile per crop category — used to label warehouse rows. */
 const STORAGE_BY_CATEGORY: Record<string, { type: string; location: string }> = {
@@ -446,7 +446,7 @@ export function useFpoPayments(): FpoPaymentRow[] {
           // Resolve the seller to a human name — the ledger used to print the
           // raw profile id in the Party column.
           const farmerName = order?.sellerType === 'FARMER'
-            ? resolveUserName(order.sellerId)
+            ? resolveSellerName(order.sellerId, 'FARMER')
             : order?.sellerType === 'FPO'
               ? 'Member farmers'
               : 'Member farmers';
@@ -461,7 +461,7 @@ export function useFpoPayments(): FpoPaymentRow[] {
             date: shortDate(p.paidAt ?? p.createdAt ?? ''),
             description: `Settlement to ${farmerName} for ${crop} supply`,
             deliveryStatus,
-            escrowStatus: 'RELEASED',
+            escrowStatus: escrow?.status ?? 'RELEASED',
             blockchainHash: '',
           });
           rows.push({
@@ -474,7 +474,28 @@ export function useFpoPayments(): FpoPaymentRow[] {
             date: shortDate(p.paidAt ?? p.createdAt ?? ''),
             description: `Platform fee (2%) on ${crop} order ${p.orderId}`,
             deliveryStatus,
-            escrowStatus: 'RELEASED',
+            escrowStatus: escrow?.status ?? 'RELEASED',
+            blockchainHash: '',
+          });
+        } else if (deliveryStatus === 'DELIVERED') {
+          // Delivered but not yet paid: the farmer's share is still owed, so
+          // it is a *pending* settlement. Previously no row was generated at
+          // all and the Pending Settlements card was permanently ₹0.
+          const farmerName = order?.sellerType === 'FARMER'
+            ? resolveSellerName(order.sellerId, 'FARMER')
+            : 'Member farmers';
+          rows.push({
+            id: `${p.id}-ST`,
+            type: 'farmer_settlement',
+            orderId: p.orderId,
+            orderNumber: order?.orderNumber,
+            farmer: farmerName,
+            amount: Math.round(p.amount * 0.92),
+            status: 'Processing',
+            date: shortDate(p.paidAt ?? p.createdAt ?? ''),
+            description: `Settlement pending for ${farmerName} — ${crop} delivered, payment awaited`,
+            deliveryStatus,
+            escrowStatus: escrow?.status ?? 'NONE',
             blockchainHash: '',
           });
         }
@@ -516,7 +537,10 @@ export function useFpoQuality(): QualityScanRow[] {
     return db.quality
       .filter((q) => {
         const p = db.produce.find((x) => x.id === q.produceId);
-        return !!p && (isOwnFpoListing(p.fpoId) || (!!p.farmerId && members.has(p.farmerId)));
+        return (
+          (!!p && (isOwnFpoListing(p.fpoId) || (!!p.farmerId && members.has(p.farmerId)))) ||
+          (!!q.farmerId && members.has(q.farmerId))
+        );
       })
       .map((q) => {
         const p = db.produce.find((x) => x.id === q.produceId);
@@ -566,15 +590,24 @@ export function useFpoRevenueTrend(): { month: string; revenue: number; expenses
         byMonth.set(key, cur);
       });
 
-    return [...byMonth.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .slice(-6)
-      .map(([key, v]) => ({
+    // Zero-fill the trailing six calendar months: with payments concentrated
+    // in a single month the chart previously plotted one isolated point and
+    // looked empty. Months with no payments honestly read ₹0.
+    const now = new Date();
+    const keys: string[] = [];
+    for (let i = 5; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      keys.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+    }
+    return keys.map((key) => {
+      const v = byMonth.get(key) ?? { revenue: 0, expenses: 0 };
+      return {
         month: MONTH_ABBR[Number(key.slice(5, 7)) - 1] ?? key,
         revenue: v.revenue,
         expenses: v.expenses,
         profit: v.revenue - v.expenses,
-      }));
+      };
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version]);
 }
@@ -582,7 +615,7 @@ export function useFpoRevenueTrend(): { month: string; revenue: number; expenses
 /* ============================ requirements (RFQ) =========================== */
 
 /** Listings quote some crops in quintals and others in kilograms. */
-function listingKgFactor(unit: string | null | undefined): number {
+export function listingKgFactor(unit: string | null | undefined): number {
   const u = String(unit ?? 'kg').toLowerCase();
   if (u.includes('qtl') || u.includes('quintal')) return 100;
   if (u.includes('ton') || u.includes('tonne')) return 1000;
@@ -629,15 +662,12 @@ export function useFpoRequirements(): RequirementRow[] {
     const members = new Set(db.fpoFarmers.filter((f) => f.fpoId === currentFpoId()).map((f) => f.farmerId));
     const fpo = db.fpos.find((f) => f.id === currentFpoId());
 
-    // Stock available to this FPO, by crop: warehouse inventory first, then
-    // whatever member farmers still hold on their own listings.
+    // Stock available to this FPO, by crop, from saleable listings only
+    // (availableQuantity x unit factor). The warehouse inventory rows are
+    // aggregated from these same listings server-side, so adding both counted
+    // every lot twice — "Your Stock" showed 66,000 kg of tomato against
+    // 30,000 kg actually available to sell.
     const supply = new Map<string, number>();
-    db.inventory
-      .filter((i) => isOwnFpoListing(i.fpoId))
-      .forEach((i) => {
-        const crop = i.cropName || db.crops.find((c) => c.id === i.cropId)?.name || '';
-        if (crop) supply.set(crop, (supply.get(crop) ?? 0) + i.available);
-      });
     db.produce
       .filter((p) => p.status === 'ACTIVE' && (isOwnFpoListing(p.fpoId) || (!!p.farmerId && members.has(p.farmerId))))
       .forEach((p) => {
@@ -757,7 +787,7 @@ export interface AggregationRow {
   totalCollected: number;  // tonnes
   unit: string;
   cropBreakdown: CropBreakdownRow[];
-  monthlyTrend: { month: string; quantity: number }[];
+  monthlyTrend: { month: string; monthKey: string; quantity: number }[];
 }
 
 const CROP_COLORS = ['#3b82f6', '#ef4444', '#f59e0b', '#8b5cf6', '#10b981', '#06b6d4', '#84cc16', '#e11d48'];
@@ -813,27 +843,52 @@ export function useFpoAggregation(): AggregationRow {
       c.percentage = totalKg > 0 ? Number(((c.quantity * 1000 * 100) / totalKg).toFixed(0)) : 0;
     });
 
-    // Monthly collection trend from harvest dates on real lots.
+    // Monthly collection trend from harvest dates on real lots. Only lots
+    // actually harvested by today count — future-dated drafts (growing crops)
+    // are not collections yet and previously plotted a phantom future point.
     const byMonth = new Map<string, number>();
+    const todayStr = new Date().toISOString().slice(0, 10);
     db.produce
       .filter((p) => isOwnFpoListing(p.fpoId) || (!!p.farmerId && members.has(p.farmerId)))
       .forEach((p) => {
-        const key = (p.harvestDate || p.createdAt || '').slice(0, 7);
-        if (key) byMonth.set(key, (byMonth.get(key) ?? 0) + p.quantity);
+        const dateStr = p.harvestDate || p.createdAt || '';
+        const key = dateStr.slice(0, 7);
+        if (!key || dateStr > todayStr) return;
+        // Listing quantities are in the listing's own unit (seeded lots are
+        // quintals), not kg — convert before summing or the trend understates
+        // collections 100x next to the (kg-based) inventory totals.
+        byMonth.set(key, (byMonth.get(key) ?? 0) + p.quantity * listingKgFactor(p.unit));
       });
 
-    const monthlyTrend = [...byMonth.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([key, kg]) => ({
-        month: MONTH_ABBR[Number(key.slice(5, 7)) - 1] ?? key,
-        quantity: Number((kg / 1000).toFixed(1)),
-      }));
+    // Continuous axis: every month between the first and last collection
+    // appears (zero-filled) so gaps render honestly instead of a straight
+    // line drawn across months with no harvest. Labels carry the year — a
+    // bare "Jan" was ambiguous between Jan 2026 and Jan 2027.
+    const monthKeys = [...byMonth.keys()].sort();
+    const monthlyTrend: AggregationRow['monthlyTrend'] = [];
+    if (monthKeys.length) {
+      let [y, m] = monthKeys[0].split('-').map(Number);
+      const [endY, endM] = monthKeys[monthKeys.length - 1].split('-').map(Number);
+      while (y < endY || (y === endY && m <= endM)) {
+        const key = `${y}-${String(m).padStart(2, '0')}`;
+        monthlyTrend.push({
+          month: `${MONTH_ABBR[m - 1] ?? key} ${String(y).slice(2)}`,
+          monthKey: key,
+          quantity: Number(((byMonth.get(key) ?? 0) / 1000).toFixed(1)),
+        });
+        m += 1;
+        if (m > 12) { m = 1; y += 1; }
+        if (monthlyTrend.length > 36) break;
+      }
+    }
 
     return {
       totalCollected: Number((totalKg / 1000).toFixed(1)),
       unit: 'T',
       cropBreakdown,
-      monthlyTrend: monthlyTrend.length ? monthlyTrend : [{ month: 'Aug', quantity: Number((totalKg / 1000).toFixed(1)) }],
+      // Empty stays empty: the dashboard chart renders an explicit
+      // no-data message instead of a fabricated single "Aug" point.
+      monthlyTrend,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version]);
@@ -847,6 +902,7 @@ export interface FpoNotificationRow {
   message: string;
   time: string;
   read: boolean;
+  linkTo?: string;
 }
 
 /** Notifications addressed to the FPO's own user account. */
@@ -864,7 +920,7 @@ export function useFpoNotifications(): FpoNotificationRow[] {
       .map((n) => {
         const days = Math.max(0, Math.round((today.getTime() - new Date(`${n.createdAt}T09:00:00`).getTime()) / 86400000));
         const time = days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${days} days ago`;
-        return { id: n.id, type: n.type.toLowerCase(), message: n.message, time, read: n.read };
+        return { id: n.id, type: n.type.toLowerCase(), message: n.message, time, read: n.read, linkTo: (n as any).linkTo ?? undefined };
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version]);
@@ -890,9 +946,16 @@ export function useFpoInsights(): FpoInsightRow[] {
   return useMemo(() => {
     const fpo = db.fpos.find((f) => f.id === currentFpoId());
 
-    return db.aiRecommendations
+    const targeted = db.aiRecommendations
       .filter((r) => r.targetRole === 'FPO' || (fpo && r.targetUserId === fpo.userId))
-      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''))
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    // Fixture recs are addressed to fixture user ids, so a synced FPO user
+    // often matches none — fall back to the newest recommendation overall
+    // instead of an empty card (the AI Insights page uses richer hooks).
+    const pool = targeted.length
+      ? targeted
+      : [...db.aiRecommendations].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    return pool
       .map((r) => ({
         id: r.id,
         type: r.type,

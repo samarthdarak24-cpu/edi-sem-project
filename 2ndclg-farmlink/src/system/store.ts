@@ -235,6 +235,10 @@ export const whenReady: Promise<void> = (async () => {
   } else {
     // Incremental migrations for databases created before a table existed.
     seedRequirements();
+    // Backfill AI recommendations: older seeded datasets (or stores whose
+    // first seed raced the Dexie flush) can hold zero rows, which left the
+    // FPO dashboard AI card permanently empty.
+    if (!db.aiRecommendations.length) seedRecommendations();
   }
   hydrating = false;
   emit();
@@ -512,6 +516,31 @@ function writeBlock(entityType: BlockEntityType, entityId: string, data: string,
     actor,
   });
   chainTip = hash;
+}
+
+function seedRecommendations() {
+  let recId = 0;
+  const rec = (targetUserId: string, targetRole: Role, type: RecType, crop: string, region: string, message: string, createdAt: string) => {
+    recId += 1;
+    db.aiRecommendations.push({ id: `REC-${String(recId).padStart(3, '0')}`, targetUserId, targetRole, type, crop, region, message, createdAt });
+  };
+
+  FARMERS.forEach((f) => {
+    const crop = db.produce.find((p) => p.farmerId === f.id && p.status === 'ACTIVE')?.cropName ?? 'Tomato';
+    rec(f.userId, 'FARMER', 'LIST_NOW', crop, f.district, `List your ${crop} now — ${f.district} mandi is 4% above your asking price.`, '2026-08-30');
+    rec(f.userId, 'FARMER', 'PRICE_HOLD', crop, f.district, `Hold 30% of your ${crop} lot; the model sees a price rise in 10-12 days.`, '2026-08-29');
+    rec(f.userId, 'FARMER', 'BULK', crop, f.district, f.fpo ? `Pool with ${f.fpo} to reach bulk-buyer minimum quantities.` : 'Join a nearby FPO to access bulk-buyer demand.', '2026-08-28');
+  });
+  FPO_LIST.forEach((o) => {
+    rec(o.userId, 'FPO', 'BULK', 'Tomato', o.location, 'Aggregate member tomato now — three open RFQs exceed 12,000 KG combined.', '2026-08-30');
+    rec(o.userId, 'FPO', 'REGION', 'Onion', o.location, 'Mumbai buyers are paying a 6% premium over your local mandi for onion.', '2026-08-29');
+    rec(o.userId, 'FPO', 'LIST_NOW', 'Pomegranate', o.location, 'Export-grade pomegranate demand is peaking; list within 48 hours.', '2026-08-28');
+  });
+  BUYERS.forEach((b) => {
+    rec(b.id, 'BUYER', 'BULK', 'Tomato', b.city, 'Consolidate your tomato buys into one FPO lot to save ~7% on freight.', '2026-08-30');
+    rec(b.id, 'BUYER', 'WAIT', 'Onion', b.city, 'Onion prices are expected to soften 5% next week — delay non-urgent buys.', '2026-08-29');
+    rec(b.id, 'BUYER', 'REGION', 'Banana', b.city, 'Satara FPOs can supply your banana requirement with 1-day transit.', '2026-08-28');
+  });
 }
 
 async function seed() {
@@ -904,28 +933,7 @@ async function seed() {
   });
 
   // ---------------- AI recommendations per role ----------------
-  let recId = 0;
-  const rec = (targetUserId: string, targetRole: Role, type: RecType, crop: string, region: string, message: string, createdAt: string) => {
-    recId += 1;
-    db.aiRecommendations.push({ id: `REC-${String(recId).padStart(3, '0')}`, targetUserId, targetRole, type, crop, region, message, createdAt });
-  };
-
-  FARMERS.forEach((f) => {
-    const crop = db.produce.find((p) => p.farmerId === f.id && p.status === 'ACTIVE')?.cropName ?? 'Tomato';
-    rec(f.userId, 'FARMER', 'LIST_NOW', crop, f.district, `List your ${crop} now — ${f.district} mandi is 4% above your asking price.`, '2026-08-30');
-    rec(f.userId, 'FARMER', 'PRICE_HOLD', crop, f.district, `Hold 30% of your ${crop} lot; the model sees a price rise in 10-12 days.`, '2026-08-29');
-    rec(f.userId, 'FARMER', 'BULK', crop, f.district, f.fpo ? `Pool with ${f.fpo} to reach bulk-buyer minimum quantities.` : 'Join a nearby FPO to access bulk-buyer demand.', '2026-08-28');
-  });
-  FPO_LIST.forEach((o) => {
-    rec(o.userId, 'FPO', 'BULK', 'Tomato', o.location, 'Aggregate member tomato now — three open RFQs exceed 12,000 KG combined.', '2026-08-30');
-    rec(o.userId, 'FPO', 'REGION', 'Onion', o.location, 'Mumbai buyers are paying a 6% premium over your local mandi for onion.', '2026-08-29');
-    rec(o.userId, 'FPO', 'LIST_NOW', 'Pomegranate', o.location, 'Export-grade pomegranate demand is peaking; list within 48 hours.', '2026-08-28');
-  });
-  BUYERS.forEach((b) => {
-    rec(b.id, 'BUYER', 'BULK', 'Tomato', b.city, 'Consolidate your tomato buys into one FPO lot to save ~7% on freight.', '2026-08-30');
-    rec(b.id, 'BUYER', 'WAIT', 'Onion', b.city, 'Onion prices are expected to soften 5% next week — delay non-urgent buys.', '2026-08-29');
-    rec(b.id, 'BUYER', 'REGION', 'Banana', b.city, 'Satara FPOs can supply your banana requirement with 1-day transit.', '2026-08-28');
-  });
+  seedRecommendations();
 
   // ---------------- messages ----------------
   db.messages.push(

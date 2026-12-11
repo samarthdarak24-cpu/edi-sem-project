@@ -5,8 +5,10 @@ import crypto from 'crypto';
 const prisma = new PrismaClient();
 
 // Hash helper for cryptographic blockchain ledger
-function computeHash(data: string, prevHash: string | null): string {
-  return crypto.createHash('sha256').update(`${prevHash || 'genesis-block-0'}-${data}`).digest('hex');
+function computeHash(data: string, prevHash: string | null, timestamp: string): string {
+  // Must match BlockchainService.calculateHash exactly (prev-data-timestamp,
+  // genesis "genesis") or verifyChain rejects every seeded record.
+  return crypto.createHash('sha256').update(`${prevHash || 'genesis'}-${data}-${timestamp}`).digest('hex');
 }
 
 const IMG = {
@@ -35,6 +37,7 @@ async function main() {
   await prisma.qualityResult.deleteMany();
   await prisma.qualityScan.deleteMany();
   await prisma.orderTimeline.deleteMany();
+  await prisma.shipment.deleteMany();
   await prisma.payment.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
@@ -52,6 +55,7 @@ async function main() {
   await prisma.buyer.deleteMany();
   await prisma.farmerProfile.deleteMany();
   await prisma.crop.deleteMany();
+  await prisma.vehicle.deleteMany();
   await prisma.user.deleteMany();
 
   const password = await bcrypt.hash('password123', 10);
@@ -84,13 +88,13 @@ async function main() {
 
   // FPOs
   const fpoUser1 = await prisma.user.create({
-    data: { name: 'Sahyadri Cooperative FPO', email: 'fpo@demo.com', phone: '+91 76543 21098', password, role: 'FPO', language: 'en' },
+    data: { name: 'Sahyadri Cooperative FPO', email: 'fpo@demo.com', phone: '+91 76543 21098', password, role: 'FPO', language: 'en', district: 'Nashik', state: 'Maharashtra' },
   });
   const fpoUser1Alt = await prisma.user.create({
-    data: { name: 'Sahyadri Cooperative FPO', email: 'sahyadri@kisanexus.com', phone: '+91 76543 21099', password, role: 'FPO', language: 'en' },
+    data: { name: 'Sahyadri Cooperative FPO', email: 'sahyadri@kisanexus.com', phone: '+91 76543 21099', password, role: 'FPO', language: 'en', district: 'Nashik', state: 'Maharashtra' },
   });
   const fpoUser2 = await prisma.user.create({
-    data: { name: 'Krishna Valley FPC', email: 'krishna@kisanexus.com', phone: '+91 76543 21088', password, role: 'FPO', language: 'en' },
+    data: { name: 'Krishna Valley FPC', email: 'krishna@kisanexus.com', phone: '+91 76543 21088', password, role: 'FPO', language: 'en', district: 'Ahmednagar', state: 'Maharashtra' },
   });
 
   // Buyers
@@ -241,11 +245,14 @@ async function main() {
   console.log('📦 Creating produce listings with FPO linkage...');
   
   // Sahyadri Cooperative FPO user ID.
-  // NOTE: there are two "Sahyadri" accounts (see the FPO block above) and the
-  // login the dashboards/tests actually use is `sahyadri@kisanexus.com`
-  // (fpoUser1Alt). Pointing the member listings at `fpoUser1` left the account
-  // everyone signs in as with zero members, so settlements and procurement
-  // rendered empty. Attribute the stock to the account that is logged into.
+  // NOTE: there are two seeded accounts for this one FPO — `fpo@demo.com`
+  // (fpoUser1, the login printed in README/RUN.md and the dev launcher) and
+  // `sahyadri@kisanexus.com` (fpoUser1Alt, used by the API test harnesses).
+  // Listings can only be stamped with one id, so they are stamped on the Alt
+  // account and the backend widens FPO read scopes across both accounts
+  // (fpoScopeIds in server/src/routes/fpoModule.ts). Either login therefore
+  // sees the same members, stock and orders; picking one login over the
+  // other silently zeroed the dashboard for everyone else.
   const sahyadriFpoId = fpoUser1Alt.id;
   const krishnaFpoId = fpoUser2.id;
 
@@ -535,7 +542,8 @@ async function main() {
     // Blockchain block for Escrow
     blockNumber++;
     const escrowBlockData = JSON.stringify({ orderId: order.id, orderNumber: order.orderNumber, amount: totalAmount, status: escrow.status });
-    const escrowHash = computeHash(escrowBlockData, lastHash);
+    const escrowTs = new Date();
+    const escrowHash = computeHash(escrowBlockData, lastHash, escrowTs.toISOString());
     await prisma.blockchainRecord.create({
       data: {
         entityType: 'ESCROW',
@@ -544,6 +552,7 @@ async function main() {
         previousHash: lastHash,
         data: escrowBlockData,
         blockNumber,
+        timestamp: escrowTs,
         status: 'CONFIRMED',
       },
     });
@@ -600,7 +609,8 @@ async function main() {
     // Blockchain block for Quality Certificate
     blockNumber++;
     const certBlockData = JSON.stringify({ certNumber: q.certNo, grade: q.grade, score: q.score, scanId: scan.id });
-    const blockHash = computeHash(certBlockData, lastHash);
+    const certTs = new Date();
+    const blockHash = computeHash(certBlockData, lastHash, certTs.toISOString());
     await prisma.blockchainRecord.create({
       data: {
         entityType: 'QUALITY_CERTIFICATE',
@@ -609,6 +619,7 @@ async function main() {
         previousHash: lastHash,
         data: certBlockData,
         blockNumber,
+        timestamp: certTs,
         status: 'CONFIRMED',
       },
     });
@@ -654,7 +665,8 @@ async function main() {
     // Blockchain record for batch
     blockNumber++;
     const batchBlockData = JSON.stringify({ batchCode: b.batchCode, crop: b.cropId, origin: b.origin, quantity: b.qty });
-    const batchHash = computeHash(batchBlockData, lastHash);
+    const batchTs = new Date();
+    const batchHash = computeHash(batchBlockData, lastHash, batchTs.toISOString());
     await prisma.blockchainRecord.create({
       data: {
         entityType: 'BATCH',
@@ -663,6 +675,7 @@ async function main() {
         previousHash: lastHash,
         data: batchBlockData,
         blockNumber,
+        timestamp: batchTs,
         status: 'CONFIRMED',
       },
     });
@@ -672,7 +685,7 @@ async function main() {
     for (const event of batch.events) {
       blockNumber++;
       const eventBlockData = JSON.stringify({ batchId: batch.id, type: event.eventType, desc: event.description, location: event.location });
-      const eventHash = computeHash(eventBlockData, lastHash);
+      const eventHash = computeHash(eventBlockData, lastHash, event.timestamp.toISOString());
       await prisma.blockchainRecord.create({
         data: {
           entityType: 'EVENT',
@@ -681,6 +694,7 @@ async function main() {
           previousHash: lastHash,
           data: eventBlockData,
           blockNumber,
+          timestamp: event.timestamp,
           status: 'CONFIRMED',
         },
       });
@@ -809,6 +823,16 @@ async function main() {
       { fromUserId: buyerUser1.id, toUserId: farmerUser1.id, subject: 'Bulk Tomato Order Enquiry', body: 'Hello Samarth, we are looking for 100 qtl of Grade A+ Roma Tomatoes for our Pune retail stores. Can you deliver by Friday?', read: true, createdAt: new Date(Date.now() - 3 * 86400000) },
       { fromUserId: farmerUser1.id, toUserId: buyerUser1.id, subject: 'Re: Bulk Tomato Order Enquiry', body: 'Hello Rajesh, yes! We can supply 100 qtl directly with AI quality certification. Please place the order through the platform.', read: true, createdAt: new Date(Date.now() - 2 * 86400000) },
       { fromUserId: fpoUser1.id, toUserId: farmerUser1.id, subject: 'FPO Aggregation Notice', body: 'Sahyadri FPO is pooling 500 qtl Pomegranate for Mumbai export. Your 30 qtl lot has been scheduled.', read: false, createdAt: new Date(Date.now() - 86400000) },
+    ],
+  });
+
+  // Demo transport fleet — without these the FPO Logistics "Transport
+  // Partners" KPI and tab were permanently 0/empty.
+  await prisma.vehicle.createMany({
+    data: [
+      { registration: 'MH12AB1234', type: 'TRUCK', capacityKg: 3000, refrigerated: true, driverName: 'Ramesh Pawar', driverPhone: '+91 98220 44556', baseLocation: 'Nashik', status: 'AVAILABLE' },
+      { registration: 'MH15CD5678', type: 'TEMPO', capacityKg: 1500, refrigerated: false, driverName: 'Sunil Jadhav', driverPhone: '+91 97301 22110', baseLocation: 'Pune', status: 'AVAILABLE' },
+      { registration: 'MH04EF9012', type: 'REEFER', capacityKg: 5000, refrigerated: true, driverName: 'Imran Pathan', driverPhone: '+91 98900 66778', baseLocation: 'Mumbai', status: 'ON_ROUTE' },
     ],
   });
 

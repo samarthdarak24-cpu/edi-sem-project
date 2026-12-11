@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { prisma, PUBLIC_USER_SELECT } from './lib/prisma.js';
 import { issueSessionToken } from './lib/session-token.js';
+import { canSellerTransition, restockOrderItems, ensureShipmentForOrder } from './lib/order-lifecycle.js';
 import { buildPdf, inr as pdfInr, docDate } from './lib/pdf.js';
 import type { Role, DisputeResolution } from '@prisma/client';
 export { prisma };
@@ -35,7 +36,7 @@ import {
   buyerAnalyticsRouter,
 } from './routes/analytics.js';
 import farmerModuleRouter from './routes/farmerModule.js';
-import fpoModuleRouter from './routes/fpoModule.js';
+import { fpoModuleRouter, fpoScopeIds } from './routes/fpoModule.js';
 import miscRouter from './routes/misc.js';
 import gapsRouter from './routes/gaps.js';
 import requirementsRouter from './routes/requirements.js';
@@ -104,6 +105,11 @@ app.post('/api/auth/register', async (req, res) => {
       phone: z.string().optional(),
       password: z.string().min(6),
       role: z.enum(['FARMER', 'BUYER', 'FPO']).default('FARMER'),
+      village: z.string().optional(),
+      district: z.string().optional(),
+      state: z.string().optional(),
+      pincode: z.string().optional(),
+      landArea: z.number().nonnegative().optional(),
     });
     const data = schema.parse(req.body);
     
@@ -115,16 +121,19 @@ app.post('/api/auth/register', async (req, res) => {
       data: { ...data, password: hashed },
     });
     
-    // Create role-specific profile
+    // Create role-specific profile. Optional location fields come from the
+    // registration payload when supplied — previously every new farmer was
+    // silently stamped with village "Dighoi", district "Nashik" and 12.4
+    // acres regardless of who they were.
     if (data.role === 'FARMER') {
       await prisma.farmerProfile.create({
         data: {
           userId: user.id,
           farmerId: `F${Date.now().toString().slice(-4)}`,
-          village: 'Dighoi',
-          district: 'Nashik',
-          state: 'Maharashtra',
-          totalLandArea: 12.4,
+          village: data.village ?? '',
+          district: data.district ?? '',
+          state: data.state ?? '',
+          totalLandArea: data.landArea ?? 0,
         },
       });
     } else if (data.role === 'BUYER') {
@@ -141,7 +150,10 @@ app.post('/api/auth/register', async (req, res) => {
       });
     }
     
-    res.status(201).json({ token: user.id, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+    // Issue a real signed session token like login does. Returning the raw
+    // user id here made the very first authenticated call 401, which cleared
+    // the just-registered session and bounced the user back to login.
+    res.status(201).json({ token: issueSessionToken(user.id), user: { id: user.id, name: user.name, email: user.email, role: user.role } });
   } catch (err: any) {
     res.status(400).json({ error: err.message || 'Registration failed' });
   }
@@ -817,7 +829,7 @@ app.get('/api/orders', authMiddleware, async (req, res) => {
       // previous member-farmer scope leaked member farmers' direct-sale
       // orders into the FPO dashboard — orders the FPO never sold.
       const listings = await prisma.produceListing.findMany({
-        where: { fpoId: req.userId! },
+        where: { fpoId: { in: await fpoScopeIds(req.userId!) } },
         select: { id: true },
       });
       const ids = listings.map((l) => l.id);
@@ -914,6 +926,9 @@ app.post('/api/orders', authMiddleware, async (req, res) => {
       }
       const listing = await prisma.produceListing.findUnique({ where: { id: listingId } });
       if (!listing) return res.status(404).json({ error: 'Listing not found' });
+      if (listing.status !== 'ACTIVE') {
+        return res.status(409).json({ error: 'This listing is not available for ordering' });
+      }
       // Refuse to oversell. Nothing checked this before, so an order for more
       // than the remaining stock drove availableQuantity negative.
       if (listing.availableQuantity < parsed.quantity) {
@@ -934,6 +949,16 @@ app.post('/api/orders', authMiddleware, async (req, res) => {
     // The listing is the authority on who is selling — never trust a
     // client-supplied farmerId (it also arrives wrong from some clients).
     const listingIds = items.map((i) => i.listingId).filter(Boolean) as string[];
+    if (listingIds.length) {
+      const listed = await prisma.produceListing.findMany({
+        where: { id: { in: listingIds } },
+        select: { id: true, status: true, cropName: true },
+      });
+      const unavailable = listed.find((l) => l.status !== 'ACTIVE');
+      if (unavailable) {
+        return res.status(409).json({ error: `${unavailable.cropName} listing is not available for ordering` });
+      }
+    }
     let sellerListing: Awaited<ReturnType<typeof prisma.produceListing.findFirst>> = null;
     if (listingIds.length) {
       sellerListing = await prisma.produceListing.findFirst({ where: { id: { in: listingIds } } });
@@ -1135,6 +1160,13 @@ app.patch('/api/orders/:id/status', authMiddleware, async (req, res) => {
     if (me?.role === 'BUYER' || !(await canAccessOrder(req.userId!, order))) {
       return res.status(403).json({ error: 'Not your order' });
     }
+    // Lifecycle enforcement: sellers may only move orders forward along the
+    // fulfilment path. Previously any enum value was accepted, so a
+    // DELIVERED order could be regressed to SHIPPED (audit O11). Admins keep
+    // a correction bypass.
+    if (me?.role !== 'ADMIN' && !canSellerTransition(order.status, status)) {
+      return res.status(409).json({ error: `Cannot move order from ${order.status} to ${status}` });
+    }
     // Shipping an unpaid order strands the escrow (confirm-delivery needs a
     // funded escrow). Block SHIPPED until the buyer's payment is secured,
     // whichever endpoint the UI used to get here.
@@ -1147,6 +1179,16 @@ app.patch('/api/orders/:id/status', authMiddleware, async (req, res) => {
       data: { status, ...(status === 'DELIVERED' ? { deliveredAt: new Date() } : {}) },
       include: { items: true, timeline: true, payment: true },
     });
+
+    // Side effects the status-only update used to skip: cancelling returns
+    // reserved stock (the buyer-cancel endpoint already did this; seller
+    // cancels via this PATCH leaked it), and shipping/delivering books or
+    // advances the Shipment record the logistics page reads.
+    if (status === 'CANCELLED' && order.status !== 'CANCELLED') {
+      await restockOrderItems(order.id);
+    }
+    if (status === 'SHIPPED') await ensureShipmentForOrder(order.id, 'SHIPPED');
+    if (status === 'DELIVERED') await ensureShipmentForOrder(order.id, 'DELIVERED');
     
     // Add timeline entry
     await prisma.orderTimeline.create({
@@ -1240,12 +1282,24 @@ app.post('/api/orders/:id/pay', authMiddleware, async (req, res) => {
       update: { status: 'PAID', paidAt: new Date(), transactionId: gatewayRef, method },
     });
 
-    // Initiate escrow and lock the funds
-    await escrowService.initiateEscrow(order.id, req.userId!);
-    const escrow = await escrowService.holdFunds(order.id, req.userId!, {
-      provider: 'RAZORPAY_MOCK',
-      reference: gatewayRef,
-    });
+    // Initiate escrow and lock the funds. If escrow is already funded (seeded
+    // mid-state, or a retried pay after a partial failure), holdFunds throws
+    // "Cannot hold funds from status: HELD" — previously that aborted the
+    // handler AFTER the payment upsert had committed PAID, leaving the order
+    // paymentStatus stuck at PROCESSING and unshippable. Treat an already
+    // HELD+ escrow as funded and fall through to the order update.
+    let escrow: any;
+    try {
+      await escrowService.initiateEscrow(order.id, req.userId!);
+      escrow = await escrowService.holdFunds(order.id, req.userId!, {
+        provider: 'RAZORPAY_MOCK',
+        reference: gatewayRef,
+      });
+    } catch (e: any) {
+      const existing = await escrowService.getEscrowByOrder(order.id);
+      if (!existing || !['HELD', 'DELIVERY_VERIFIED', 'RELEASED'].includes(existing.status)) throw e;
+      escrow = existing;
+    }
 
     // Payment-secured transition: unpaid states advance to CONFIRMED, but a
     // seller who already prepared the order (PROCESSING/READY_FOR_DISPATCH…)
@@ -1288,6 +1342,7 @@ app.post('/api/orders/:id/confirm-delivery', authMiddleware, async (req, res) =>
     if (!order.deliveredAt) {
       await prisma.order.update({ where: { id: order.id }, data: { deliveredAt: new Date() } });
     }
+    await ensureShipmentForOrder(order.id, 'DELIVERED');
 
     let result;
     if (escrow.status === 'HELD') {
@@ -1325,11 +1380,17 @@ app.get('/api/escrow/list', authMiddleware, async (req: any, res) => {
       where: { OR: [{ email: user?.email ?? '__none__' }, { email: userId }] },
     });
 
+    // FPO accounts have neither a Buyer row nor a FarmerProfile, so without
+    // this branch their escrow list was permanently empty and every payment
+    // rendered escrow "None" even for funded orders.
+    const fpoScope = user?.role === 'FPO' ? await fpoScopeIds(userId) : null;
+
     const escrows = await prisma.escrowTransaction.findMany({
       where: {
         OR: [
           ...(buyer ? [{ order: { buyerId: buyer.id } }] : []),
           ...(farmer ? [{ order: { farmerId: farmer.id } }] : []),
+          ...(fpoScope ? [{ order: { items: { some: { listing: { fpoId: { in: fpoScope } } } } } }] : []),
         ],
       },
       include: { order: { select: { orderNumber: true, buyerId: true, farmerId: true, status: true } } },
@@ -1419,13 +1480,15 @@ app.post('/api/escrow/:orderId/dispute', authMiddleware, async (req, res) => {
       evidence: z.array(z.string()).optional(),
     });
     const data = schema.parse(req.body);
+    const me = await prisma.user.findUnique({ where: { id: req.userId! }, select: { role: true } });
+    const raisedByRole = me?.role === 'FPO' ? 'FPO' : me?.role === 'FARMER' ? 'FARMER' : 'BUYER';
     const dispute = await escrowService.raiseDispute(
       req.params.orderId,
       req.userId!,
       data.reason,
       data.description,
       data.evidence,
-      'BUYER',
+      raisedByRole,
     );
     res.json(dispute);
   } catch (err: any) {
@@ -1711,7 +1774,7 @@ app.get('/api/payments', authMiddleware, async (req, res) => {
       // listings assigned to this FPO. A sentinel keeps "no members" meaning
       // "no payments" rather than "no filter".
       const members = await prisma.produceListing.findMany({
-        where: { fpoId: req.userId! },
+        where: { fpoId: { in: await fpoScopeIds(req.userId!) } },
         select: { farmerId: true },
         distinct: ['farmerId'],
       });
@@ -2094,7 +2157,8 @@ async function canAccessOrder(
   }
   if (user?.role === 'FPO') {
     const items = (order.items ?? []) as Array<{ listing?: { fpoId?: string | null } | null }>;
-    return items.some((i) => i.listing?.fpoId === userId);
+    const scopeIds = await fpoScopeIds(userId);
+    return items.some((i) => i.listing?.fpoId && scopeIds.includes(i.listing.fpoId));
   }
   return false;
 }
@@ -2761,19 +2825,22 @@ app.get('/api/fpo/profile', authMiddleware, async (req, res) => {
     if (!user) return res.status(404).json({ success: false, message: 'User not found', code: 'NOT_FOUND' });
 
     // There is no dedicated FPO table yet; derive the profile from the user plus
-    // the produce/orders the FPO has aggregated.
+    // the produce/orders the FPO has aggregated. Reads widen across the seeded
+    // duplicate accounts of the same FPO (see fpoScopeIds in fpoModule.ts) so
+    // both demo logins report the organisation's real totals.
+    const scopeIds = await fpoScopeIds(user.id);
     const [listingCount, orderCount, inventory, seat] = await Promise.all([
-      prisma.produceListing.count({ where: { fpoId: user.id } }),
-      prisma.order.count({ where: { items: { some: { listing: { fpoId: user.id } } } } }),
+      prisma.produceListing.count({ where: { fpoId: { in: scopeIds } } }),
+      prisma.order.count({ where: { items: { some: { listing: { fpoId: { in: scopeIds } } } } } }),
       prisma.produceListing.aggregate({
-        where: { fpoId: user.id, status: 'ACTIVE' },
+        where: { fpoId: { in: scopeIds }, status: 'ACTIVE' },
         _sum: { availableQuantity: true },
       }),
       // The FPO has no address of its own, so the operating district is taken
       // from the stock it aggregates (first listing with a location). Without
       // this the dashboard header and its weather card had no place to point at.
       prisma.produceListing.findFirst({
-        where: { fpoId: user.id, location: { not: '' } },
+        where: { fpoId: { in: scopeIds }, location: { not: '' } },
         select: { location: true },
         orderBy: { createdAt: 'asc' },
       }),
@@ -2784,7 +2851,7 @@ app.get('/api/fpo/profile', authMiddleware, async (req, res) => {
     let district = (seat?.location ?? '').split(',')[0]?.trim() ?? '';
     let state = '';
     const member = await prisma.produceListing.findFirst({
-      where: { fpoId: user.id },
+      where: { fpoId: { in: scopeIds } },
       select: { farmer: { select: { district: true, state: true } } },
     });
     if (!district) district = member?.farmer?.district ?? '';
@@ -2802,8 +2869,11 @@ app.get('/api/fpo/profile', authMiddleware, async (req, res) => {
         fpoName: user.businessName ?? user.name,
         contactPerson: user.name,
         businessType: user.businessType ?? '',
-        address: user.address ?? district,
-        location: user.address ?? district,
+        // Prefer the FPO's own district over the seat-derived one: the first
+        // listing's town ("Ozar") geocodes to the wrong Ozar abroad (3°C),
+        // while the organisation's district (Nashik) resolves correctly.
+        address: user.address ?? user.district ?? district,
+        location: user.address ?? user.district ?? district,
         district: user.district ?? district,
         state: user.state ?? state,
         pincode: user.pincode ?? '',

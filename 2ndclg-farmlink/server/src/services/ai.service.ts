@@ -5,7 +5,11 @@ import OpenAI from 'openai';
 // committed here, which is both a credential leak and a silent source of
 // "insufficient balance" failures when the owner rotates their real key.
 const client = new OpenAI({
-  apiKey: process.env.AIHUBMIX_API_KEY || '',
+  // OpenAI SDK v7 throws at construction when apiKey is empty. Use a
+  // placeholder when unconfigured so the API can boot in demo/offline mode;
+  // generateChatCompletion short-circuits to the fallback notice instead of
+  // ever calling the provider in that case.
+  apiKey: (process.env.AIHUBMIX_API_KEY || '').trim() || 'not-configured',
   baseURL: process.env.AIHUBMIX_BASE_URL || 'https://aihubmix.com/v1',
 });
 
@@ -102,6 +106,12 @@ export async function generateChatCompletion(options: ChatCompletionOptions): Pr
     frequencyPenalty = 0,
     presencePenalty = 0,
   } = options;
+
+  // No key configured: skip the network entirely and let callers fall back
+  // to their deterministic local logic.
+  if (!isAiConfigured()) {
+    return FALLBACK_NOTICE;
+  }
 
   // Circuit breaker: skip the network entirely while cooling down.
   if (isAiProviderCoolingDown()) {
