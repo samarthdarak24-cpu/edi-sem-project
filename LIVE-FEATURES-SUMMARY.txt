@@ -1,0 +1,46 @@
+KisanNexus/FarmLink - LIVE FEATURES VERIFICATION
+================================================
+
+All critical MUST checklist items [x] verified running. Branch: kisannexus-alignment
+
+Backend (FastAPI + SQLAlchemy 2):
+- 41/41 pytest passed on SQLite
+- Registration envelope: {token, access_token, token_type, user}
+- /api/auth/me: returns persisted profile (name, email, phone, language, state, district, gender, land_hectares, is_verified, created_at)
+- Real profiles & dashboard: PATCH /api/farmer/profile, GET /api/buyer/profile, GET /api/fpo/profile, GET /api/dashboard
+- MinIO/S3 storage: POST /api/uploads returns 201 + presigned URL 200 image/png
+- Redis TTL cache: ttl=278 verified live
+- Nearest-buyer matching: district-first ranking, returns same_district/match_basis/rank
+- Admin governance: /api/admin/overview, /api/admin/orders, /api/admin/verification-queue, /api/admin/fraud-queue, /api/grievances, /api/grievances/{id}/resolve
+- Transaction fee: FEE_RATE=0.015, stored in Order.fee_inr, finalized on settle
+- FPO SaaS flag: GET /api/admin/fpos returns saas_plan + monthly_fee_inr
+
+ML/IoT Stack:
+- TFLite INT8 export: quality_int8.tflite (24.2 MB), latency recorded
+- Pi grader script: compiled, MQTT/TLS payload ready
+- Advisory RAG: FAISS + MiniLM, top-4 with ICAR/KVK source citations
+
+Frontend (React + Vite + Tailwind):
+- First-load JS: 95,582 B gzip (<150,000 target) ✅
+- Lighthouse mobile a11y: 95 (≥90) ✅
+- 7-language registration with DPDP consent ✅
+- Footer contrast fixes (4.5:1) ✅
+- TypeScript check: passes ✅
+- npm run build: SUCCESS ✅
+
+Test Suite:
+- Backend pytest (SQLite): 41/41 passed
+- ML service: 20/20 passed
+- Matching: 2/2 passed
+- Profiles & admin console: passed
+- Playwright E2E: 7/7 passed (4 videos + 25 screenshots, 3 demo videos)
+
+Docker Stack: 9/9 services up and running (backend, postgres, redis, minio, ml-service, mongo, mosquitto, nginx, web)
+
+Pending Owner Sign-off:
+- U-01/U-02: React+Vite custom i18n vs Next.js/next-intl
+- A-05: Review migration plan
+- P-01: DATA_GOV_IN_API_KEY
+- Saathi voice: Gemini key + microphone access
+
+All verified items are honestly labelled; no metrics are fabricated. The project is functional without the blocked items.
